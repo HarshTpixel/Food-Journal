@@ -104,7 +104,7 @@ export function DishOrbitSection({
         accent: '#D9BC8C',
       },
       {
-        eyebrow: '#4 Test Kitchen · Issue 14',
+        eyebrow: '#4 Test Kitchen · Seasonal Plate',
         title: 'Wild Porcini',
         subtitle: 'Risotto',
         label: 'Porcini Risotto',

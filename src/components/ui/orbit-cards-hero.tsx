@@ -144,7 +144,7 @@ export const OrbitCardsHero = React.forwardRef<HTMLElement, OrbitCardsHeroProps>
       portraitImage,
       portraitAlt,
       portraitCaption,
-      badgeText = 'THE FOOD JOURNAL • ISSUE 14 • CURATED TABLE GUIDE • ',
+      badgeText = 'THE FOOD JOURNAL • CURATED TABLE GUIDE • ',
       tiles,
       leftNote,
       rightNote,

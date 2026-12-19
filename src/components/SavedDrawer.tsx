@@ -7,6 +7,7 @@ import {
   type JournalArticle,
   type Recipe,
 } from '../data/journalData';
+import { BLOG_POSTS } from '../data/blogData';
 
 interface SavedReservation {
   id: number;
@@ -32,6 +33,7 @@ type DrawerTab = 'stories' | 'recipes' | 'reservations';
 
 const ALL_ARTICLES: JournalArticle[] = [
   ...JOURNAL_ARTICLES,
+  ...BLOG_POSTS,
   CHEF_SPOTLIGHT.interview,
 ];
 

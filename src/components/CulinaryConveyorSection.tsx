@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { CUISINE_GUIDES, RECIPES, RESTAURANTS } from '../data/journalData';
+import { RECIPES, RESTAURANTS } from '../data/journalData';
 import { SushiConveyorMenu, type ConveyorDish } from './ui/sushi-conveyor-menu';
 
 interface CulinaryConveyorSectionProps {
@@ -10,11 +10,11 @@ interface CulinaryConveyorSectionProps {
 }
 
 const TIER_LEGEND: { [tier: number]: string } = {
-  1: '€18',
-  2: '€24',
-  3: '€28',
-  4: '€38',
-  5: '€44',
+  1: '₹650',
+  2: '₹950',
+  3: '₹1,400',
+  4: '₹2,100',
+  5: '₹3,200',
 };
 
 export function CulinaryConveyorSection({
@@ -23,75 +23,75 @@ export function CulinaryConveyorSection({
   onNotify,
 }: CulinaryConveyorSectionProps) {
   const dishes = useMemo<ConveyorDish[]>(() => {
-    const french = RESTAURANTS[0];
-    const indian = RESTAURANTS[1];
-    const italian = RESTAURANTS[2];
-    const japanese = CUISINE_GUIDES[2];
-    const asian = CUISINE_GUIDES[3];
-    const mediterranean = CUISINE_GUIDES[4];
+    const masque = RESTAURANTS[0];
+    const canteen = RESTAURANTS[1];
+    const table = RESTAURANTS[2];
+    const wasabi = RESTAURANTS[3];
+    const trishna = RESTAURANTS[4];
+    const britannia = RESTAURANTS[5];
     const risotto = RECIPES[1];
     const lavaCake = RECIPES[2];
 
     return [
       {
-        id: 'journal-omakase-nigiri',
-        name: 'Edomae Omakase Nigiri',
-        description: `${japanese.signatureDishes[0].note} Featured in our ${japanese.name} guide (${japanese.editorsPick}, ${japanese.editorsCity}).`,
-        price: '€44',
+        id: 'journal-wasabi-black-cod',
+        name: 'Black Cod Miso & Toro Nigiri',
+        description: `${wasabi.tastingHighlights[0]} — from ${wasabi.name} at The Taj Mahal Palace, Colaba.`,
+        price: '₹3,200',
         tier: 5,
-        image: japanese.image,
-        details: [japanese.editorsCity, japanese.editorsPick, 'Hinoki Counter'],
+        image: wasabi.image,
+        details: [wasabi.neighborhood, wasabi.name, 'Japanese Omakase'],
       },
       {
-        id: 'journal-brittany-scallop',
-        name: 'Seared Brittany Scallop',
-        description: `${french.tastingHighlights[0]} — from Chef ${french.chef}'s seasonal tasting menu at ${french.name}.`,
-        price: '€38',
+        id: 'journal-masque-tasting',
+        name: 'Coastal Shellfish & Kokum Jus',
+        description: `${masque.tastingHighlights[1]} — from Chef ${masque.chef}'s tasting menu at ${masque.name}.`,
+        price: '₹2,100',
         tier: 4,
-        image: french.image,
-        details: [french.city, `Chef ${french.chef}`, french.category],
+        image: masque.image,
+        details: [masque.neighborhood, `Chef ${masque.chef}`, 'Tasting Course'],
       },
       {
-        id: 'journal-tandoor-lamb',
-        name: 'Tellicherry Spiced Lamb Rack',
-        description: `${indian.tastingHighlights[1]} — roasted over live embers at ${indian.name}.`,
-        price: '€38',
+        id: 'journal-trishna-crab',
+        name: 'Butter Pepper Garlic Crab',
+        description: `${trishna.tastingHighlights[0]} — served with lacy neer dosa at ${trishna.name}.`,
+        price: '₹2,100',
         tier: 4,
-        image: indian.image,
-        details: [indian.city, `Chef ${indian.chef}`, indian.category],
+        image: trishna.image,
+        details: [trishna.neighborhood, trishna.name, 'Coastal Classic'],
       },
       {
-        id: 'journal-truffle-tagliolini',
-        name: 'Black Truffle Tagliolini',
-        description: `${italian.tastingHighlights[0]} — prepared daily in ${italian.neighborhood} at ${italian.name}.`,
-        price: '€28',
+        id: 'journal-canteen-plates',
+        name: 'Regional Small Plates & Bar',
+        description: `${canteen.tastingHighlights[0]} — led by Chef ${canteen.chef} at ${canteen.name}.`,
+        price: '₹1,400',
         tier: 3,
-        image: italian.image,
-        details: [italian.city, `Chef ${italian.chef}`, 'Hand-Cut Pasta'],
+        image: canteen.image,
+        details: ['Lower Parel', canteen.name, 'Sharing Plates'],
       },
       {
-        id: 'journal-bamboo-dim-sum',
-        name: 'Bamboo Dim Sum & Chili Noodles',
-        description: `${asian.signatureDishes[0].note} Curated from our ${asian.name} culinary dossier.`,
-        price: '€24',
+        id: 'journal-table-zucchini',
+        name: 'Signature Zucchini Spaghetti',
+        description: `${table.tastingHighlights[0]} — farm-sourced produce served at ${table.name}, ${table.neighborhood}.`,
+        price: '₹1,400',
+        tier: 3,
+        image: table.image,
+        details: [table.neighborhood, table.name, 'Farm-to-Table'],
+      },
+      {
+        id: 'journal-britannia-pulao',
+        name: 'Parsi Berry Pulao',
+        description: `${britannia.tastingHighlights[0]} — iconic since 1923 at ${britannia.name}.`,
+        price: '₹950',
         tier: 2,
-        image: asian.image,
-        details: [asian.editorsCity, asian.editorsPick, 'Steamed Bamboo'],
-      },
-      {
-        id: 'journal-aegean-octopus',
-        name: 'Charred Aegean Octopus',
-        description: `${mediterranean.signatureDishes[0].note} Spotlighted in our ${mediterranean.name} coastline trail.`,
-        price: '€28',
-        tier: 3,
-        image: mediterranean.image,
-        details: ['Cyclades Coast', mediterranean.editorsPick, 'Wood-Fired'],
+        image: britannia.image,
+        details: ['Ballard Estate', britannia.name, 'Heritage Café'],
       },
       {
         id: 'journal-mushroom-risotto',
         name: 'Porcini Mushroom Risotto',
         description: `${risotto.summary} From our Test Kitchen — finished tableside with cold butter and aged Parmigiano.`,
-        price: '€24',
+        price: '₹950',
         tier: 2,
         image: risotto.image,
         details: ['Test Kitchen', risotto.time, risotto.difficulty],
@@ -99,8 +99,8 @@ export function CulinaryConveyorSection({
       {
         id: 'journal-chocolate-fondant',
         name: 'Molten Dark Chocolate Fondant',
-        description: `${lavaCake.summary} Tested for home and pastry kitchens alike in Issue 14.`,
-        price: '€18',
+        description: `${lavaCake.summary} Tested in our kitchen for home and pastry cooks alike.`,
+        price: '₹650',
         tier: 1,
         image: lavaCake.image,
         details: ['Test Kitchen', lavaCake.time, 'Dessert Plate'],
@@ -123,7 +123,7 @@ export function CulinaryConveyorSection({
     >
       <SushiConveyorMenu
         items={dishes}
-        eyebrow="Interactive Tasting Belt · Issue 14"
+        eyebrow="Interactive Tasting Belt · Signature Plates"
         heading="Savour the Revolving Counter"
         caption="Drag or flick the belt to browse signature plates from our featured dining rooms, global cuisine dossiers, and test kitchen recipes."
         legend={TIER_LEGEND}

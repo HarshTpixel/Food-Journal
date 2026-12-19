@@ -486,7 +486,7 @@ export function LiquidRevealSurface({
       >
         <EditorialImage
           src={src}
-          alt=""
+          alt={alt}
           fallbackTitle={fallbackTitle}
           className={`${imageClassName} saturate-[1.12] contrast-[1.04]`}
         />

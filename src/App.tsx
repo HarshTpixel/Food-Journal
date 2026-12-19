@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, FormEvent } from 'react';
+import { useEffect, useState, FormEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -39,16 +39,11 @@ import { CuisineModal } from './components/CuisineModal';
 import { ScrollReveal } from './components/ScrollReveal';
 import { EveningCurator } from './components/EveningCurator';
 import { SavedDrawer } from './components/SavedDrawer';
-import { LiquidCursor } from './components/LiquidCursor';
 import { LiquidRevealSurface } from './components/LiquidRevealSurface';
-import { CulinaryConveyorSection } from './components/CulinaryConveyorSection';
-import { DishOrbitSection } from './components/DishOrbitSection';
 import { MenuCardsSection } from './components/MenuCardsSection';
-import { HomeOrbitHero } from './components/HomeOrbitHero';
-import { HomeShowcase } from './components/HomeShowcase';
-import { MenuSubNav } from './components/MenuSubNav';
+import { EditorialHome } from './components/EditorialHome';
+import { BlogPage } from './components/BlogPage';
 import {
-  isMenuFamilyPage,
   PAGES,
   parseHashRoute,
   type PageId,
@@ -195,16 +190,9 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const heroRef = useRef<HTMLElement>(null);
   const featuredArticle = JOURNAL_ARTICLES[0];
   const supportingArticles = JOURNAL_ARTICLES.slice(1);
   const slide = TESTIMONIALS[currentSlide];
-
-  // Subtle scroll depth for home hero portrait
-  const heroClamped = Math.min(Math.max(0, scrollY), 700);
-  const heroPortraitParallax = {
-    transform: `translateY(${Math.round(heroClamped * 0.06)}px)`,
-  };
 
   // Subtle depth offset for editorial intro accent image
   const introAccentShift = Math.round(
@@ -213,7 +201,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
-      <LiquidCursor />
       <Header
         onOpenReservation={() => handleOpenReservation()}
         scrollProgress={progress}
@@ -221,61 +208,20 @@ export default function App() {
         onNavigate={navigateTo}
       />
 
-      {isMenuFamilyPage(activePage) && (
-        <MenuSubNav activePage={activePage} onNavigate={navigateTo} />
-      )}
-
       <main key={activePage} className="flex-1 overflow-x-clip">
-        {/* HOME PAGE */}
+        {/* 1. HOME PAGE — Cover Hero + Revolving Conveyor Belt + Highlights */}
         {activePage === 'home' && (
-          <>
-            <HomeOrbitHero
-              ref={heroRef}
-              id="home"
-              onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
-              onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
-              onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
-              onOpenArticle={(article) => setActiveArticle(article)}
-              onNavigate={navigateTo}
-              parallaxStyle={heroPortraitParallax}
-            />
-
-            <HomeShowcase
-              onNavigate={navigateTo}
-              onReserve={(label) => handleOpenReservation(label)}
-              onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
-              onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
-              onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
-              onOpenArticle={(article) => setActiveArticle(article)}
-              onOpenSaved={() => setSavedDrawerOpen(true)}
-              onNotify={showToast}
-            />
-          </>
-        )}
-
-        {/* TASTING BELT PAGE */}
-        {activePage === 'tasting-belt' && (
-          <CulinaryConveyorSection
-            id="tasting-belt"
+          <EditorialHome
+            onNavigate={navigateTo}
             onReserve={(label) => handleOpenReservation(label)}
+            onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
+            onOpenArticle={(article) => setActiveArticle(article)}
             onNotify={showToast}
           />
         )}
 
-        {/* DISH ORBIT PAGE */}
-        {activePage === 'dish-orbit' && (
-          <DishOrbitSection
-            id="dish-orbit"
-            onReserve={(label) => handleOpenReservation(label)}
-            onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
-            onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
-            onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
-            onOpenSaved={() => setSavedDrawerOpen(true)}
-          />
-        )}
-
-        {/* À LA CARTE MENUS PAGE */}
-        {activePage === 'menus' && (
+        {/* 2. MENU PAGE — À La Carte Plates + World of Flavours */}
+        {activePage === 'menu' && (
           <MenuCardsSection
             id="menu-cards"
             onReserve={(label) => handleOpenReservation(label)}
@@ -283,6 +229,14 @@ export default function App() {
             onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
             onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
             onNotify={showToast}
+          />
+        )}
+
+        {/* BLOG PAGE — Field Notes, Search, Categories & Full Article Reader */}
+        {activePage === 'blog' && (
+          <BlogPage
+            bookmarkedIds={bookmarkedArticles}
+            onToggleBookmark={toggleArticleBookmark}
           />
         )}
 
@@ -320,7 +274,7 @@ export default function App() {
                   onClick={() => setActiveArticle(featuredArticle)}
                   className="inline-flex items-center gap-gutter-xs font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer shrink-0 group"
                 >
-                  <span>Read Issue 14</span>
+                  <span>Read Featured Story</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </button>
               </div>
@@ -382,12 +336,12 @@ export default function App() {
                 </h2>
               </div>
               <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
-                Vetted dining rooms across four signature atmospheres, from candlelit tasting counters to open-air skyline terraces.
+                Six vetted Mumbai dining rooms—from progressive Mahalaxmi tasting menus and Colaba omakase to century-old Parsi cafés.
               </p>
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
             {RESTAURANTS.map((rest, idx) => (
               <ScrollReveal key={rest.id} variant="mask-up" delay={idx * 90} className="h-full">
                 <article
@@ -447,8 +401,8 @@ export default function App() {
         </section>
         )}
 
-        {/* WORLD OF FLAVOURS PAGE */}
-        {activePage === 'flavours' && (
+        {/* WORLD OF FLAVOURS (MENU PAGE) */}
+        {activePage === 'menu' && (
         <section
           id="flavours"
           className="bg-light-surface-container-low border-y border-light-outline-variant py-section"
@@ -504,8 +458,8 @@ export default function App() {
         </section>
         )}
 
-        {/* EXPERIENCES PAGE */}
-        {activePage === 'experiences' && (
+        {/* EXPERIENCES (RESTAURANTS PAGE) */}
+        {activePage === 'restaurants' && (
         <section
           id="experiences"
           className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section"
@@ -573,8 +527,8 @@ export default function App() {
         </section>
         )}
 
-        {/* CHEF STORIES PAGE */}
-        {activePage === 'chef-stories' && (
+        {/* CHEF SPOTLIGHT (STORIES PAGE) */}
+        {activePage === 'stories' && (
         <section
           id="chef-stories"
           className="bg-light-primary text-light-on-primary py-section overflow-hidden"
@@ -643,8 +597,8 @@ export default function App() {
         </section>
         )}
 
-        {/* FOOD JOURNAL PAGE */}
-        {activePage === 'journal' && (
+        {/* FOOD JOURNAL (STORIES PAGE) */}
+        {activePage === 'stories' && (
         <section
           id="journal"
           className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section border-b border-light-outline-variant"
@@ -775,8 +729,8 @@ export default function App() {
         </section>
         )}
 
-        {/* RECIPES PAGE */}
-        {activePage === 'recipes' && (
+        {/* RECIPES (STORIES PAGE) */}
+        {activePage === 'stories' && (
         <section
           id="recipes"
           className="bg-light-surface-container-low border-b border-light-outline-variant py-section"
@@ -911,8 +865,8 @@ export default function App() {
         </section>
         )}
 
-        {/* 10. WORDS FROM OUR FOOD LOVERS (CHEF STORIES PAGE) */}
-        {activePage === 'chef-stories' && (
+        {/* 10. WORDS FROM OUR FOOD LOVERS (STORIES PAGE) */}
+        {activePage === 'stories' && (
         <section className="bg-light-surface-container-low border-b border-light-outline-variant py-section">
           <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin">
             <ScrollReveal variant="fade-up">
@@ -1011,8 +965,8 @@ export default function App() {
         />
         )}
 
-        {/* 11. NEWSLETTER SECTION (ABOUT US PAGE) */}
-        {activePage === 'about' && (
+        {/* 11. NEWSLETTER SECTION (HOME & ABOUT PAGES) */}
+        {(activePage === 'home' || activePage === 'about') && (
         <section className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
           <ScrollReveal variant="mask-up">
             <div className="bg-light-surface-container border border-light-outline-variant rounded-sm p-gutter-xl md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">

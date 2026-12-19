@@ -60,75 +60,100 @@ export function MenuCardsSection({
   const [quantities, setQuantities] = useState<Record<string, number>>({});
 
   const items = useMemo<CuratedMenuItem[]>(() => {
-    const atelier = RESTAURANTS[0];
-    const saffron = RESTAURANTS[1];
-    const osteria = RESTAURANTS[2];
-    const aura = RESTAURANTS[3];
+    const masque = RESTAURANTS[0];
+    const canteen = RESTAURANTS[1];
+    const table = RESTAURANTS[2];
+    const wasabi = RESTAURANTS[3];
+    const trishna = RESTAURANTS[4];
+    const britannia = RESTAURANTS[5];
     const pasta = RECIPES[0];
     const risotto = RECIPES[1];
     const lavaCake = RECIPES[2];
     const butterChicken = RECIPES[3];
-    const japanese = CUISINE_GUIDES[2];
     const asian = CUISINE_GUIDES[3];
+    const mediterranean = CUISINE_GUIDES[4];
 
     return [
       {
-        id: 'card-brittany-scallop',
+        id: 'card-masque-shellfish',
         category: 'tasting',
-        imageUrl: atelier.image,
-        imageAlt: atelier.alt,
-        name: 'Seared Brittany Scallop',
-        description: `${atelier.tastingHighlights[0]} — ${atelier.name}, ${atelier.city}.`,
-        price: '€38',
-        priceNumeric: 38,
-        originalPrice: '€46',
-        discount: 'SAVE €8',
+        imageUrl: masque.image,
+        imageAlt: masque.alt,
+        name: 'Coastal Shellfish & Kokum',
+        description: `${masque.tastingHighlights[1]} — ${masque.name}, ${masque.neighborhood}.`,
+        price: '₹2,400',
+        priceNumeric: 2400,
+        discount: 'TASTING',
         prepTime: '18 mins · Tasting Course',
         dietary: 'non-veg',
-        source: { kind: 'restaurant', data: atelier },
+        source: { kind: 'restaurant', data: masque },
       },
       {
-        id: 'card-tellicherry-lamb',
+        id: 'card-canteen-plates',
         category: 'tasting',
-        imageUrl: saffron.image,
-        imageAlt: saffron.alt,
-        name: 'Tellicherry Spiced Lamb Rack',
-        description: `${saffron.tastingHighlights[1]} — ${saffron.name}, ${saffron.city}.`,
-        price: '€42',
-        priceNumeric: 42,
-        originalPrice: '€50',
-        discount: 'CHEF PICK',
-        prepTime: '25 mins · Live Fire',
+        imageUrl: canteen.image,
+        imageAlt: canteen.alt,
+        name: 'Regional Sharing Plates',
+        description: `${canteen.tastingHighlights[0]} — ${canteen.name}, Lower Parel.`,
+        price: '₹1,450',
+        priceNumeric: 1450,
+        discount: 'MUMBAI PICK',
+        prepTime: '20 mins · Small Plates',
         dietary: 'non-veg',
-        source: { kind: 'restaurant', data: saffron },
+        source: { kind: 'restaurant', data: canteen },
       },
       {
-        id: 'card-truffle-tagliolini',
+        id: 'card-table-zucchini',
         category: 'tasting',
-        imageUrl: osteria.image,
-        imageAlt: osteria.alt,
-        name: 'Black Truffle Tagliolini',
-        description: `${osteria.tastingHighlights[0]} — ${osteria.name}, ${osteria.city}.`,
-        price: '€28',
-        priceNumeric: 28,
-        originalPrice: '€34',
-        discount: 'SAVE €6',
-        prepTime: '15 mins · Handmade Pasta',
+        imageUrl: table.image,
+        imageAlt: table.alt,
+        name: 'Zucchini Spaghetti',
+        description: `${table.tastingHighlights[0]} — ${table.name}, ${table.neighborhood}.`,
+        price: '₹1,250',
+        priceNumeric: 1250,
+        prepTime: '15 mins · Farm-to-Table',
         dietary: 'veg',
-        source: { kind: 'restaurant', data: osteria },
+        source: { kind: 'restaurant', data: table },
       },
       {
-        id: 'card-aegean-octopus',
+        id: 'card-wasabi-cod',
         category: 'tasting',
-        imageUrl: aura.image,
-        imageAlt: aura.alt,
-        name: 'Charred Aegean Octopus',
-        description: `${aura.tastingHighlights[0]} — ${aura.name}, ${aura.city}.`,
-        price: '€32',
-        priceNumeric: 32,
-        prepTime: '20 mins · Rooftop Grill',
+        imageUrl: wasabi.image,
+        imageAlt: wasabi.alt,
+        name: 'Black Cod Miso',
+        description: `${wasabi.tastingHighlights[0]} — ${wasabi.name}, Colaba.`,
+        price: '₹3,600',
+        priceNumeric: 3600,
+        discount: 'ICONIC',
+        prepTime: '22 mins · Taj Mahal Palace',
         dietary: 'non-veg',
-        source: { kind: 'restaurant', data: aura },
+        source: { kind: 'restaurant', data: wasabi },
+      },
+      {
+        id: 'card-trishna-crab',
+        category: 'tasting',
+        imageUrl: trishna.image,
+        imageAlt: trishna.alt,
+        name: 'Butter Pepper Garlic Crab',
+        description: `${trishna.tastingHighlights[0]} — ${trishna.name}, Kala Ghoda.`,
+        price: '₹2,100',
+        priceNumeric: 2100,
+        prepTime: '25 mins · Coastal Kitchen',
+        dietary: 'non-veg',
+        source: { kind: 'restaurant', data: trishna },
+      },
+      {
+        id: 'card-britannia-pulao',
+        category: 'tasting',
+        imageUrl: britannia.image,
+        imageAlt: britannia.alt,
+        name: 'Parsi Berry Pulao',
+        description: `${britannia.tastingHighlights[0]} — ${britannia.name}, Ballard Estate.`,
+        price: '₹950',
+        priceNumeric: 950,
+        prepTime: '15 mins · Heritage Café',
+        dietary: 'non-veg',
+        source: { kind: 'restaurant', data: britannia },
       },
       {
         id: 'card-porcini-risotto',
@@ -137,10 +162,8 @@ export function MenuCardsSection({
         imageAlt: risotto.alt,
         name: risotto.title,
         description: risotto.summary,
-        price: '€24',
-        priceNumeric: 24,
-        originalPrice: '€30',
-        discount: 'ISSUE 14',
+        price: '₹1,100',
+        priceNumeric: 1100,
         prepTime: risotto.time,
         dietary: 'veg',
         source: { kind: 'recipe', data: risotto },
@@ -152,8 +175,8 @@ export function MenuCardsSection({
         imageAlt: pasta.alt,
         name: pasta.title,
         description: pasta.summary,
-        price: '€22',
-        priceNumeric: 22,
+        price: '₹920',
+        priceNumeric: 920,
         prepTime: pasta.time,
         dietary: 'veg',
         source: { kind: 'recipe', data: pasta },
@@ -165,10 +188,8 @@ export function MenuCardsSection({
         imageAlt: lavaCake.alt,
         name: lavaCake.title,
         description: lavaCake.summary,
-        price: '€18',
-        priceNumeric: 18,
-        originalPrice: '€22',
-        discount: 'SAVE €4',
+        price: '₹680',
+        priceNumeric: 680,
         prepTime: lavaCake.time,
         dietary: 'veg',
         source: { kind: 'recipe', data: lavaCake },
@@ -180,25 +201,11 @@ export function MenuCardsSection({
         imageAlt: butterChicken.alt,
         name: butterChicken.title,
         description: butterChicken.summary,
-        price: '€29',
-        priceNumeric: 29,
+        price: '₹1,250',
+        priceNumeric: 1250,
         prepTime: butterChicken.time,
         dietary: 'non-veg',
         source: { kind: 'recipe', data: butterChicken },
-      },
-      {
-        id: 'card-edomae-omakase',
-        category: 'global',
-        imageUrl: japanese.image,
-        imageAlt: japanese.alt,
-        name: 'Edomae Omakase Flight',
-        description: japanese.signatureDishes[0].note,
-        price: '€48',
-        priceNumeric: 48,
-        discount: 'KYOTO EDIT',
-        prepTime: '22 mins · Hinoki Bar',
-        dietary: 'non-veg',
-        source: { kind: 'cuisine', data: japanese },
       },
       {
         id: 'card-bamboo-dim-sum',
@@ -207,13 +214,24 @@ export function MenuCardsSection({
         imageAlt: asian.alt,
         name: 'Bamboo Dim Sum & Chili Noodles',
         description: asian.signatureDishes[0].note,
-        price: '€24',
-        priceNumeric: 24,
-        originalPrice: '€29',
-        discount: 'SAVE €5',
+        price: '₹1,150',
+        priceNumeric: 1150,
         prepTime: '14 mins · Steamed Bamboo',
         dietary: 'non-veg',
         source: { kind: 'cuisine', data: asian },
+      },
+      {
+        id: 'card-aegean-octopus',
+        category: 'global',
+        imageUrl: mediterranean.image,
+        imageAlt: mediterranean.alt,
+        name: 'Grilled Aegean Octopus',
+        description: mediterranean.signatureDishes[0].note,
+        price: '₹1,850',
+        priceNumeric: 1850,
+        prepTime: '20 mins · Wood-Fired',
+        dietary: 'non-veg',
+        source: { kind: 'cuisine', data: mediterranean },
       },
     ];
   }, []);
@@ -288,7 +306,7 @@ export function MenuCardsSection({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant mb-gutter-xl">
             <div className="flex flex-col gap-gutter-sm max-w-2xl">
               <span className="font-label text-label-md uppercase tracking-widest text-light-secondary">
-                À La Carte Selection · Issue 14
+                À La Carte Selection · Mumbai &amp; Classics
               </span>
               <h2 className="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance">
                 CURATED PLATES TO ORDER OR SAVOUR.
@@ -335,7 +353,7 @@ export function MenuCardsSection({
               >
                 <ShoppingBag className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
                 <span data-menu-cart-count="" className="tabular-nums">
-                  {totalCount > 0 ? `${totalCount} Selected · €${subtotal}` : 'Book Tasting Table'}
+                  {totalCount > 0 ? `${totalCount} Selected · ₹${subtotal.toLocaleString('en-IN')}` : 'Book Tasting Table'}
                 </span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>

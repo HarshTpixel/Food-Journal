@@ -18,38 +18,42 @@ interface EveningCuratorProps {
 }
 
 const MOODS = [
-  { id: 'candlelit', label: 'Candlelit Tasting Room', target: 'latelier-lumiere' },
-  { id: 'spice', label: 'Spice & Live Fire', target: 'saffron-and-ember' },
-  { id: 'trattoria', label: 'Heritage Trattoria', target: 'osteria-del-borgo' },
-  { id: 'rooftop', label: 'Twilight Rooftop', target: 'aura-sky-terrace' },
+  { id: 'tasting', label: 'Progressive Tasting Room', target: 'masque-mumbai' },
+  { id: 'brasserie', label: 'Lively Indian Brasserie', target: 'the-bombay-canteen' },
+  { id: 'omakase', label: 'Luxury Omakase Counter', target: 'wasabi-by-morimoto' },
+  { id: 'heritage', label: 'Heritage Coastal or Café', target: 'trishna-kala-ghoda' },
 ] as const;
 
 const FLAVORS = [
-  { id: 'coastal', label: 'Delicate & Coastal', target: 'latelier-lumiere' },
-  { id: 'smoky', label: 'Bold & Smoky', target: 'saffron-and-ember' },
-  { id: 'earthy', label: 'Earthy & Truffled', target: 'osteria-del-borgo' },
-  { id: 'citrus', label: 'Bright & Mediterranean', target: 'aura-sky-terrace' },
+  { id: 'foraged', label: 'Seasonal & Foraged', target: 'masque-mumbai' },
+  { id: 'regional', label: 'Bold Regional Spice', target: 'the-bombay-canteen' },
+  { id: 'farm', label: 'Bright Farm-to-Table', target: 'the-table-colaba' },
+  { id: 'coastal', label: 'Garlic Butter Seafood', target: 'trishna-kala-ghoda' },
 ] as const;
 
 const PAIRINGS = [
-  { id: 'burgundy', label: 'Aged Burgundy & Shellfish' },
-  { id: 'botanical', label: 'Smoked Tea & Botanicals' },
-  { id: 'chianti', label: 'Estate Chianti Classico' },
-  { id: 'aperitif', label: 'Herb-Distilled Spritz' },
+  { id: 'botanical', label: 'Zero-Proof Botanicals & Lab Ferments' },
+  { id: 'cocktail', label: 'Spiced Kokum & Craft Cocktails' },
+  { id: 'sake', label: 'Rare Sake & Crisp Coastal Whites' },
+  { id: 'classic', label: 'Chilled Lager or Pallonji’s Soda' },
 ] as const;
 
 const STORY_MAP: Record<string, string> = {
-  'latelier-lumiere': 'art-of-fine-dining',
-  'saffron-and-ember': 'indias-street-food-diaries',
-  'osteria-del-borgo': 'taste-of-italy',
-  'aura-sky-terrace': 'rise-of-cafe-culture',
+  'masque-mumbai': 'art-of-fine-dining',
+  'the-bombay-canteen': 'indias-street-food-diaries',
+  'the-table-colaba': 'taste-of-italy',
+  'wasabi-by-morimoto': 'art-of-fine-dining',
+  'trishna-kala-ghoda': 'indias-street-food-diaries',
+  'britannia-and-co': 'rise-of-cafe-culture',
 };
 
 const RECIPE_MAP: Record<string, string> = {
-  'latelier-lumiere': 'chocolate-lava-cake',
-  'saffron-and-ember': 'authentic-butter-chicken',
-  'osteria-del-borgo': 'creamy-mushroom-risotto',
-  'aura-sky-terrace': 'classic-italian-pasta',
+  'masque-mumbai': 'chocolate-lava-cake',
+  'the-bombay-canteen': 'authentic-butter-chicken',
+  'the-table-colaba': 'classic-italian-pasta',
+  'wasabi-by-morimoto': 'creamy-mushroom-risotto',
+  'trishna-kala-ghoda': 'authentic-butter-chicken',
+  'britannia-and-co': 'creamy-mushroom-risotto',
 };
 
 export function EveningCurator({
@@ -62,18 +66,22 @@ export function EveningCurator({
   const [flavor, setFlavor] = useState<string>(FLAVORS[0].id);
   const [pairing, setPairing] = useState<string>(PAIRINGS[0].id);
 
-  // Determine matched restaurant based on weighted selections
+  // Determine matched Mumbai restaurant based on weighted selections
   const moodTarget = MOODS.find((m) => m.id === mood)?.target || RESTAURANTS[0].id;
   const flavorTarget = FLAVORS.find((f) => f.id === flavor)?.target || RESTAURANTS[0].id;
   const matchedId =
     moodTarget === flavorTarget
       ? moodTarget
-      : pairing === 'botanical'
-      ? 'saffron-and-ember'
-      : pairing === 'chianti'
-      ? 'osteria-del-borgo'
-      : pairing === 'aperitif'
-      ? 'aura-sky-terrace'
+      : pairing === 'cocktail'
+      ? 'the-bombay-canteen'
+      : pairing === 'sake'
+      ? 'wasabi-by-morimoto'
+      : pairing === 'classic'
+      ? flavor === 'farm'
+        ? 'britannia-and-co'
+        : 'trishna-kala-ghoda'
+      : flavor === 'farm'
+      ? 'the-table-colaba'
       : moodTarget;
 
   const matchedRestaurant =

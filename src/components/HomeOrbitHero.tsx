@@ -131,7 +131,7 @@ export const HomeOrbitHero = React.forwardRef<HTMLElement, HomeOrbitHeroProps>(
       <OrbitCardsHero
         ref={ref}
         id={id}
-        eyebrow="Issue 14 · Interactive Culinary Edition"
+        eyebrow="Interactive Culinary Edition"
         headlineLead="Savour Every Table."
         headlineAccent="Spin Every Course."
         headlineTail="Read Every Story."
@@ -142,8 +142,8 @@ export const HomeOrbitHero = React.forwardRef<HTMLElement, HomeOrbitHeroProps>(
         secondaryCtaHref="#/menus"
         portraitImage={HERO_IMAGE}
         portraitAlt="Artisanal gourmet table spread with handmade pasta, roasted figs, saffron broth, and warm candlelight"
-        portraitCaption="Issue 14 · Paris · Florence · Kyoto"
-        badgeText="THE FOOD JOURNAL • ISSUE 14 • GLOBAL TABLE GUIDE • "
+        portraitCaption="Mumbai · Colaba · Mahalaxmi"
+        badgeText="THE FOOD JOURNAL • MUMBAI DINING • CURATED TABLE GUIDE • "
         tiles={tiles}
         leftNote={{
           kicker: 'Curated Dining Guide',

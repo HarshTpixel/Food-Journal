@@ -1448,12 +1448,11 @@ export function SushiConveyorMenu({
                   </span>
                 ) : (
                   <span
-                    aria-hidden="true"
                     className="pointer-events-none absolute inset-[7%] overflow-hidden rounded-[50%] border border-black/10"
                   >
                     <img
                       src={item.image}
-                      alt=""
+                      alt={`${item.name} plated on the revolving tasting counter`}
                       draggable={false}
                       referrerPolicy="no-referrer"
                       onError={() =>
