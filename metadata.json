@@ -1,0 +1,6 @@
+{
+  "name": "The Food Journal",
+  "description": "An international luxury food publication and restaurant discovery platform celebrating culinary craft, culture, and hospitality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

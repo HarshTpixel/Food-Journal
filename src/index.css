@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  /* Kado Luxury Dining & Editorial Tokens */
+  --color-kado-obsidian: #0E0603;
+  --color-kado-espresso: #170C07;
+  --color-kado-umber: #24130C;
+  --color-kado-sienna: #591E0B;
+  --color-kado-copper: #9B4428;
+  --color-kado-amber: #D98A56;
+  --color-kado-cream: #F1E4CF;
+  --color-kado-ivory: #F8F1E4;
+  --color-kado-sand: #EECFAF;
+  --color-kado-stone: #B8A38C;
+
+  /* Editorial Light Surface Tokens (Modals, Parchment Bands & Cards) */
+  --color-light-primary: #0E0603;
+  --color-light-on-primary: #F1E4CF;
+  --color-light-primary-container: #24130C;
+  --color-light-on-primary-container: #C7B29B;
+  --color-light-secondary: #8A391D;
+  --color-light-on-secondary: #F8F1E4;
+  --color-light-secondary-container: #EECFAF;
+  --color-light-on-secondary-container: #591E0B;
+  --color-light-tertiary: #170C07;
+  --color-light-on-tertiary: #F1E4CF;
+  --color-light-tertiary-container: #2B1810;
+  --color-light-on-tertiary-container: #B8A38C;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F1E4CF;
+  --color-light-on-background: #0E0603;
+  --color-light-surface: #F4EAE0;
+  --color-light-surface-dim: #E4D5C1;
+  --color-light-surface-bright: #FBF6EE;
+  --color-light-surface-container-lowest: #FBF6EE;
+  --color-light-surface-container-low: #EFE2CF;
+  --color-light-surface-container: #E8D8C2;
+  --color-light-surface-container-high: #DFCBB1;
+  --color-light-surface-container-highest: #D6BE9F;
+  --color-light-on-surface: #0E0603;
+  --color-light-surface-variant: #E8D5C2;
+  --color-light-on-surface-variant: #4F3A2F;
+  --color-light-outline: #8A7361;
+  --color-light-outline-variant: #D1BEA9;
+  --color-light-inverse-surface: #170C07;
+  --color-light-inverse-on-surface: #F1E4CF;
+  --color-light-inverse-primary: #EECFAF;
+
+  /* Default Obsidian Theme Tokens for 3D Carousels & Interactive Showcase */
+  --color-background: #0E0603;
+  --color-foreground: #F1E4CF;
+  --color-primary: #D98A56;
+  --color-card: #1A0E09;
+  --color-card-foreground: #F1E4CF;
+  --color-muted: #24130C;
+  --color-muted-foreground: #B8A38C;
+  --color-border: rgba(238, 207, 175, 0.18);
+  --color-ring: #D98A56;
+  --color-chart-1: #EECFAF;
+  --color-chart-2: #D98A56;
+  --color-chart-3: #9B4428;
+  --color-chart-4: #8FA89B;
+  --color-chart-5: #591E0B;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 88px;
+  --spacing-page-margin: 32px;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Lato", system-ui, sans-serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-label: "Spline Sans Mono", ui-monospace, monospace;
+
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 68px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-lg-mobile: 34px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 600;
+
+  --text-display-md: 48px;
+  --text-display-md--line-height: 54px;
+  --text-display-md--letter-spacing: -0.25px;
+  --text-display-md--font-weight: 600;
+
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 34px;
+  --text-display-md-mobile--letter-spacing: -0.2px;
+  --text-display-md-mobile--font-weight: 600;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.2px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0.15px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 1.2px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.8px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.6px;
+  --text-label-sm--font-weight: 500;
+
+  --ease-state-change: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-image-zoom: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  body {
+    background-color: #0E0603;
+    color: #F1E4CF;
+    font-family: var(--font-body);
+  }
+}
+
+/* Kado editorial underline animation for navigation links */
+.nav-link-editorial {
+  position: relative;
+}
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #EECFAF;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.nav-link-editorial:hover::after,
+.nav-link-editorial:focus-visible::after,
+.nav-link-editorial.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-hero,
+  .scroll-reveal {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .nav-link-editorial::after {
+    transition: none !important;
+  }
+}

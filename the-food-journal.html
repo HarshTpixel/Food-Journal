@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE FOOD JOURNAL — Discover. Taste. Experience.</title>
+    <meta
+      name="description"
+      content="An international curation of extraordinary dining rooms, heritage kitchens, and intimate chef stories crafted for those who travel by palate."
+    />
+    <meta property="og:title" content="THE FOOD JOURNAL — Discover. Taste. Experience." />
+    <meta
+      property="og:description"
+      content="An international curation of extraordinary dining rooms, heritage kitchens, and intimate chef stories crafted for those who travel by palate."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Outfit:wght@200;400;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --obsidian: #0e0603;
+        --espresso: #170c07;
+        --umber: #24130c;
+        --card-dark: #1a0e09;
+        --sienna: #591e0b;
+        --copper: #9b4428;
+        --amber: #d98a56;
+        --cream: #f1e4cf;
+        --ivory: #f8f1e4;
+        --sand: #eecfaf;
+        --stone: #b8a38c;
+        --line-dark: rgba(238, 207, 175, 0.18);
+        --parchment: #f4eae0;
+        --parchment-low: #efe2cf;
+        --parchment-card: #fbf6ee;
+        --ink: #0e0603;
+        --ink-muted: #4f3a2f;
+        --line-light: #d1bea9;
+        --font-serif: "Cormorant Garamond", Georgia, serif;
+        --font-sans: "Lato", system-ui, sans-serif;
+        --font-display: "Outfit", system-ui, sans-serif;
+        --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--obsidian);
+        color: var(--cream);
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      img { max-width: 100%; display: block; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      a { color: inherit; text-decoration: none; }
+      .container { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+      @media (min-width: 768px) { .container { padding: 0 32px; } }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+
+      /* Typography helpers */
+      .kicker {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--amber);
+      }
+      .kicker-light { color: #8a391d; }
+      .h-serif {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        margin: 0;
+      }
+      .display-lg { font-size: clamp(2.3rem, 5vw, 4.4rem); }
+      .display-md { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+      .headline-sm { font-size: 1.45rem; }
+      .tabular { font-variant-numeric: tabular-nums; }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 12px 22px; border-radius: 4px; border: 1px solid transparent;
+        font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+        cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+      }
+      .btn-primary { background: var(--amber); color: var(--obsidian); border-color: var(--amber); }
+      .btn-primary:hover { background: var(--sand); border-color: var(--sand); }
+      .btn-dark { background: var(--obsidian); color: var(--cream); border-color: var(--obsidian); }
+      .btn-dark:hover { background: #8a391d; border-color: #8a391d; }
+      .btn-outline { background: transparent; color: var(--cream); border-color: var(--line-dark); }
+      .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+      .btn-outline-light { background: transparent; color: var(--ink); border-color: var(--ink); }
+      .btn-outline-light:hover { background: var(--ink); color: var(--cream); }
+
+      /* Header */
+      .site-header {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(14, 6, 3, 0.92); backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line-dark);
+      }
+      .header-inner {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding-top: 14px; padding-bottom: 14px;
+      }
+      .brand-title { font-family: var(--font-serif); font-size: 19px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+      @media (min-width: 640px) { .brand-title { font-size: 22px; } }
+      .brand-sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-top: 4px; display: block; }
+      @media (min-width: 640px) { .brand-sub { font-size: 10px; } }
+      .nav-desktop { display: none; align-items: center; gap: 22px; font-size: 13px; }
+      @media (min-width: 1180px) { .nav-desktop { display: flex; } }
+      .nav-desktop a { position: relative; white-space: nowrap; color: var(--cream); transition: color 0.2s; }
+      .nav-desktop a:hover, .nav-desktop a.is-active { color: var(--sand); }
+      .nav-desktop a::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+        background: var(--sand); transform: scaleX(0); transform-origin: right; transition: transform 0.25s ease;
+      }
+      .nav-desktop a:hover::after, .nav-desktop a.is-active::after { transform: scaleX(1); transform-origin: left; }
+      .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+      .header-actions .btn-primary { display: none; }
+      @media (min-width: 640px) { .header-actions .btn-primary { display: inline-flex; } }
+      .menu-toggle {
+        display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center;
+        border: 1px solid var(--line-dark); border-radius: 4px; background: var(--card-dark); cursor: pointer;
+      }
+      @media (min-width: 1180px) { .menu-toggle { display: none; } }
+      .scroll-rail { height: 2px; width: 100%; background: transparent; overflow: hidden; }
+      .scroll-bar { height: 100%; width: 100%; background: var(--amber); transform-origin: left; transform: scaleX(0); }
+      .mobile-drawer { display: none; border-top: 1px solid var(--line-dark); background: var(--espresso); padding: 18px 24px 24px; }
+      .mobile-drawer.open { display: block; }
+      .mobile-drawer a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line-dark); font-size: 15px; }
+
+      /* Section wrappers */
+      .section-dark { background: var(--obsidian); color: var(--cream); border-bottom: 1px solid var(--line-dark); padding: 72px 0; }
+      .section-light { background: var(--parchment); color: var(--ink); border-bottom: 1px solid var(--line-light); padding: 76px 0; }
+      .section-light-alt { background: var(--parchment-low); color: var(--ink); border-bottom: 1px solid var(--line-light); padding: 76px 0; }
+      .section-head {
+        display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;
+        padding-bottom: 28px; border-bottom: 1px solid var(--line-light); margin-bottom: 36px;
+      }
+      .section-head-dark { border-bottom-color: var(--line-dark); }
+
+      /* Fallback image tile */
+      .img-wrap { position: relative; overflow: hidden; background: var(--umber); }
+      .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+      .img-fallback {
+        position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 16px; gap: 6px;
+        background: radial-gradient(circle at 30% 20%, #3b2014, #170c07);
+        color: var(--cream);
+      }
+      .img-wrap.is-broken img { display: none; }
+      .img-wrap.is-broken .img-fallback { display: flex; }
+
+      /* 0. Conveyor Belt */
+      .belt-section { background: var(--obsidian); border-bottom: 1px solid var(--line-dark); padding: 44px 0 64px; position: relative; }
+      .belt-topbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+      .tray-wrap { position: relative; }
+      .tray-btn {
+        display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px;
+        background: var(--card-dark); border: 1px solid var(--line-dark); color: var(--cream); cursor: pointer;
+        font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      }
+      .tray-btn:hover { border-color: var(--amber); }
+      .tray-count {
+        min-width: 24px; height: 24px; border-radius: 999px; background: var(--amber); color: var(--obsidian);
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 700; padding: 0 6px;
+      }
+      .tray-popover {
+        display: none; position: absolute; right: 0; top: calc(100% + 8px); width: 320px; max-width: calc(100vw - 32px);
+        background: var(--card-dark); border: 1px solid var(--line-dark); border-radius: 6px; padding: 16px;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.55); z-index: 30;
+      }
+      .tray-popover.open { display: block; }
+      .belt-viewport {
+        position: relative; overflow: hidden; padding: 26px 0;
+        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      }
+      .belt-rail {
+        position: relative;
+        background: linear-gradient(180deg, rgba(238,207,175,0.08), rgba(14,6,3,0.92));
+        border-top: 1px solid rgba(238,207,175,0.2); border-bottom: 2px solid #2b1810;
+        padding: 20px 0;
+      }
+      .belt-track {
+        display: flex; gap: 28px; width: max-content;
+        animation: beltMove 38s linear infinite;
+      }
+      .belt-viewport:hover .belt-track, .belt-track.paused { animation-play-state: paused; }
+      @keyframes beltMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .belt-plate {
+        width: 196px; flex: none; background: transparent; border: 0; padding: 6px;
+        cursor: pointer; text-align: center; transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .belt-plate:hover { transform: translateY(-10px) scale(1.04); }
+      .plate-rim {
+        width: 164px; height: 164px; margin: 0 auto 10px; border-radius: 999px; padding: 10px;
+        background: linear-gradient(145deg, #f8f1e4, #e4d5c1);
+        border: 3px solid var(--tier-color, var(--amber));
+        box-shadow: 0 18px 26px rgba(0,0,0,0.45), inset 0 2px 5px rgba(255,255,255,0.8);
+      }
+      .plate-rim .img-wrap { width: 100%; height: 100%; border-radius: 999px; }
+      .plate-name { font-family: var(--font-serif); font-size: 16px; color: var(--cream); display: block; line-height: 1.2; }
+      .plate-price { font-family: var(--font-mono); font-size: 11px; color: var(--amber); margin-top: 3px; display: block; }
+      .belt-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+      .tier-legend { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--stone); }
+      .tier-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+
+      /* 0b. Dish Orbit Carousel */
+      .orbit-section { background: var(--espresso); border-bottom: 1px solid var(--line-dark); padding: 72px 0; position: relative; overflow: hidden; }
+      .orbit-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+      @media (min-width: 1024px) { .orbit-grid { grid-template-columns: 320px 1fr 290px; } }
+      .orbit-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 300px; }
+      .orbit-arc { position: absolute; width: 380px; height: 380px; pointer-events: none; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+      .orbit-plate-lg {
+        width: 260px; height: 260px; border-radius: 999px; padding: 12px; position: relative; z-index: 2;
+        background: linear-gradient(145deg, #f8f1e4, #dfd0bc);
+        box-shadow: 0 28px 50px rgba(0,0,0,0.55);
+        transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s;
+      }
+      .orbit-plate-lg .img-wrap { width: 100%; height: 100%; border-radius: 999px; }
+      .orbit-title-1 { font-family: var(--font-display); font-weight: 200; font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; margin: 8px 0 0; }
+      .orbit-title-2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.3rem, 4.4vw, 3.6rem); line-height: 0.96; text-transform: uppercase; letter-spacing: -0.03em; color: var(--sand); margin: 2px 0 18px; }
+      .orbit-card {
+        background: var(--card-dark); border: 1px solid var(--line-dark); border-radius: 16px; padding: 22px;
+        box-shadow: 0 20px 44px rgba(0,0,0,0.4);
+      }
+      .orbit-tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--line-dark); padding-bottom: 10px; margin-bottom: 16px; }
+      .orbit-tab { background: 0; border: 0; padding: 4px 0; font-size: 12.5px; color: var(--stone); cursor: pointer; font-weight: 600; }
+      .orbit-tab.active { color: var(--cream); border-bottom: 2px solid var(--amber); }
+      .orbit-badge {
+        display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+        width: 50px; height: 60px; border-radius: 10px; color: var(--obsidian); font-family: var(--font-display);
+        font-size: 24px; font-weight: 800; float: left; margin-right: 14px;
+      }
+      .orbit-ing { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 12px 0 0; list-style: none; }
+      .orbit-ing li { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(241,228,207,0.09); border: 1px solid var(--line-dark); }
+      .orbit-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; align-items: center; justify-content: center; }
+      .orbit-thumb {
+        display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 12px;
+        background: transparent; border: 1px solid transparent; cursor: pointer; width: 102px; transition: all 0.2s;
+      }
+      .orbit-thumb.active { background: var(--card-dark); border-color: var(--amber); }
+      .orbit-thumb .img-wrap { width: 52px; height: 52px; border-radius: 999px; border: 2px solid var(--sand); }
+      .orbit-thumb span { font-size: 11px; color: var(--cream); text-align: center; line-height: 1.2; }
+
+      /* 0c. Menu Item Cards */
+      .filter-bar {
+        display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 4px;
+        background: #e8d8c2; border: 1px solid var(--line-light);
+      }
+      .filter-btn {
+        border: 0; background: transparent; color: var(--ink-muted); padding: 7px 14px; border-radius: 3px;
+        font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      }
+      .filter-btn.active { background: var(--ink); color: var(--cream); }
+      .cards-grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 24px; }
+      .menu-card {
+        background: var(--parchment-card); border: 1px solid var(--line-light); border-radius: 6px;
+        overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+      .menu-card:hover { transform: translateY(-3px); border-color: #8a391d; box-shadow: 0 12px 26px rgba(14,6,3,0.08); }
+      .menu-card-media { position: relative; }
+      .menu-card-media .img-wrap { aspect-ratio: 4/3; cursor: pointer; }
+      .menu-card:hover .menu-card-media img { transform: scale(1.05); }
+      .menu-badge {
+        position: absolute; top: 10px; left: 10px; background: rgba(14,6,3,0.88); color: var(--cream);
+        font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; padding: 4px 8px; border-radius: 3px;
+      }
+      .diet-stamp {
+        position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 2px;
+        background: rgba(251,246,238,0.95); border: 1px solid var(--line-light);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .diet-stamp i { width: 9px; height: 9px; border-radius: 999px; display: block; }
+      .add-anchor { position: absolute; right: 12px; bottom: -16px; z-index: 5; }
+      .add-btn {
+        min-width: 86px; height: 34px; padding: 0 14px; border-radius: 4px;
+        background: var(--parchment-card); border: 1px solid #8a391d; color: #8a391d;
+        font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; cursor: pointer;
+        box-shadow: 0 4px 10px rgba(14,6,3,0.12);
+      }
+      .add-btn:hover { background: #8a391d; color: var(--ivory); }
+      .stepper {
+        display: inline-flex; align-items: center; height: 34px; border-radius: 4px;
+        background: #8a391d; color: var(--ivory); overflow: hidden; box-shadow: 0 4px 10px rgba(14,6,3,0.16);
+      }
+      .stepper button { width: 30px; height: 100%; border: 0; background: transparent; cursor: pointer; font-weight: 700; font-size: 15px; }
+      .stepper button:hover { background: rgba(0,0,0,0.2); }
+      .stepper span { padding: 0 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+      .menu-card-body { padding: 24px 16px 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
+      .menu-card-foot { padding-top: 12px; border-top: 1px solid var(--line-light); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+
+      /* 1. 3D Orbit Cards Hero */
+      .hero-orbit {
+        background: radial-gradient(ellipse 70% 55% at 50% 58%, rgba(217,138,86,0.16), transparent 72%), var(--obsidian);
+        border-bottom: 1px solid var(--line-dark); padding: 72px 0 84px; overflow: hidden; position: relative;
+      }
+      .hero-copy { max-width: 820px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      .hero-copy h1 em { font-style: italic; color: var(--amber); font-weight: 500; }
+      .orbit-3d-stage {
+        position: relative; perspective: 1350px; transform-style: preserve-3d;
+        height: 460px; margin-top: 44px; display: flex; align-items: center; justify-content: center;
+      }
+      .orbit-3d-portrait {
+        position: relative; width: 178px; aspect-ratio: 3/4; border-radius: 90px 90px 10px 10px;
+        overflow: hidden; border: 1px solid var(--line-dark); box-shadow: 0 24px 54px rgba(0,0,0,0.6);
+        transform: translateZ(-10px);
+      }
+      .orbit-3d-ring {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        transform-style: preserve-3d; pointer-events: none;
+        animation: ringSpin 38s linear infinite;
+      }
+      .orbit-3d-stage:hover .orbit-3d-ring { animation-play-state: paused; }
+      @keyframes ringSpin {
+        from { transform: rotateX(-10deg) rotateY(0deg); }
+        to { transform: rotateX(-10deg) rotateY(360deg); }
+      }
+      .orbit-3d-tile {
+        position: absolute; width: 136px; height: 172px; border-radius: 8px; overflow: hidden;
+        pointer-events: auto; cursor: pointer; text-align: left; padding: 0;
+        border: 1px solid rgba(238,207,175,0.45); background: var(--card-dark); color: var(--cream);
+        box-shadow: 0 18px 34px rgba(0,0,0,0.45); transition: border-color 0.2s;
+      }
+      .orbit-3d-tile:hover { border-color: var(--amber); }
+      .orbit-3d-tile.is-glass {
+        padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+        background: rgba(26,14,9,0.88); backdrop-filter: blur(12px);
+      }
+      .hero-note {
+        display: none; position: absolute; width: 225px; padding: 14px; border-radius: 6px;
+        background: rgba(26,14,9,0.9); border: 1px solid var(--line-dark); color: var(--cream);
+        text-align: left; cursor: pointer; backdrop-filter: blur(10px);
+      }
+      .hero-note:hover { border-color: var(--amber); }
+      @media (min-width: 1080px) {
+        .hero-note { display: block; }
+        .hero-note-left { left: 20px; top: 34px; transform: translateZ(360px); }
+        .hero-note-right { right: 20px; bottom: 34px; transform: translateZ(360px); }
+      }
+
+      /* Grids for editorial sections */
+      .split-2 { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+      @media (min-width: 960px) { .split-2 { grid-template-columns: 5fr 7fr; } }
+      .cards-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+      .rest-card {
+        background: var(--parchment-card); border: 1px solid var(--line-light); border-radius: 4px;
+        overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.25s, border-color 0.25s;
+      }
+      .rest-card:hover { transform: translateY(-4px); border-color: #8a391d; }
+      .rest-card:hover .img-wrap img { transform: scale(1.05); }
+      .rest-card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .rest-card-foot { padding: 14px 20px; border-top: 1px solid var(--line-light); display: flex; justify-content: space-between; align-items: center; }
+
+      .cuisine-tile {
+        position: relative; aspect-ratio: 3/4; border-radius: 4px; overflow: hidden; border: 1px solid var(--line-light);
+        cursor: pointer; text-align: left; padding: 0; background: var(--obsidian);
+      }
+      .cuisine-tile:hover img { transform: scale(1.06); }
+      .cuisine-overlay {
+        position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+        background: linear-gradient(to top, rgba(14,6,3,0.92), rgba(14,6,3,0.35) 55%, transparent); color: var(--cream);
+      }
+
+      .exp-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      @media (min-width: 768px) {
+        .exp-grid { grid-template-columns: repeat(12, 1fr); }
+        .span-7 { grid-column: span 7; }
+        .span-5 { grid-column: span 5; }
+        .span-4 { grid-column: span 4; }
+        .span-12 { grid-column: span 12; }
+      }
+      .exp-card {
+        position: relative; min-height: 290px; border-radius: 4px; overflow: hidden;
+        border: 1px solid var(--line-light); cursor: pointer; text-align: left; padding: 0; background: var(--obsidian);
+      }
+
+      .journal-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+      @media (min-width: 960px) { .journal-grid { grid-template-columns: 7fr 5fr; } }
+      .article-row {
+        display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding-bottom: 18px;
+        border-bottom: 1px solid var(--line-light); cursor: pointer; align-items: center;
+      }
+      .article-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+      .testimonial-box { background: var(--parchment-card); border: 1px solid var(--line-light); border-radius: 4px; padding: 36px; }
+      .newsletter-box {
+        background: var(--card-dark); border: 1px solid var(--line-dark); border-radius: 4px; padding: 40px;
+        display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center;
+      }
+      @media (min-width: 900px) { .newsletter-box { grid-template-columns: 1fr 1fr; } }
+      .field {
+        width: 100%; padding: 12px 14px; border-radius: 4px; border: 1px solid var(--line-dark);
+        background: var(--obsidian); color: var(--cream); font-size: 15px;
+      }
+      .field-light { background: #fff; color: var(--ink); border-color: var(--line-light); }
+
+      /* Footer */
+      .site-footer { background: var(--obsidian); color: var(--cream); padding: 64px 0 36px; border-top: 1px solid var(--line-dark); }
+      .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px; padding-bottom: 40px; border-bottom: 1px solid var(--line-dark); }
+
+      /* Floating buttons & toast */
+      .fab {
+        position: fixed; bottom: 20px; z-index: 40; height: 42px; padding: 0 16px; border-radius: 4px;
+        background: var(--card-dark); color: var(--cream); border: 1px solid var(--line-dark);
+        font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+        cursor: pointer; box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      }
+      .fab:hover { border-color: var(--amber); color: var(--amber); }
+      .fab-saved { right: 20px; }
+      .fab-top { left: 20px; display: none; }
+      .toast {
+        position: fixed; bottom: 72px; right: 20px; z-index: 60; max-width: 360px;
+        background: var(--espresso); color: var(--cream); border: 1px solid var(--amber);
+        border-radius: 4px; padding: 12px 18px; font-size: 13.5px; box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+        display: none;
+      }
+      .toast.show { display: block; }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 70; background: rgba(14,6,3,0.78); backdrop-filter: blur(6px);
+        display: none; align-items: center; justify-content: center; padding: 18px;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal-panel {
+        width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+        background: var(--parchment-card); color: var(--ink); border: 1px solid var(--line-light);
+        border-radius: 6px; padding: 28px; position: relative; box-shadow: 0 28px 80px rgba(0,0,0,0.6);
+      }
+      .modal-close {
+        position: sticky; top: 0; float: right; width: 36px; height: 36px; border-radius: 4px;
+        background: var(--ink); color: var(--cream); border: 0; cursor: pointer; font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home">
+          <span class="brand-title">THE FOOD JOURNAL</span>
+          <span class="brand-sub">Discover. Taste. Experience.</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <a href="#tasting-belt">Tasting Belt</a>
+          <a href="#dish-orbit">Dish Orbit</a>
+          <a href="#menu-cards">Menu</a>
+          <a href="#home">Home</a>
+          <a href="#restaurants">Restaurants</a>
+          <a href="#flavours">Cuisines</a>
+          <a href="#chef-stories">Chef Stories</a>
+          <a href="#journal">Journal</a>
+          <a href="#recipes">Recipes</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn btn-primary" type="button" onclick="openReservation()">Reserve a Table</button>
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" onclick="toggleMobileNav()">&#9776;</button>
+        </div>
+      </div>
+      <div class="scroll-rail"><div class="scroll-bar" id="scrollBar"></div></div>
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#tasting-belt" onclick="toggleMobileNav()">Tasting Belt</a>
+        <a href="#dish-orbit" onclick="toggleMobileNav()">Dish Orbit</a>
+        <a href="#menu-cards" onclick="toggleMobileNav()">Menu Cards</a>
+        <a href="#home" onclick="toggleMobileNav()">Home</a>
+        <a href="#restaurants" onclick="toggleMobileNav()">Restaurants</a>
+        <a href="#flavours" onclick="toggleMobileNav()">Cuisines</a>
+        <a href="#chef-stories" onclick="toggleMobileNav()">Chef Stories</a>
+        <a href="#journal" onclick="toggleMobileNav()">Journal</a>
+        <a href="#recipes" onclick="toggleMobileNav()">Recipes</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 0. Revolving Tasting Counter Belt -->
+      <section id="tasting-belt" class="belt-section">
+        <div class="container">
+          <div class="belt-topbar">
+            <div>
+              <span class="kicker">Interactive Tasting Belt · Issue 14</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">Savour the Revolving Counter</h2>
+              <p style="color:var(--stone); max-width:560px; margin:8px 0 0;">
+                Hover to pause or select any porcelain plate to inspect chef notes and add it to your evening tasting tray.
+              </p>
+            </div>
+            <div class="tray-wrap">
+              <button type="button" class="tray-btn" onclick="toggleTray()" aria-expanded="false" id="trayBtn">
+                <span>Tasting Tray</span>
+                <span class="tray-count tabular" id="trayCount">0</span>
+              </button>
+              <div class="tray-popover" id="trayPopover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="belt-rail">
+          <div class="belt-viewport">
+            <div class="belt-track" id="beltTrack"></div>
+          </div>
+        </div>
+        <div class="container belt-controls">
+          <div class="tier-legend">
+            <span><i class="tier-dot" style="background:#eecfaf"></i>€18</span>
+            <span><i class="tier-dot" style="background:#d98a56"></i>€24</span>
+            <span><i class="tier-dot" style="background:#9b4428"></i>€28</span>
+            <span><i class="tier-dot" style="background:#8fa89b"></i>€38</span>
+            <span><i class="tier-dot" style="background:#591e0b"></i>€44</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="beltPauseBtn" onclick="toggleBeltPause()">Pause Belt</button>
+            <button type="button" class="btn btn-primary" onclick="reserveFromTray()">Reserve Tasting Table</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 0b. Signature Dish Orbit Carousel -->
+      <section id="dish-orbit" class="orbit-section">
+        <div class="container">
+          <div class="orbit-grid" id="orbitContent"></div>
+          <div class="orbit-thumbs" id="orbitThumbs"></div>
+        </div>
+      </section>
+
+      <!-- 0c. Curated Menu Item Cards -->
+      <section id="menu-cards" class="section-light-alt">
+        <div class="container">
+          <div class="section-head">
+            <div style="max-width:560px;">
+              <span class="kicker kicker-light">À La Carte Selection · Issue 14</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">Curated Plates to Order or Savour.</h2>
+              <p style="color:var(--ink-muted); margin:10px 0 0;">
+                Compose a personal flight from our partner kitchens and test-kitchen classics, or inspect any plate for full chef notes.
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+              <div class="filter-bar" role="tablist" aria-label="Filter menu plates">
+                <button type="button" class="filter-btn active" onclick="setMenuFilter('all', this)">All Plates</button>
+                <button type="button" class="filter-btn" onclick="setMenuFilter('tasting', this)">Tasting Rooms</button>
+                <button type="button" class="filter-btn" onclick="setMenuFilter('kitchen', this)">Test Kitchen</button>
+                <button type="button" class="filter-btn" onclick="setMenuFilter('global', this)">World Editions</button>
+              </div>
+              <button type="button" class="btn btn-dark tabular" id="menuCartBtn" onclick="reserveFromMenu()">Book Tasting Table</button>
+            </div>
+          </div>
+          <div class="cards-grid-4" id="menuCardsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 1. 3D Orbit Cards Homepage Hero -->
+      <section id="home" class="hero-orbit">
+        <div class="container">
+          <div class="hero-copy">
+            <span class="kicker">International Culinary &amp; Lifestyle Edition · Issue 14</span>
+            <h1 class="h-serif display-lg">
+              Discover Food. <em>Explore Flavours.</em> Create Memories.
+            </h1>
+            <p style="color:var(--stone); max-width:600px; font-size:17px; margin:0;">
+              An international curation of extraordinary dining rooms, heritage kitchens, and intimate chef stories crafted for those who travel by palate.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; padding-top:8px;">
+              <a class="btn btn-primary" href="#restaurants">Explore Restaurants &rarr;</a>
+              <a class="btn btn-outline" href="#journal">Discover Food Stories</a>
+            </div>
+          </div>
+
+          <div class="orbit-3d-stage" id="heroOrbitStage">
+            <button type="button" class="hero-note hero-note-left" onclick="document.getElementById('restaurants').scrollIntoView({behavior:'smooth'})">
+              <span class="kicker" style="font-size:10px;">Curated Dining Guide</span>
+              <div class="h-serif" style="font-size:19px; margin-top:4px;">Four Signature Atmospheres</div>
+              <div style="font-size:12.5px; color:var(--stone); margin-top:4px;">From limestone courtyards in Paris to live-fire dining in New Delhi.</div>
+            </button>
+
+            <button type="button" class="hero-note hero-note-right" onclick="openArticle('chef-vikramaditya-nair')">
+              <span class="kicker" style="font-size:10px;">Behind the Apron</span>
+              <div class="h-serif" style="font-size:19px; margin-top:4px;">Chef Vikramaditya Nair</div>
+              <div style="font-size:12.5px; color:var(--stone); margin-top:4px;">Smoke, sea breeze, and patience inside Saffron &amp; Ember.</div>
+            </button>
+
+            <div class="orbit-3d-portrait" id="heroPortraitWrap"></div>
+            <div class="orbit-3d-ring" id="heroOrbitRing"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Editorial Introduction -->
+      <section id="about" class="section-light">
+        <div class="container split-2">
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <span class="kicker kicker-light">Editor's Note</span>
+            <h2 class="h-serif display-md">More Than Just Food. It's an Experience.</h2>
+            <p style="color:var(--ink-muted); font-size:17px; margin:0;">
+              Every memorable meal begins long before the first course arrives at the table. It lives in the morning hush of a spice market in Old Delhi, the patient fold of hand-rolled pasta in Emilia-Romagna, and the quiet confidence of a chef seasoning broth by instinct.
+            </p>
+            <p style="color:var(--ink-muted); margin:0;">
+              The Food Journal brings together discerning restaurant guides, long-form culinary essays, and heirloom kitchen recipes in one tactile publication.
+            </p>
+            <div style="padding-top:16px; border-top:1px solid var(--line-light); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:700;">Elena Vance-Moretti</div>
+                <div style="font-family:var(--font-mono); font-size:11px; color:var(--ink-muted);">Editor-in-Chief · London &amp; Milan</div>
+              </div>
+              <button type="button" class="btn btn-outline-light" onclick="openArticle('indias-street-food-diaries')">Read Issue 14 &rarr;</button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:2fr 1fr; gap:16px; align-items:end;" id="editorialIntroMedia"></div>
+        </div>
+      </section>
+
+      <!-- 3. Featured Restaurants -->
+      <section id="restaurants" class="section-light-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker kicker-light">Curated Dining Guide</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">Places Worth Savouring.</h2>
+            </div>
+            <p style="color:var(--ink-muted); max-width:400px; margin:0;">
+              Vetted dining rooms across four signature atmospheres, from candlelit tasting counters to open-air skyline terraces.
+            </p>
+          </div>
+          <div class="cards-grid-4" id="restaurantsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. Global Cuisines -->
+      <section id="flavours" class="section-light">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker kicker-light">Global Palate</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">A World of Flavours</h2>
+            </div>
+            <p style="color:var(--ink-muted); max-width:400px; margin:0;">
+              Select a culinary tradition to explore signature dishes, regional ingredients, and our editors' favourite tables.
+            </p>
+          </div>
+          <div class="cards-grid-3" id="cuisinesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 5. Experiences -->
+      <section id="experiences" class="section-light-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker kicker-light">Curated Moods</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">Find Your Next Food Experience</h2>
+            </div>
+          </div>
+          <div class="exp-grid" id="experiencesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 6. Behind the Apron -->
+      <section id="chef-stories" class="section-dark">
+        <div class="container split-2" id="chefSpotlightWrap"></div>
+      </section>
+
+      <!-- 7. Journal Stories -->
+      <section id="journal" class="section-light">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker kicker-light">Editorial Dispatches</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">The Journal — Stories Beyond the Plate.</h2>
+            </div>
+            <button type="button" class="btn btn-outline-light" onclick="openArticle('indias-street-food-diaries')">Read Cover Story</button>
+          </div>
+          <div class="journal-grid" id="journalGrid"></div>
+        </div>
+      </section>
+
+      <!-- 8. Recipes -->
+      <section id="recipes" class="section-light-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker kicker-light">Test Kitchen</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">From Our Kitchen to Yours</h2>
+            </div>
+            <p style="color:var(--ink-muted); max-width:400px; margin:0;">
+              Timeless, thoroughly tested recipes from our culinary editors — scale servings directly inside each recipe sheet.
+            </p>
+          </div>
+          <div class="cards-grid-4" id="recipesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 9. Testimonials -->
+      <section class="section-light">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker kicker-light">Reader Notes</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">Words from Our Food Lovers</h2>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-outline-light" aria-label="Previous testimonial" onclick="stepTestimonial(-1)">&larr;</button>
+              <button type="button" class="btn btn-outline-light" aria-label="Next testimonial" onclick="stepTestimonial(1)">&rarr;</button>
+            </div>
+          </div>
+          <div class="testimonial-box" id="testimonialBox"></div>
+        </div>
+      </section>
+
+      <!-- 10. Newsletter -->
+      <section class="section-dark">
+        <div class="container">
+          <div class="newsletter-box">
+            <div>
+              <span class="kicker">Weekly Dispatch</span>
+              <h2 class="h-serif display-md" style="margin-top:6px;">Good Food. Great Stories. Straight to Your Inbox.</h2>
+              <p style="color:var(--stone); margin:10px 0 0;">
+                Receive our Sunday editorial letter featuring new restaurant openings, chef interviews, and seasonal kitchen recipes.
+              </p>
+            </div>
+            <form onsubmit="submitNewsletter(event)" style="display:flex; flex-direction:column; gap:12px;">
+              <label for="nlEmail" class="kicker" style="font-size:10.5px;">Email address</label>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input id="nlEmail" type="email" required class="field" placeholder="you@thefoodjournal.com" style="flex:1; min-width:210px;" />
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+              </div>
+              <div id="nlStatus" style="font-size:13px; color:var(--amber);"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand-title">THE FOOD JOURNAL</div>
+            <p style="color:var(--stone); font-size:14px; margin-top:10px;">
+              An international curation of extraordinary dining rooms, heritage kitchens, and intimate chef stories.
+            </p>
+          </div>
+          <div>
+            <div class="kicker" style="margin-bottom:10px;">Explore</div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--stone);">
+              <a href="#tasting-belt">Tasting Belt</a>
+              <a href="#dish-orbit">Dish Orbit</a>
+              <a href="#menu-cards">Curated Plates</a>
+              <a href="#restaurants">Restaurants</a>
+            </div>
+          </div>
+          <div>
+            <div class="kicker" style="margin-bottom:10px;">Editorial</div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--stone);">
+              <a href="#chef-stories">Chef Stories</a>
+              <a href="#journal">The Journal</a>
+              <a href="#recipes">Test Kitchen</a>
+              <a href="#flavours">World Cuisines</a>
+            </div>
+          </div>
+          <div>
+            <div class="kicker" style="margin-bottom:10px;">Concierge</div>
+            <button type="button" class="btn btn-primary" onclick="openReservation()">Reserve a Table</button>
+          </div>
+        </div>
+        <div style="padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:var(--font-mono); font-size:11px; color:var(--stone);">
+          <span>&copy; 2026 The Food Journal. All rights reserved.</span>
+          <span>Issue 14 · Standalone HTML Edition</span>
+        </div>
+      </div>
+    </footer>
+
+    <button type="button" class="fab fab-top" id="backTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr; Top</button>
+    <button type="button" class="fab fab-saved" id="savedFab" onclick="openSavedModal()">Saved (0)</button>
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+      <div class="modal-panel" role="dialog" aria-modal="true" id="modalPanel"></div>
+    </div>
+
+    <script>
+      const HERO_IMAGE = "https://lh3.googleusercontent.com/aida/ALJJyrBncttKyBR91PC0PLrW6eJg6IG7v6aXyya_0WmZiPzDY2KWQozmzJ5iarjUTzZSLQgtPbDAhOhZZoh4ARxdLkKSO_4nb7wnWCzhKk_4IukQO7TDpYrBsyPIqsmwzEE99jQGiEaWSSK9aKtPmHMgoRXzqYT3zJ0Ln00h4fjR28iW9Goi3PVjlDnO60bzNqhwBVbHofJoDO5_YfaNx_4hnxVtMs3FwTy_NluMcuACsDDPtonYu5fTt-Y8bp7vpH9u";
+      const INTRO_MAIN = "https://lh3.googleusercontent.com/aida/ALJJyrB40LjtASFtqPsiwSTbHYxdUFlnAEX4C06j2gEbDNMbAirnuAf26Pw0rnbK75pVsn89vqOIfvlPsOqFxlbfbs_TjEGZpBW6uNigEnHAp0nNbppmyqVsxvIos4kYzrPVEXNg4ryMWoPrHgvQZ7q73dg5PHDJ_CaMR08IaVMWIpIa95p0fadY8L-uM77rvG9r9Kl0vYDwYA0dbPzQymwrvhm1uGyaPrk6g6MpxFkll6CDr0arXsJuv5wXogOKHa8cxw";
+      const INTRO_ACCENT = "https://lh3.googleusercontent.com/aida/ALJJyrBsHeHsRoRobnyPAu5W_RGl2GEOz9ledLoi9-zaWzkU3JYSGK-qkp-1PzNcrkK45MnhAscTnvcYy-i_X4bW_KlCdBgf14CoPgujuNu_nbUqefqw7d5ByLjJeo7g_9cY5GqrbCUvvg4DMUAHVXXkap30iT-gFyM6apNuHREFSBeUZKacX3nOa-dnX3SmFF4dwm0VjWD6ayCxKrDrLOpLtT2LRzhTcZY9OseavnmevBLa2E1NpUnrgGZApbn48WxVngCa";
+
+      const CHEF = {
+        name: "Chef Vikramaditya Nair",
+        role: "Chef-Patron · Saffron & Ember, New Delhi",
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrDfZWGUvccRh_p-JNjifItr86qV2evIQmlJzGFMbNZThvnWfMHzQUqn2oPZ-T06WEyy9NiDEAHSUhOFMsfjBZDPr5qSqAQMnfGziMQks1rBVGDrLVcRd1qxmLmSIxulM4hdomPysIaCvmYxyG7gRTK8Hy9QRGeyXB0zbCKHdCobs74Z-fYIVGOkS4S32hg-Dg8oAgdvgSIzxbGbmjqst0f55HUU0nEv_32jAWg_WxbfwuCix_SHD-5l",
+        bio: "Trained along the spice coast of Kerala before spending a decade in Michelin-starred kitchens across Copenhagen and Kyoto, Chef Nair returned home to build a tasting room rooted in Indian fermentation, wild coastal botanicals, and live-fire cooking.",
+        quote: "Technique should never announce itself. If a guest remembers the warmth of roasted coconut and sea breeze over the plating, we have done our job.",
+        signatureDish: "Smoked Malabar Scallop with Kokum & Fermented Black Garlic"
+      };
+
+      const RESTAURANTS = [
+        { id: "latelier-lumiere", name: "L'Atelier Lumière", category: "Luxury Fine Dining", cuisine: "French Gastronomy", city: "Paris, France", rating: "4.9", priceAvg: "€240 avg.", chef: "Jean-Luc Moreau", hours: "Tue – Sat · 19:00 – 23:00", dressCode: "Smart Evening", neighborhood: "8th Arrondissement", summary: "Seven-course seasonal tasting menu celebrating coastal shellfish and aged Burgundy vintages.", note: "Tucked behind a quiet limestone courtyard near Parc Monceau, L’Atelier Lumière balances classical French sauce work with crystalline modern restraint.", highlights: ["Hand-dived Brittany scallop with saffron emulsion and sea fennel", "Line-caught turbot poached in smoked butter and champagne velouté", "Aged Comté soufflé with wild Jura morels", "Roasted pear tartlet with buckwheat ice cream"], pairing: "640 cellar labels anchored by small-grower white Burgundies.", image: "https://lh3.googleusercontent.com/aida/ALJJyrCMFFO7lYjUW7yywjmBzgItw_ahrSe5-grndTvIH7zjpQOGwQH67BHV_fcaIPL2ZhsF_-YhPXnujauG_bvaRoDJ_Np7AVha4RLP6jG56hJ_VLl-h855MP8oeWnzDsrjWURUDWGp3CRztIPAusZPzBZ-32AyQ6hgAe_C7-Xdko2XXHU7yg4H9aF10UIblx75UfdBORQ0Oj3flsvbL8UXpIqGdbXEXqPWrCW4A8lhUMg2Nc4WJWSOR1V7a3fk" },
+        { id: "saffron-and-ember", name: "Saffron & Ember", category: "Contemporary Indian", cuisine: "Modern Indian", city: "New Delhi, India", rating: "4.8", priceAvg: "₹4,500 avg.", chef: "Vikramaditya Nair", hours: "Wed – Sun · 18:30 – 23:30", dressCode: "Contemporary Chic", neighborhood: "Mehrauli", summary: "Regional heirloom grains, wood-fired tandoor cuts, and botanical spice reductions.", note: "Overlooking historic sandstone arches, Saffron & Ember reimagines India’s vast regional larder through live-fire discipline and house ferments.", highlights: ["Smoked Malabar scallop with kokum & fermented black garlic", "Wood-fired lamb rack crusted in Tellicherry pepper and mint ash", "Heirloom black rice khichdi with aged ghee", "Cardamom-infused milk cake with rosehip granita"], pairing: "House-crafted botanical infusions, smoked teas, and crisp Rieslings.", image: "https://lh3.googleusercontent.com/aida/ALJJyrD0rvwgEWRhQIZjVspJ2mQrKwKh9IFR15SQyiH4XwufmRRIMVOPVHJ6PU02hdorMGJCxg5uTaukR35aueERot4ovDs69irWjcWSc4qyy99YFA5vcb9r1af49fbwecMOSZtRR8JoWY09YUfsM00hpe8_nG6RL-LCQtrFWQLNPZtOdfrkCh2e9K9PbHoGHubHitG5cTqNN8qg_1O_8-XY2fAGn5iEAUdOtHSyqklcLyQDdyL11YVBvYxZrd2YGhw6GR6hxHM" },
+        { id: "osteria-del-borgo", name: "Osteria del Borgo", category: "Italian Dining", cuisine: "Tuscan Trattoria", city: "Florence, Italy", rating: "4.9", priceAvg: "€95 avg.", chef: "Lorenzo Conti", hours: "Daily · 12:30 – 15:00, 19:00 – 22:30", dressCode: "Smart Casual", neighborhood: "Oltrarno", summary: "Hand-cut egg pasta, wild Umbrian truffles, and estate-bottled Chianti Classico.", note: "Beneath vaulted terracotta ceilings in Florence’s artisan quarter, Osteria del Borgo celebrates three generations of Tuscan pasta craft.", highlights: ["Hand-cut tagliolini finished with butter and shaved black truffle", "Braised Chianina beef cheek over saffron polenta", "Ribollita with first-press Val d’Orcia olive oil", "Warm pistachio cantucci dipped in estate Vin Santo"], pairing: "Small-estate Tuscan producers featuring library Brunello vintages.", image: "https://lh3.googleusercontent.com/aida/ALJJyrC12EKSNRmwgi2gtmumTzF5m3pEHK5TqlIPd6YKjuJ4KJO597yRpsxY4_9KlB6hMmG-msFmbxSbd7v4n5YnoL-VC5fwaD6CEwoZZfcC7ktLeeo91KzJ3kwZIJEFHXfqI7cvujrTqZLSyH0Z8ZuavqzFjvJPtXioebkw3c0Zfw9PNGwlLlSkTc7nu69XXrTQfmB8enD1PC_CJoOoMEBEPE4H-lGYo1mm-Z-ZhIu22IE0Un2EVvvEUpS7pD2vh4Y" },
+        { id: "aura-sky-terrace", name: "Aura Sky Terrace", category: "Rooftop Dining", cuisine: "Wood-Fired Mediterranean", city: "Singapore", rating: "4.7", priceAvg: "S$165 avg.", chef: "Sofia Marchetti", hours: "Daily · 17:00 – 00:30", dressCode: "Elevated Evening", neighborhood: "Marina Bay", summary: "Open-flame coastal plates, botanical aperitifs, and sweeping twilight skyline views.", note: "Set fifty floors above the waterfront, Aura Sky Terrace pairs breezy Mediterranean generosity with glowing charcoal smoke.", highlights: ["Charred octopus with preserved lemon and smoked paprika", "Wood-oven flatbread with whipped ricotta and wild figs", "Whole roasted sea bream with fennel pollen", "Citrus olive oil cake with rosemary gelato"], pairing: "Coastal whites, natural orange wines, and herb-distilled spritzes.", image: "https://lh3.googleusercontent.com/aida/ALJJyrAINsR7LLGNeUIeqk6FobtgEhPTfoCBaG7Zf5KC5nS-AoOccAW3rQnrAF581R2y8KfhKksWq1GmgX-FP00js6DOTZy6YfjDep_xbSIrLZeO-N6YB0oPH-LY8elAsrvOBvBPHebSkEKIQ-qgHNHLTTneNyayJ3M9VStT7orzWkjo7Y59GJgE5T1JTjlu_C6kkVVJ2vImHEYMIBuoVaoFGYQYhrTetXrZXvUSacZjLh2_H2hjOGoXJlKqJFs9l9qH" }
+      ];
+
+      const CUISINES = [
+        { id: "indian", name: "Indian", count: "42 Curated Tables", desc: "Heirloom spices, slow-cooked dum, and regional coastal kitchens.", pick: "Saffron & Ember · New Delhi", regions: ["Kerala Coast", "Old Delhi", "Awadh", "Chettinad"], image: "https://lh3.googleusercontent.com/aida/ALJJyrCpVEXIkeVg-h_3LIqPl9TQJBWMpgTd_0Qp63sqryzRBeI60rUbIJ9gNSvBQEChmx-H02HK5ScnhuL4taoTsezkk8vGwLbIn2rHyOT3MaoybCnHlOIRBKMp4fNu4wFbrbfrQZF73bL_z3pXvNzk1NMudcGqa8Y-hoZt2clE74AemaokymE9phVniDajBCZXdcJNIkVXFtYm-aPrK2mg3YfbRxzk67EYtoX-XXOCbEDKGowSfKYlJQOK6w" },
+        { id: "italian", name: "Italian", count: "38 Curated Tables", desc: "Handmade sfoglia pasta, aged balsamic, and regional trattorias.", pick: "Osteria del Borgo · Florence", regions: ["Emilia-Romagna", "Tuscany", "Piedmont", "Campania"], image: "https://lh3.googleusercontent.com/aida/ALJJyrDpcHBKzZhBU_b3A5atueTUjSA5dNuVjFCl_nitw_NaBaUNYTnx0LLdYnK7WOWFR29PGuVe0r5g3VU0cKAGGQPm0LTewx0zgzwmiT_L8xkgl5zhODYKUf0hyris3J8ZKgBhy6bziDLGMS-E0Oya73Awyp3urI-bgVKmBE7WHgtkQFpIdJ2c2IFqQvqXMJxmbhTmInG1TuhUq_ho6NKTDI5Lk-AOz18FMK475GCtDWn3DI4-iZ9BhD-lu8k" },
+        { id: "japanese", name: "Japanese", count: "29 Curated Tables", desc: "Kaiseki seasonality, hinoki omakase counters, and artisanal sake.", pick: "Kappo Mizuki · Kyoto", regions: ["Kyoto", "Ginza, Tokyo", "Kanazawa", "Hokkaido"], image: "https://lh3.googleusercontent.com/aida/ALJJyrBimiCR7qVVNvcGdHzTZ7aNzbYRxk24RqndLzi5i_POrg2qlJpiGaubewOw-e5u4SWmU5oxJv4TM_mqnQ2Q9FAACRZyCI1i7PYoasAKoqIqAY6xJdZ_zuOgfdzsQt5EkLLe_udfa9WwqspQDhoHCEjW5r566Uw-QZULdEqqVhIdRbOK83EIxN2a8t73fFdS9iGpj7z652fFcbrLTCE07ZMz6v8obsZJc0Lw_tPbM37kF9jocXDskg1ZUuSG" },
+        { id: "asian", name: "Asian", count: "34 Curated Tables", desc: "Delicate Cantonese dim sum, smoky wok hei, and night-market broths.", pick: "Jade Harbour House · Hong Kong", regions: ["Hong Kong", "Bangkok", "Taipei", "Singapore"], image: "https://lh3.googleusercontent.com/aida/ALJJyrCKBVfcAji-DeLhJNRW-UiLlVyd-dbDJI2VbirzZLsTT77r61tZO7kRGTJPv9Dn-2Q5nHHf00IE9B0dCyfK2CAW2SHkvqg9q5J3eN5DMLwCoawG1tdt3qTz-YUiNmj9BaHMJ513TesvGk1mGrpznn6m7y4PNtkCUkOT4hvAG0jJWqStls7XpO3dAE8Y7QtKE5q2bvcV52HhZbJXtcQHXKJEpKZuUjvxBesyTdjgFK-S8u0KwAgGeL_i" },
+        { id: "mediterranean", name: "Mediterranean", count: "26 Curated Tables", desc: "Cold-pressed olive oil, wood-grilled seafood, and sunlit Aegean mezze.", pick: "Aura Sky Terrace · Singapore", regions: ["Cyclades", "Amalfi", "Levantine Coast", "Andalusia"], image: "https://lh3.googleusercontent.com/aida/ALJJyrCLSUevVzHJKuEDaMrhNzwI7Rm5vvLckSwsXeEBay5QOPh_rhkqYolx36ww8NfN57cWKhEceF7FRi_1AjIUFFFXNO-IACU3oCpOqaTUq-raNzqX9keMjqsS_KVrdzNxNFMfqiJYcZUx2z3ziMB24J-mKKthwO4b16MkKh1vXfMIYqQqPTKb1x9WBQzQ4nqQL6Cx4mQzPpunq-M3dhQF3IUM4FHVI1pIlK_aru4UwBX_NkLQTtiH8qAHzJiePrQtIQ" },
+        { id: "continental", name: "Continental", count: "31 Curated Tables", desc: "Classical European sauces, brass-pan roasting, and grand bistro craft.", pick: "L'Atelier Lumière · Paris", regions: ["Paris", "Vienna", "London", "Zurich"], image: "https://lh3.googleusercontent.com/aida/ALJJyrDwYmUw_lf3JybqVB5kgQu34XRVdCYprHQZFbnO_8D2JE-XYPVvew_E40vw1BLpJ2GC_scsKABiadMHoRZidt6LputRz-TIMWWQdzwX_pM5dZZGkmoy-4s4DFJ2rroDOLW0cJjSBfmEzMAbRm_id-WIDVRt3ha1SVQSRGiwvxZXl9JAHIyEq-QcAQPRRkBv2sHYz6ujkAwY6VM7-Q-ktfqkgObArqQ7gnQkdw-IwKBM5spOFIIieCby1jeD2a9O" }
+      ];
+
+      const EXPERIENCES = [
+        { kicker: "White-Tablecloth & Tasting Menus", title: "Fine Dining", span: "span-7", desc: "Rooms where pacing, acoustics, and culinary precision create an unforgettable evening.", image: "https://lh3.googleusercontent.com/aida/ALJJyrCV_osZIItgzenpJXxv1fCD2K-ryupEa-4BQeRelOGFRwTcxZryeoHZy0joWD7Rpprxku4dB2gaNHSVXa22eK8OCXw8n6vicLoce34TWYnuXeTKZFEBYsYH_6mSQSMapGJyOt66aUFGwHVGS6IaA3SsuEmsfVVMTbfKd6DbZVEdL4TDauGuKRjgewvD9c9TI6FUoSwPmeaTdMHUj-YQBOdIVqpRXRtVtMCACp4jyl4BtrL2lSowkbazxuQ" },
+        { kicker: "Night Markets & Heritage Stalls", title: "Street Food Adventures", span: "span-5", desc: "Third-generation artisans serving soulful dishes from dawn carts and glowing woks.", image: "https://lh3.googleusercontent.com/aida/ALJJyrBR2ofc5OajpqbiI1Ed5nCrgCwNqGesGUqKAbYf_84WxDwIotRcey241gW4HGbeDwase4BAj3CCS-pepO06r799eHMeJaGVNyk-omxYQPpjI89eL6BMuFbHeUcld9uo6GKjfrL-U5BHkB-CUk0w4bzjXD-qXuT4STMWXZGlOG5nyFHhu6J2hjPViO9o5YfuaPwsdoqsHLvXrCyo2EAeQG2i3L7ZtRwf6WL0LgnO66_-jH4knbfRhvTNRw" },
+        { kicker: "Golden Hour Horizons", title: "Rooftop Dining", span: "span-4", desc: "Open-sky terraces framed by city skylines and botanical aperitifs.", image: "https://lh3.googleusercontent.com/aida/ALJJyrCapIsAhNs2Drhmho4gLH7vhlgq94GMf7Ob10CNA4YurYl_JVv7eumU1V6KHSFzvHRHRpJRj8t8Oof5LW14eelCogDANX7pac6wkE7f4-MPV2r6cfV-A4191TBdA1nv8GSiJ23DfknM7M9pEXIhU-TAUIShN5SfQrKXMrD-qGF7q0tdt3No1TRudRU0130XiVWN-p-YvN58ShoeJM1ejKyXrS7XBK3SIddhbIfTVlxMQ_D1bNmJ" },
+        { kicker: "Slow Mornings & Roasteries", title: "Café Culture", span: "span-4", desc: "Sunlit neighbourhood salons devoted to single-origin brews.", image: "https://lh3.googleusercontent.com/aida/ALJJyrBQ6Ftpn0oBI15hWEwvi6ckVX_UUx8gG2u3SKRwSfvvJ9O7gPbg9-ct4foq-JTX8EmiSICJAMiIToPD-fBtMbXjPMuY5Feb0T8wGj8xkN-9cEXofSnKP2ccIJpmPzNf6T9Q0qQojoRTrN_DIFyirDiXT2an9v07Ewec6aDTHaqe9R_Kd7ndlHwUdMPKb8ulOnS9ZOsBelL0viKSEWNW1vMPJ2hLpU4vJlkgN6pkQ3PZHwpN" },
+        { kicker: "Champagne & Courtyard Tables", title: "Luxury Brunch", span: "span-4", desc: "Languid weekend mornings beneath glass conservatories.", image: "https://lh3.googleusercontent.com/aida/ALJJyrDxAJp1DwuVtCx94iWy-hSf30uLGmSjlEgnKyrG1mRu92uev9GsJIlovU69uiJIF7JAZ8CNhp6mjnmcqalNEkpcJ6iDUinm7jAro4S8QGgME58WMQBaAlJjPgwft3rhhaKLJa7Fvdh_8bfTL2TxjeB62FuABDj8Qo4e5xqMj6NkHUBMAK4uCpsgDN10ijyosprTCfQPkaTToWnu8m6XrvQ8yZiew6T17o6kKdlmkGwNiwC0yaE" },
+        { kicker: "Secret Courtyards & Whispered Addresses", title: "Hidden Food Gems", span: "span-12", desc: "Unlisted twelve-seat counters, family-run osterias, and cellar wine bars known only to locals.", image: "https://lh3.googleusercontent.com/aida/ALJJyrDJhUL4oRAbNHTNi9VQPBqDx9OMNPeBdUuzAB92Urufi-dD-jpM5sxQnzDKXQBCEAeKZ2VHs7tj9AxfEFnds1-rRVDfY-tnKVKgoXRFaDBcSZqiGKtNE8I3RxJKHd1KpsDnQxMNjUpwuB-rU91Iq73e80QC7OZIDCS5NIy4qTi8VbnmobPHRIkrZME4rv0M4aiPt3AvFzSKyoNcxb7kyc7B36WuRq-lqLJRYmFqYxXkM4ilPtd01MmMji8" }
+      ];
+
+      const ARTICLES = [
+        { id: "indias-street-food-diaries", kicker: "Cover Story · Culture", title: "India's Street Food Diaries", excerpt: "From dawn-lit jalebi cauldrons in Chandni Chowk to midnight coastal skewers in Kochi.", author: "Aarav Kulkarni", date: "Dec 12, 2026", readTime: "8 Min Read", quote: "In every alleyway, a recipe survives not in ink, but in the rhythm of a ladle striking iron at sunrise.", paragraphs: ["Before the morning mist lifts off Chandni Chowk, the hiss of batter hitting clarified ghee marks the beginning of the city’s oldest breakfast service.", "Across India, street food is deeply codified craft—often perfected over decades around a single dish.", "In Kochi, tiny wooden carts light charcoal braziers for mackerel wrapped in banana leaves sizzling with black pepper and curry leaves."], image: "https://lh3.googleusercontent.com/aida/ALJJyrBIeah4aHo83izyRlNeT5Hv4DTtttmcWXFCas697j45j3XXU1SUjpoCDXR29btPgRyEw_s2vVCz1WsEvgN41ATX8g0TQUxFLQPt2QicvMlm4j-y0rNdNGGOxHraPp-jbaZwFo0orZCmKzHcfp-uxMzqkxAxM1WkjM9IUOtVOC7M6Bhkfj6jJ7AKR15gJLs_8FIdpWIr8SrJOCbuVPAqZEd38D9zmlKQon1Oj-ra5hzYLWyL2A_O8M6TIqGucHBf" },
+        { id: "chef-vikramaditya-nair", kicker: "Behind the Apron · Profile", title: "Chef Vikramaditya Nair: Smoke, Sea Breeze, and Patience", excerpt: "From Kerala to Copenhagen and Kyoto, and back to a wood-fired hearth in New Delhi.", author: "Elena Vance-Moretti", date: "Dec 10, 2026", readTime: "9 Min Read", quote: "Every spice has a quiet hour. If you rush the fire, you only hear the heat—never the memory underneath.", paragraphs: ["Two hours before dinner service at Saffron & Ember, the dining room smells faintly of charred tamarind wood and toasted black pepper.", "It was a handwritten recipe ledger from his grandmother in Kochi that finally brought him home to New Delhi."], image: CHEF.image },
+        { id: "art-of-fine-dining", kicker: "Gastronomy", title: "The Art of Fine Dining", excerpt: "Inside the silent choreography of service, pacing, and restraint in modern tasting rooms.", author: "Claire Beaumont", date: "Dec 09, 2026", readTime: "6 Min Read", quote: "True luxury at the table feels effortless—like arriving at a home where every pause was anticipated.", paragraphs: ["A great dining room reveals its mastery in the moments between courses.", "Modern tasting rooms are leaving behind theatrical stiffness in favour of warmth and narrative clarity."], image: "https://lh3.googleusercontent.com/aida/ALJJyrBi48wfcCXCKltZkOcR5QBBau6EqqNPcUlnMycoe1AlJEQ-S6VdnaLhLpULF-if6n46FPDMWd1VWUVOtvUiXUpWbCg_6huGHIm7diYhU4mvD44bYpFv35dj8CzJjZpF0KuQhmVclqTtHo-4ah4uU-ZVyohbThEo9WQzUyHKxPwBQSrVt5-Vn_uey09Em1LNWG3eTVC86Fon9reGgbUTp3xMPSCM9Grfg-IexRQhprroP4dRn97zUtgcm4tK0VsC" },
+        { id: "taste-of-italy", kicker: "Travel & Terroir", title: "A Taste of Italy", excerpt: "Harvesting olives at dawn in Val d'Orcia and learning why simplicity demands the finest flour.", author: "Marco Bellini", date: "Dec 04, 2026", readTime: "7 Min Read", quote: "Italian cooking hides nothing. With four ingredients on the table, each one has to sing.", paragraphs: ["In early November, the hills south of Siena glow silver-green as families spread woven nets beneath centuries-old olive trees.", "Lunch after the harvest is unpretentious and unforgettable: thick slices of charred bread drizzled with emerald olio nuovo."], image: "https://lh3.googleusercontent.com/aida/ALJJyrCTCY8jdaFpGryDNRlDwJ-DtZ-D5NySToJtxnE52u73erHt3dnrXF4t29wvHJAJMJWOdgve_S6pGwVUxc-INELIlyR93mhNGTNd9f8Vok74REWA4GE9gxn1loBDCM3Nl02j6ME59eRv_mGn7wrPwv4WT7dZdzfaksxzxyuEARiRNirZvUOddv5DBOJe3OuiqZ-0d1XcUwLbHmANESIoHjSSRB1C2-JTQZXNXXdFI5YoOIF1L-tnXK3" },
+        { id: "rise-of-cafe-culture", kicker: "Rituals", title: "The Rise of Café Culture", excerpt: "How single-origin micro-roasteries and architectural bakeries became the new neighbourhood salon.", author: "Sora Takahashi", date: "Nov 28, 2026", readTime: "5 Min Read", quote: "A good café measures time not in Wi-Fi passwords, but in the cooling curve of a ceramic cup.", paragraphs: ["From minimalist cedar counters in Kyoto to tiled espresso bars in Lisbon, independent cafés have reclaimed their historic role as civic living rooms."], image: "https://lh3.googleusercontent.com/aida/ALJJyrDtOCFcCEylIR5HkgCjrDwgkarv8v4y1ZwUblH4Y7XTIkMpN2FEfVsTaem6ikU8KJymcXwJyImDZaBz6gVl7woNj7MU84ldToxe5ABT-TLazKh6deTr-fVeOplozMd9Jy8LXEkeSUlhJHihIW7IeJd6ECVOw8rXAFztCjzlaXrdkPuCHeC-0W0s7VEOWLBLudzAaDtu2WPshrlLlVNjhGC6qU3UIY-G_3hP1vpp14AID0kHirF40g" }
+      ];
+
+      const RECIPES = [
+        { id: "classic-italian-pasta", title: "Classic Italian Pasta", time: "25 Mins", diff: "Easy", summary: "Silky San Marzano tomato emulsion, sweet basil, and extra-virgin olive oil.", note: "Finish cooking the pasta directly in the sauce with starchy boiling water for a glossy emulsion.", base: 4, ingredients: [[400,"g","Bronze-die spaghetti"],[800,"g","San Marzano tomatoes"],[4,"tbsp","Extra-virgin olive oil"],[3,"cloves","Garlic, thinly sliced"],[60,"g","Parmigiano-Reggiano"]], steps: ["Boil well-salted water.","Infuse garlic gently in warm olive oil.","Simmer crushed tomatoes 12–15 minutes.","Toss al dente pasta directly in skillet with pasta water.","Finish with basil, cheese, and raw olive oil."], image: "https://lh3.googleusercontent.com/aida/ALJJyrBaMOWhpO_73qCYgRw_LNfBjq87swfQ42HXVXOKoTvhTj-ROj6hIvKmeTdT3k80b5v11JWwJQehXVQcRLnXKYtNCPeoxm2cs4QHDmO1Vnv8sl5bENFE6uzOxqHYa6WCag03GuONTd3yN6OA1YYgfPmOL6sCM9nCq6d6bQnK-jS6XJWeRIMp1XByQ_iEBS0oqwMEuY65CcrNjwhRJYzmdJWGW_WjAb1KmRtBSl1QxkKBA2w5jMZRKQ" },
+        { id: "creamy-mushroom-risotto", title: "Creamy Mushroom Risotto", time: "40 Mins", diff: "Medium", summary: "Arborio rice, roasted wild porcini, crispy sage, and 24-month Parmigiano.", note: "Beat cold butter and grated cheese off the flame for velvet mantecatura texture.", base: 4, ingredients: [[320,"g","Carnaroli risotto rice"],[350,"g","Wild mushrooms"],[1.2,"L","Warm mushroom stock"],[150,"ml","Dry white wine"],[80,"g","24-mo Parmigiano"]], steps: ["Caramelize mushrooms on high heat.","Soften shallots gently in butter.","Toast rice 2 minutes and deglaze with wine.","Ladle warm stock gradually until creamy.","Whip in cold butter and Parmigiano off heat."], image: "https://lh3.googleusercontent.com/aida/ALJJyrAyC2mjPA4ipqnyl_xm0-qBfIrr4S2JBo41nz9ohs5jwkHImTHle3_03IVAzrvSsMlLhLelgscQhrmzGQv2pZzdjaunYnbSX6YkIMTxk1eFnDcvzwFeMlHDMFJUMSrhL_Q1GmHfaJna9PgIFdC0HFDQg3MLaCVdkr7tkk8aQ_b3KgP-aRwnbSTzhGK9lIIMARGU_bjzxdAaLtcz6kXIVAy__IkepUZg-275ed3l3UuwwGpD2myIgaj9og" },
+        { id: "chocolate-lava-cake", title: "Chocolate Lava Cake", time: "20 Mins", diff: "Medium", summary: "70% single-origin dark chocolate fondant with a warm molten ganache heart.", note: "Bake until the outer rim is set while the center yields softly.", base: 4, ingredients: [[150,"g","70% dark chocolate"],[115,"g","Unsalted butter"],[2,"whole","Large eggs"],[65,"g","Caster sugar"],[35,"g","Sifted flour"]], steps: ["Preheat oven to 200°C and butter ramekins.","Melt chocolate and butter over bain-marie.","Whip eggs and sugar until ribbon-like.","Fold chocolate and flour gently.","Bake 10–11 minutes and serve warm."], image: "https://lh3.googleusercontent.com/aida/ALJJyrDvr_IMVK8AgZg810jVgw8jaFE94zaijtNV-Uj3C58ifVafHKZTarvMrytor5x1V5ZOKm0mlv8miNWvcZdmG5b_bXAwx7mvxjUBtO1V5BQLQDA1GuI2SGg_5YpYVvodIEGD1w2Tibf0Lvh4rtOO8Vpp8RJcMPFf0mlN1use2z5e-G7l3SgseYhKGqexNtRz5MGIu_JMeA8QPbBWEYGiBbPCH1OrhAe2wuq1EYlsy1yFNH7rhNR9ClcVpS6e" },
+        { id: "authentic-butter-chicken", title: "Authentic Indian Butter Chicken", time: "50 Mins", diff: "Medium", summary: "Charred tandoori chicken simmered in velvety heirloom tomato and kasuri methi gravy.", note: "Crush toasted kasuri methi between your palms right before serving.", base: 4, ingredients: [[700,"g","Chicken thighs"],[150,"g","Thick Greek yogurt"],[600,"g","Ripe plum tomatoes"],[40,"g","Raw cashews"],[60,"g","Unsalted butter"]], steps: ["Marinate chicken in yogurt and spices.","Sear until lightly charred at edges.","Simmer tomatoes and cashews 15 minutes.","Blend silky and strain.","Simmer chicken in sauce with cream and kasuri methi."], image: "https://lh3.googleusercontent.com/aida/ALJJyrB5JozgmDRsUYaYk84lnSUrPc28v2l_MfS3cvTUYr-58ClT1-Eor7UctSneAvEvpidn1xtzuE1e9-SKw27FAlzogxDY_MbjM6kMsGazoDeSot6khkvsNXtgum5r4DXYBI7VSNUi0ChqfPIGaAk70epGAAZw9O99tUX5E9hn-Lte3t95tTjYsJh0gyM3pGrXpQnNiFL1T6ZewOQyZ80p-Fp_AOqux7C3XBMaCecuWjI9GDb9vXp9wnStT1CPDLGJhuE" }
+      ];
+
+      const BELT_DISHES = [
+        { id: "b1", name: "Edomae Omakase Nigiri", price: "€44", priceNum: 44, tierColor: "#591e0b", desc: "Line-caught fish dry-aged for umami and paired with red-vinegar shari in Kyoto.", image: CUISINES[2].image },
+        { id: "b2", name: "Seared Brittany Scallop", price: "€38", priceNum: 38, tierColor: "#8fa89b", desc: RESTAURANTS[0].highlights[0], image: RESTAURANTS[0].image },
+        { id: "b3", name: "Tellicherry Lamb Rack", price: "€38", priceNum: 38, tierColor: "#8fa89b", desc: RESTAURANTS[1].highlights[1], image: RESTAURANTS[1].image },
+        { id: "b4", name: "Black Truffle Tagliolini", price: "€28", priceNum: 28, tierColor: "#9b4428", desc: RESTAURANTS[2].highlights[0], image: RESTAURANTS[2].image },
+        { id: "b5", name: "Bamboo Dim Sum & Noodles", price: "€24", priceNum: 24, tierColor: "#d98a56", desc: "Translucent pleated prawn dumplings steamed to order in bamboo.", image: CUISINES[3].image },
+        { id: "b6", name: "Charred Aegean Octopus", price: "€28", priceNum: 28, tierColor: "#9b4428", desc: RESTAURANTS[3].highlights[0], image: CUISINES[4].image },
+        { id: "b7", name: "Porcini Mushroom Risotto", price: "€24", priceNum: 24, tierColor: "#d98a56", desc: RECIPES[1].summary, image: RECIPES[1].image },
+        { id: "b8", name: "Molten Chocolate Fondant", price: "€18", priceNum: 18, tierColor: "#eecfaf", desc: RECIPES[2].summary, image: RECIPES[2].image }
+      ];
+
+      const ORBIT_DISHES = [
+        { eye: "#1 Seasonal Tasting · Paris", t1: "Brittany", t2: "Scallop", rating: "4.9", chef: "Chef Jean-Luc Moreau", kitchen: "L'Atelier Lumière · Paris", desc: RESTAURANTS[0].summary, likes: 148, accent: "#E8A87C", ings: ["Brittany Scallop","Saffron Emulsion","Sea Fennel","Smoked Butter","White Burgundy"], image: RESTAURANTS[0].image, action: () => openRestaurant("latelier-lumiere") },
+        { eye: "#2 Live-Fire Hearth · New Delhi", t1: "Tellicherry", t2: "Lamb Rack", rating: "4.8", chef: "Chef Vikramaditya Nair", kitchen: "Saffron & Ember · New Delhi", desc: RESTAURANTS[1].summary, likes: 134, accent: "#FD916E", ings: ["Tandoor Lamb Rack","Tellicherry Pepper","Mint Ash","Black Garlic","Kokum Glaze"], image: RESTAURANTS[1].image, action: () => openRestaurant("saffron-and-ember") },
+        { eye: "#3 Artisan Sfoglia · Florence", t1: "Black Truffle", t2: "Tagliolini", rating: "4.9", chef: "Chef Lorenzo Conti", kitchen: "Osteria del Borgo · Florence", desc: RESTAURANTS[2].summary, likes: 162, accent: "#D9BC8C", ings: ["Egg Pasta","Umbrian Truffle","Cultured Butter","Parmigiano","Chianti Classico"], image: RESTAURANTS[2].image, action: () => openRestaurant("osteria-del-borgo") },
+        { eye: "#4 Test Kitchen · Issue 14", t1: "Wild Porcini", t2: "Risotto", rating: "4.8", chef: "Elena Vance-Moretti", kitchen: "Test Kitchen · 40 Mins", desc: RECIPES[1].summary, likes: 119, accent: "#9BB89F", ings: ["Carnaroli Rice","Wild Porcini","Dry White Wine","Crispy Sage","24-Mo Parmigiano"], image: RECIPES[1].image, action: () => openRecipe("creamy-mushroom-risotto") },
+        { eye: "#5 Hinoki Counter · Kyoto", t1: "Edomae", t2: "Omakase", rating: "4.9", chef: "Kappo Mizuki", kitchen: "Kyoto · 29 Curated Tables", desc: "Line-caught fish dry-aged for umami and paired with red-vinegar shari.", likes: 176, accent: "#9FCBE8", ings: ["Line-Caught Toro","Red-Vinegar Shari","Hinoki Counter","Fresh Wasabi","Artisanal Sake"], image: CUISINES[2].image, action: () => openCuisine("japanese") }
+      ];
+
+      const MENU_CARDS = [
+        { id: "m1", cat: "tasting", name: "Seared Brittany Scallop", desc: RESTAURANTS[0].highlights[0], price: 38, orig: 46, badge: "SAVE €8", prep: "18 mins · Tasting Course", diet: "non-veg", image: RESTAURANTS[0].image, open: () => openRestaurant("latelier-lumiere") },
+        { id: "m2", cat: "tasting", name: "Tellicherry Spiced Lamb Rack", desc: RESTAURANTS[1].highlights[1], price: 42, orig: 50, badge: "CHEF PICK", prep: "25 mins · Live Fire", diet: "non-veg", image: RESTAURANTS[1].image, open: () => openRestaurant("saffron-and-ember") },
+        { id: "m3", cat: "tasting", name: "Black Truffle Tagliolini", desc: RESTAURANTS[2].highlights[0], price: 28, orig: 34, badge: "SAVE €6", prep: "15 mins · Handmade Pasta", diet: "veg", image: RESTAURANTS[2].image, open: () => openRestaurant("osteria-del-borgo") },
+        { id: "m4", cat: "tasting", name: "Charred Aegean Octopus", desc: RESTAURANTS[3].highlights[0], price: 32, prep: "20 mins · Rooftop Grill", diet: "non-veg", image: RESTAURANTS[3].image, open: () => openRestaurant("aura-sky-terrace") },
+        { id: "m5", cat: "kitchen", name: RECIPES[1].title, desc: RECIPES[1].summary, price: 24, orig: 30, badge: "ISSUE 14", prep: RECIPES[1].time, diet: "veg", image: RECIPES[1].image, open: () => openRecipe("creamy-mushroom-risotto") },
+        { id: "m6", cat: "kitchen", name: RECIPES[0].title, desc: RECIPES[0].summary, price: 22, prep: RECIPES[0].time, diet: "veg", image: RECIPES[0].image, open: () => openRecipe("classic-italian-pasta") },
+        { id: "m7", cat: "kitchen", name: RECIPES[2].title, desc: RECIPES[2].summary, price: 18, orig: 22, badge: "SAVE €4", prep: RECIPES[2].time, diet: "veg", image: RECIPES[2].image, open: () => openRecipe("chocolate-lava-cake") },
+        { id: "m8", cat: "kitchen", name: RECIPES[3].title, desc: RECIPES[3].summary, price: 29, prep: RECIPES[3].time, diet: "non-veg", image: RECIPES[3].image, open: () => openRecipe("authentic-butter-chicken") },
+        { id: "m9", cat: "global", name: "Edomae Omakase Flight", desc: "Line-caught fish dry-aged for umami and paired with red-vinegar shari.", price: 48, badge: "KYOTO EDIT", prep: "22 mins · Hinoki Bar", diet: "non-veg", image: CUISINES[2].image, open: () => openCuisine("japanese") },
+        { id: "m10", cat: "global", name: "Bamboo Dim Sum & Noodles", desc: "Translucent pleated prawn dumplings steamed to order in bamboo.", price: 24, orig: 29, badge: "SAVE €5", prep: "14 mins · Steamed Bamboo", diet: "non-veg", image: CUISINES[3].image, open: () => openCuisine("asian") }
+      ];
+
+      const TESTIMONIALS = [
+        { quote: "The Food Journal led us to a twelve-seat trattoria in Florence we would never have found on our own. It reads like a collector's print magazine.", name: "Ananya Mehra", role: "Architectural Designer · Mumbai", initials: "AM" },
+        { quote: "Every Sunday starts with their newsletter and a recipe from the test kitchen. Their Creamy Mushroom Risotto is a permanent ritual at our table.", name: "Julian Rossini", role: "Wine Importer · London", initials: "JR" },
+        { quote: "Reading Chef Nair's story before visiting Saffron & Ember made the entire tasting menu unforgettable.", name: "Sophie Laurent", role: "Creative Director · Paris", initials: "SL" }
+      ];
+
+      /* State */
+      let tray = [];
+      let orbitIdx = 0;
+      let orbitTab = "overview";
+      let orbitLikes = {};
+      let menuFilter = "all";
+      let menuQty = {};
+      let testimonialIdx = 0;
+      let savedArticles = JSON.parse(localStorage.getItem("tfj_saved_articles") || "[]");
+      let savedRecipes = JSON.parse(localStorage.getItem("tfj_saved_recipes") || "[]");
+
+      function imgBox(src, alt, label, cls = "") {
+        const safeLabel = label.replace(/"/g, "&quot;");
+        return `<div class="img-wrap ${cls}">
+          <img src="${src}" alt="${alt.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')" />
+          <div class="img-fallback"><span class="h-serif" style="font-size:16px;">${safeLabel}</span></div>
+        </div>`;
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function openModal(html) {
+        document.getElementById("modalPanel").innerHTML = `<button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal()">&times;</button>${html}`;
+        document.getElementById("modalBackdrop").classList.add("open");
+      }
+      function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+      function toggleMobileNav() { document.getElementById("mobileDrawer").classList.toggle("open"); }
+
+      function updateSavedBadge() {
+        document.getElementById("savedFab").textContent = `Saved (${savedArticles.length + savedRecipes.length})`;
+      }
+
+      /* Belt */
+      function renderBelt() {
+        const track = document.getElementById("beltTrack");
+        const doubled = [...BELT_DISHES, ...BELT_DISHES];
+        track.innerHTML = doubled.map((d, i) => `
+          <button type="button" class="belt-plate" style="--tier-color:${d.tierColor}" onclick="openBeltDish('${d.id}')">
+            <div class="plate-rim">${imgBox(d.image, d.name, d.name)}</div>
+            <span class="plate-name">${d.name}</span>
+            <span class="plate-price tabular">${d.price}</span>
+          </button>
+        `).join("");
+      }
+      function openBeltDish(id) {
+        const d = BELT_DISHES.find(x => x.id === id);
+        if (!d) return;
+        openModal(`
+          <span class="kicker kicker-light">Revolving Tasting Counter</span>
+          <h2 class="h-serif display-md" style="margin:6px 0 12px;">${d.name}</h2>
+          <div style="aspect-ratio:16/9; border-radius:4px; overflow:hidden; margin-bottom:16px;">${imgBox(d.image, d.name, d.name)}</div>
+          <p style="color:var(--ink-muted);">${d.desc}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:16px; border-top:1px solid var(--line-light);">
+            <span class="h-serif tabular" style="font-size:26px;">${d.price}</span>
+            <button type="button" class="btn btn-dark" onclick="addToTray('${d.id}'); closeModal();">Add to Tasting Tray</button>
+          </div>
+        `);
+      }
+      function addToTray(id) {
+        const d = BELT_DISHES.find(x => x.id === id);
+        if (!d) return;
+        tray.push(d);
+        renderTray();
+        toast(`Added "${d.name}" to your tasting tray.`);
+      }
+      function removeTrayAt(idx) { tray.splice(idx, 1); renderTray(); }
+      function renderTray() {
+        document.getElementById("trayCount").textContent = tray.length;
+        const pop = document.getElementById("trayPopover");
+        const sum = tray.reduce((a, b) => a + b.priceNum, 0);
+        pop.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--line-dark);">
+            <span class="kicker" style="font-size:10px;">Your Curated Tasting (${tray.length})</span>
+            <button type="button" style="background:0;border:0;color:var(--stone);cursor:pointer;font-size:18px;" onclick="toggleTray()">&times;</button>
+          </div>
+          ${tray.length === 0
+            ? `<p style="font-size:13px; color:var(--stone); margin:12px 0 0;">Click any plate on the belt to add it to your evening flight.</p>`
+            : `<ul style="list-style:none;padding:0;margin:10px 0;max-height:200px;overflow:auto;">
+                ${tray.map((t, i) => `<li style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line-dark);font-size:13px;">
+                  <span>${t.name} <strong class="tabular" style="color:var(--amber);">(${t.price})</strong></span>
+                  <button type="button" style="background:0;border:0;color:var(--stone);cursor:pointer;" onclick="removeTrayAt(${i})">Remove</button>
+                </li>`).join("")}
+              </ul>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span>Estimate</span><strong class="tabular" style="color:var(--amber);">€${sum}</strong></div>
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="toggleTray(); reserveFromTray();">Reserve Table</button>`}
+        `;
+      }
+      function toggleTray() {
+        const pop = document.getElementById("trayPopover");
+        pop.classList.toggle("open");
+        document.getElementById("trayBtn").setAttribute("aria-expanded", pop.classList.contains("open"));
+      }
+      function toggleBeltPause() {
+        const t = document.getElementById("beltTrack");
+        const paused = t.classList.toggle("paused");
+        document.getElementById("beltPauseBtn").textContent = paused ? "Resume Belt" : "Pause Belt";
+      }
+      function reserveFromTray() {
+        openReservation(tray.length ? `Tasting Selection (${tray.slice(0,2).map(x=>x.name).join(", ")})` : "");
+      }
+
+      /* Dish Orbit Carousel */
+      function renderOrbit() {
+        const d = ORBIT_DISHES[orbitIdx];
+        const likes = d.likes + (orbitLikes[orbitIdx] ? 1 : 0);
+        document.getElementById("orbitContent").innerHTML = `
+          <div class="orbit-stage">
+            <svg class="orbit-arc" viewBox="0 0 380 380" aria-hidden="true" style="transform:rotate(${orbitIdx * 42}deg)">
+              <path d="M55 190 A135 135 0 0 1 325 190" fill="none" stroke="${d.accent}" stroke-width="44" stroke-linecap="round" opacity="0.28"/>
+            </svg>
+            <div class="orbit-plate-lg">${imgBox(d.image, d.t1 + " " + d.t2, d.t1 + " " + d.t2)}</div>
+          </div>
+          <div>
+            <span class="kicker">${d.eye}</span>
+            <h2 class="orbit-title-1">${d.t1}</h2>
+            <div class="orbit-title-2">${d.t2}</div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="ORBIT_DISHES[${orbitIdx}].action()">Explore Dish</button>
+              <button type="button" class="btn btn-outline" onclick="openReservation('${d.kitchen.replace(/'/g,"\\'")}')">Reserve Table</button>
+            </div>
+          </div>
+          <div class="orbit-card">
+            <div class="orbit-tabs">
+              <button type="button" class="orbit-tab ${orbitTab==='overview'?'active':''}" onclick="orbitTab='overview'; renderOrbit();">Overview</button>
+              <button type="button" class="orbit-tab ${orbitTab==='ingredients'?'active':''}" onclick="orbitTab='ingredients'; renderOrbit();">Ingredients</button>
+            </div>
+            <div style="overflow:hidden; margin-bottom:14px;">
+              <div class="orbit-badge tabular" style="background:${d.accent};">${d.rating}<span style="font-size:11px;">&#9733;</span></div>
+              <div style="font-size:18px; font-weight:700; line-height:1.2;">${d.chef}</div>
+              <div style="font-size:12px; color:var(--stone); margin-top:4px;">${d.kitchen}</div>
+            </div>
+            ${orbitTab === "overview"
+              ? `<p style="font-size:13.5px; color:var(--cream); margin:0;">${d.desc}</p>`
+              : `<ul class="orbit-ing">${d.ings.map(x => `<li>${x}</li>`).join("")}</ul>`}
+            <div style="margin-top:18px; display:flex; gap:10px;">
+              <button type="button" class="btn ${orbitLikes[orbitIdx]?'btn-primary':'btn-outline'}" style="padding:8px 14px;" onclick="orbitLikes[${orbitIdx}]=!orbitLikes[${orbitIdx}]; renderOrbit();">&#128077; ${likes} likes</button>
+              <button type="button" class="btn btn-outline" style="padding:8px 12px;" onclick="orbitIdx=(orbitIdx+1)%ORBIT_DISHES.length; renderOrbit();">Next &rarr;</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("orbitThumbs").innerHTML = ORBIT_DISHES.map((item, i) => `
+          <button type="button" class="orbit-thumb ${i===orbitIdx?'active':''}" onclick="orbitIdx=${i}; renderOrbit();">
+            ${imgBox(item.image, item.t1 + " " + item.t2, item.t1.slice(0,2).toUpperCase())}
+            <span>${item.t1} ${item.t2}</span>
+          </button>
+        `).join("");
+      }
+
+      /* Menu Item Cards */
+      function setMenuFilter(cat, el) {
+        menuFilter = cat;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        el.classList.add("active");
+        renderMenuCards();
+      }
+      function changeMenuQty(id, delta) {
+        const next = Math.max(0, (menuQty[id] || 0) + delta);
+        if (next === 0) delete menuQty[id]; else menuQty[id] = next;
+        renderMenuCards();
+        if (delta > 0) {
+          const item = MENU_CARDS.find(x => x.id === id);
+          if (item) toast(`Added "${item.name}" (€${item.price}) to your table selection.`);
+        }
+      }
+      function reserveFromMenu() {
+        const names = Object.entries(menuQty).map(([id, q]) => {
+          const it = MENU_CARDS.find(x => x.id === id);
+          return it ? `${q}x ${it.name}` : "";
+        }).filter(Boolean);
+        openReservation(names.length ? `Curated Menu (${names.slice(0,2).join(", ")})` : "");
+      }
+      function renderMenuCards() {
+        const list = menuFilter === "all" ? MENU_CARDS.slice(0, 8) : MENU_CARDS.filter(x => x.cat === menuFilter);
+        document.getElementById("menuCardsGrid").innerHTML = list.map((item) => {
+          const q = menuQty[item.id] || 0;
+          return `<article class="menu-card">
+            <div class="menu-card-media">
+              <div onclick="MENU_CARDS.find(x=>x.id==='${item.id}').open()">${imgBox(item.image, item.name, item.name)}</div>
+              ${item.badge ? `<span class="menu-badge">${item.badge}</span>` : ""}
+              <span class="diet-stamp" title="${item.diet==='veg'?'Vegetarian':'Chef protein'}"><i style="background:${item.diet==='veg'?'#15803d':'#8a391d'}"></i></span>
+              <div class="add-anchor">
+                ${q === 0
+                  ? `<button type="button" class="add-btn" onclick="changeMenuQty('${item.id}',1)">ADD +</button>`
+                  : `<div class="stepper"><button type="button" onclick="changeMenuQty('${item.id}',-1)">&minus;</button><span class="tabular">${q}</span><button type="button" onclick="changeMenuQty('${item.id}',1)">+</button></div>`}
+              </div>
+            </div>
+            <div class="menu-card-body">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-bottom:6px;">${item.prep}</div>
+                <h3 class="h-serif headline-sm" style="cursor:pointer;" onclick="MENU_CARDS.find(x=>x.id==='${item.id}').open()">${item.name}</h3>
+                <p style="font-size:13.5px;color:var(--ink-muted);margin:6px 0 0;">${item.desc}</p>
+              </div>
+              <div class="menu-card-foot">
+                <div style="display:flex;align-items:baseline;gap:8px;">
+                  <strong class="h-serif tabular" style="font-size:21px;">€${item.price}</strong>
+                  ${item.orig ? `<span class="tabular" style="font-size:13px;color:var(--ink-muted);text-decoration:line-through;">€${item.orig}</span>` : ""}
+                </div>
+                <button type="button" style="background:0;border:0;color:#8a391d;font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;" onclick="MENU_CARDS.find(x=>x.id==='${item.id}').open()">Details</button>
+              </div>
+            </div>
+          </article>`;
+        }).join("");
+
+        let total = 0, sub = 0;
+        Object.entries(menuQty).forEach(([id, q]) => {
+          const it = MENU_CARDS.find(x => x.id === id);
+          if (it) { total += q; sub += q * it.price; }
+        });
+        document.getElementById("menuCartBtn").textContent = total > 0 ? `${total} Selected · €${sub}` : "Book Tasting Table";
+      }
+
+      /* 3D Orbit Hero */
+      function renderHeroOrbit() {
+        document.getElementById("heroPortraitWrap").innerHTML = imgBox(HERO_IMAGE, "The Food Journal table spread", "Issue 14");
+        const tiles = [
+          { kind: "photo", kicker: RESTAURANTS[0].city, title: RESTAURANTS[0].name, meta: "4.9 ★", image: RESTAURANTS[0].image, fn: () => openRestaurant("latelier-lumiere") },
+          { kind: "glass", kicker: RESTAURANTS[1].cuisine, title: RESTAURANTS[1].name, meta: "Chef Vikramaditya", fn: () => openRestaurant("saffron-and-ember") },
+          { kind: "photo", kicker: RESTAURANTS[2].city, title: RESTAURANTS[2].name, meta: RESTAURANTS[2].cuisine, image: RESTAURANTS[2].image, fn: () => openRestaurant("osteria-del-borgo") },
+          { kind: "glass", kicker: "Test Kitchen", title: RECIPES[1].title, meta: RECIPES[1].time, fn: () => openRecipe("creamy-mushroom-risotto") },
+          { kind: "photo", kicker: "Kyoto", title: "Kappo Mizuki", meta: "29 Tables", image: CUISINES[2].image, fn: () => openCuisine("japanese") },
+          { kind: "glass", kicker: "Cover Story", title: ARTICLES[0].title, meta: ARTICLES[0].readTime, fn: () => openArticle("indias-street-food-diaries") },
+          { kind: "photo", kicker: RESTAURANTS[3].city, title: RESTAURANTS[3].name, meta: "Rooftop", image: RESTAURANTS[3].image, fn: () => openRestaurant("aura-sky-terrace") },
+          { kind: "glass", kicker: "Dessert Plate", title: RECIPES[2].title, meta: RECIPES[2].time, fn: () => openRecipe("chocolate-lava-cake") }
+        ];
+        window.__heroTiles = tiles;
+        const radius = window.innerWidth < 600 ? 155 : window.innerWidth < 960 ? 245 : 325;
+        document.getElementById("heroOrbitRing").innerHTML = tiles.map((t, i) => {
+          const angle = (360 / tiles.length) * i;
+          return `<button type="button" class="orbit-3d-tile ${t.kind==='glass'?'is-glass':''}" style="transform:rotateY(${angle}deg) translateZ(${radius}px)" onclick="window.__heroTiles[${i}].fn()">
+            ${t.kind === "photo"
+              ? `${imgBox(t.image, t.title, t.title)}<div style="position:absolute;inset:auto 0 0 0;padding:10px;background:linear-gradient(to top,rgba(14,6,3,0.92),transparent);"><span class="kicker" style="font-size:9px;">${t.kicker}</span><div class="h-serif" style="font-size:14px;">${t.title}</div></div>`
+              : `<div><span class="kicker" style="font-size:9px;">${t.kicker}</span><div class="h-serif" style="font-size:16px;margin-top:4px;">${t.title}</div></div><div style="font-size:11px;color:var(--stone);border-top:1px solid var(--line-dark);padding-top:6px;">${t.meta} &rarr;</div>`}
+          </button>`;
+        }).join("");
+      }
+
+      /* Editorial sections */
+      function renderSections() {
+        document.getElementById("editorialIntroMedia").innerHTML = `
+          <div style="aspect-ratio:3/4;border-radius:4px;overflow:hidden;border:1px solid var(--line-light);">${imgBox(INTRO_MAIN, "Chef plating microgreens", "Culinary Craft")}</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="aspect-ratio:1/1;border-radius:4px;overflow:hidden;border:1px solid var(--line-light);">${imgBox(INTRO_ACCENT, "Sourdough and wine", "Sourdough & Wine")}</div>
+            <div style="background:var(--parchment-low);border:1px solid var(--line-light);border-radius:4px;padding:14px;font-size:13px;font-style:italic;">"Hospitality is the art of making a stranger feel like the table was set solely for them."</div>
+          </div>
+        `;
+
+        document.getElementById("restaurantsGrid").innerHTML = RESTAURANTS.map(r => `
+          <article class="rest-card" onclick="openRestaurant('${r.id}')">
+            <div style="aspect-ratio:4/3;">${imgBox(r.image, r.name, r.name)}</div>
+            <div class="rest-card-body">
+              <div style="display:flex;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:11px;">
+                <span style="color:#8a391d;text-transform:uppercase;">${r.category}</span>
+                <span class="tabular">&#9733; ${r.rating}</span>
+              </div>
+              <h3 class="h-serif headline-sm">${r.name}</h3>
+              <div style="font-size:13px;color:var(--ink-muted);">${r.cuisine} · ${r.city}</div>
+              <p style="font-size:14px;color:var(--ink-muted);margin:4px 0 0;">${r.summary}</p>
+            </div>
+            <div class="rest-card-foot">
+              <span class="tabular" style="font-family:var(--font-mono);font-size:12px;">${r.priceAvg}</span>
+              <span style="color:#8a391d;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Explore &rarr;</span>
+            </div>
+          </article>
+        `).join("");
+
+        document.getElementById("cuisinesGrid").innerHTML = CUISINES.map(c => `
+          <button type="button" class="cuisine-tile" onclick="openCuisine('${c.id}')">
+            <div style="position:absolute;inset:0;">${imgBox(c.image, c.name, c.name)}</div>
+            <div class="cuisine-overlay">
+              <span class="kicker" style="font-size:10px;">${c.count}</span>
+              <span class="h-serif" style="font-size:28px;">${c.name}</span>
+              <span style="font-size:13.5px;color:var(--cream);opacity:0.9;">${c.desc}</span>
+            </div>
+          </button>
+        `).join("");
+
+        document.getElementById("experiencesGrid").innerHTML = EXPERIENCES.map(e => `
+          <button type="button" class="exp-card ${e.span}" onclick="openReservation('${e.title}')">
+            <div style="position:absolute;inset:0;">${imgBox(e.image, e.title, e.title)}</div>
+            <div class="cuisine-overlay">
+              <span class="kicker" style="font-size:10px;">${e.kicker}</span>
+              <span class="h-serif" style="font-size:26px;">${e.title}</span>
+              <span style="font-size:13.5px;color:var(--cream);opacity:0.9;">${e.desc}</span>
+            </div>
+          </button>
+        `).join("");
+
+        document.getElementById("chefSpotlightWrap").innerHTML = `
+          <div style="aspect-ratio:3/4;border-radius:4px;overflow:hidden;border:1px solid var(--line-dark);">${imgBox(CHEF.image, CHEF.name, CHEF.name)}</div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <span class="kicker">Behind the Apron</span>
+            <h2 class="h-serif display-md">${CHEF.name}</h2>
+            <div style="color:var(--sand);font-size:17px;">${CHEF.role}</div>
+            <p style="color:var(--stone);font-size:17px;margin:0;">${CHEF.bio}</p>
+            <blockquote style="margin:0;padding:18px 0;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);font-family:var(--font-serif);font-style:italic;font-size:24px;">"${CHEF.quote}"</blockquote>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;background:var(--umber);border:1px solid var(--line-dark);padding:18px;border-radius:4px;">
+              <div>
+                <span class="kicker" style="font-size:10px;">Signature Dish</span>
+                <div style="font-weight:700;margin-top:4px;">${CHEF.signatureDish}</div>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="openArticle('chef-vikramaditya-nair')">Read Chef's Story &rarr;</button>
+            </div>
+          </div>
+        `;
+
+        const lead = ARTICLES[0];
+        const rest = ARTICLES.slice(2);
+        document.getElementById("journalGrid").innerHTML = `
+          <article class="rest-card" onclick="openArticle('${lead.id}')">
+            <div style="aspect-ratio:16/9;">${imgBox(lead.image, lead.title, lead.title)}</div>
+            <div class="rest-card-body">
+              <span class="kicker kicker-light">${lead.kicker} · ${lead.date} · ${lead.readTime}</span>
+              <h3 class="h-serif" style="font-size:32px;">${lead.title}</h3>
+              <p style="color:var(--ink-muted);margin:0;">${lead.excerpt}</p>
+              <div style="margin-top:10px;font-weight:700;color:#8a391d;">Read Full Story &rarr;</div>
+            </div>
+          </article>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            ${rest.map(a => `
+              <article class="article-row" onclick="openArticle('${a.id}')">
+                <div style="aspect-ratio:4/3;border-radius:4px;overflow:hidden;">${imgBox(a.image, a.title, a.title)}</div>
+                <div>
+                  <span class="kicker kicker-light" style="font-size:10px;">${a.kicker} · ${a.readTime}</span>
+                  <h3 class="h-serif" style="font-size:20px;margin-top:3px;">${a.title}</h3>
+                  <p style="font-size:13.5px;color:var(--ink-muted);margin:4px 0 0;">${a.excerpt}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+
+        document.getElementById("recipesGrid").innerHTML = RECIPES.map(r => `
+          <article class="rest-card" onclick="openRecipe('${r.id}')">
+            <div style="aspect-ratio:4/3;">${imgBox(r.image, r.title, r.title)}</div>
+            <div class="rest-card-body">
+              <span class="kicker kicker-light" style="font-size:10.5px;">${r.time} · ${r.diff}</span>
+              <h3 class="h-serif headline-sm">${r.title}</h3>
+              <p style="font-size:14px;color:var(--ink-muted);margin:0;">${r.summary}</p>
+            </div>
+            <div class="rest-card-foot">
+              <span style="color:#8a391d;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">View Recipe &rarr;</span>
+            </div>
+          </article>
+        `).join("");
+
+        renderTestimonial();
+      }
+
+      function renderTestimonial() {
+        const t = TESTIMONIALS[testimonialIdx];
+        document.getElementById("testimonialBox").innerHTML = `
+          <div style="color:#8a391d;font-size:18px;margin-bottom:14px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="h-serif" style="font-size:clamp(1.4rem,2.4vw,2rem);font-style:italic;margin:0 0 22px;">"${t.quote}"</p>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:46px;height:46px;border-radius:999px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:var(--font-serif);font-weight:700;">${t.initials}</div>
+            <div><div style="font-weight:700;">${t.name}</div><div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">${t.role}</div></div>
+            <span class="tabular" style="margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">0${testimonialIdx+1} / 0${TESTIMONIALS.length}</span>
+          </div>
+        `;
+      }
+      function stepTestimonial(d) {
+        testimonialIdx = (testimonialIdx + d + TESTIMONIALS.length) % TESTIMONIALS.length;
+        renderTestimonial();
+      }
+
+      /* Modals */
+      function openRestaurant(id) {
+        const r = RESTAURANTS.find(x => x.id === id); if (!r) return;
+        openModal(`
+          <span class="kicker kicker-light">${r.category} · ${r.city}</span>
+          <h2 class="h-serif display-md" style="margin:6px 0 12px;">${r.name}</h2>
+          <div style="aspect-ratio:16/9;border-radius:4px;overflow:hidden;margin-bottom:16px;">${imgBox(r.image, r.name, r.name)}</div>
+          <p style="color:var(--ink-muted);">${r.note}</p>
+          <p style="font-size:14px;"><strong>Chef:</strong> ${r.chef} · <strong>Hours:</strong> ${r.hours} · <strong>Neighborhood:</strong> ${r.neighborhood}</p>
+          <h3 class="h-serif" style="font-size:20px;margin:16px 0 8px;">Tasting Highlights</h3>
+          <ul>${r.highlights.map(h => `<li style="margin-bottom:6px;font-size:14px;">${h}</li>`).join("")}</ul>
+          <p style="font-size:13.5px;color:var(--ink-muted);"><strong>Cellar Pairing:</strong> ${r.pairing}</p>
+          <button type="button" class="btn btn-dark" style="margin-top:12px;" onclick="openReservation('${r.name.replace(/'/g,"\\'")}')">Reserve a Table at ${r.name}</button>
+        `);
+      }
+
+      function openCuisine(id) {
+        const c = CUISINES.find(x => x.id === id); if (!c) return;
+        openModal(`
+          <span class="kicker kicker-light">${c.count}</span>
+          <h2 class="h-serif display-md" style="margin:6px 0 12px;">${c.name} Cuisine Dossier</h2>
+          <div style="aspect-ratio:16/9;border-radius:4px;overflow:hidden;margin-bottom:16px;">${imgBox(c.image, c.name, c.name)}</div>
+          <p>${c.desc}</p>
+          <p><strong>Key Regions:</strong> ${c.regions.join(" · ")}</p>
+          <p><strong>Editor's Pick:</strong> ${c.pick}</p>
+          <button type="button" class="btn btn-dark" onclick="openReservation('${c.pick.replace(/'/g,"\\'")}')">Request a Table</button>
+        `);
+      }
+
+      function toggleSaveArticle(id) {
+        savedArticles = savedArticles.includes(id) ? savedArticles.filter(x => x !== id) : [...savedArticles, id];
+        localStorage.setItem("tfj_saved_articles", JSON.stringify(savedArticles));
+        updateSavedBadge();
+        toast(savedArticles.includes(id) ? "Story saved to reading box." : "Removed from saved stories.");
+        openArticle(id);
+      }
+
+      function openArticle(id) {
+        const a = ARTICLES.find(x => x.id === id); if (!a) return;
+        const saved = savedArticles.includes(a.id);
+        openModal(`
+          <span class="kicker kicker-light">${a.kicker} · ${a.date} · ${a.readTime}</span>
+          <h2 class="h-serif display-md" style="margin:6px 0 12px;">${a.title}</h2>
+          <div style="aspect-ratio:16/9;border-radius:4px;overflow:hidden;margin-bottom:16px;">${imgBox(a.image, a.title, a.title)}</div>
+          <blockquote style="margin:12px 0;font-family:var(--font-serif);font-style:italic;font-size:22px;color:#8a391d;">"${a.quote}"</blockquote>
+          ${a.paragraphs.map(p => `<p style="line-height:1.7;">${p}</p>`).join("")}
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line-light);margin-top:16px;">
+            <span style="font-size:13px;color:var(--ink-muted);">By ${a.author}</span>
+            <button type="button" class="btn btn-dark" onclick="toggleSaveArticle('${a.id}')">${saved ? "Saved ✓" : "Save Story"}</button>
+          </div>
+        `);
+      }
+
+      function toggleSaveRecipe(id) {
+        savedRecipes = savedRecipes.includes(id) ? savedRecipes.filter(x => x !== id) : [...savedRecipes, id];
+        localStorage.setItem("tfj_saved_recipes", JSON.stringify(savedRecipes));
+        updateSavedBadge();
+        toast(savedRecipes.includes(id) ? "Recipe saved to kitchen box." : "Removed from saved recipes.");
+        openRecipe(id, 4);
+      }
+
+      function openRecipe(id, servings = 4) {
+        const r = RECIPES.find(x => x.id === id); if (!r) return;
+        const ratio = servings / r.base;
+        const saved = savedRecipes.includes(r.id);
+        openModal(`
+          <span class="kicker kicker-light">${r.time} · ${r.diff}</span>
+          <h2 class="h-serif display-md" style="margin:6px 0 12px;">${r.title}</h2>
+          <div style="aspect-ratio:16/9;border-radius:4px;overflow:hidden;margin-bottom:16px;">${imgBox(r.image, r.title, r.title)}</div>
+          <p><strong>Chef's Note:</strong> ${r.note}</p>
+          <div style="display:flex;gap:8px;align-items:center;margin:12px 0;">
+            <span class="kicker kicker-light" style="font-size:10px;">Servings:</span>
+            ${[2,4,6,8].map(n => `<button type="button" class="filter-btn ${n===servings?'active':''}" onclick="openRecipe('${r.id}',${n})">${n}</button>`).join("")}
+          </div>
+          <ul>${r.ingredients.map(([amt,unit,name]) => `<li class="tabular" style="font-size:14px;margin-bottom:4px;"><strong>${+(amt*ratio).toFixed(1)} ${unit}</strong> ${name}</li>`).join("")}</ul>
+          <h3 class="h-serif" style="font-size:20px;margin:14px 0 8px;">Method</h3>
+          <ol>${r.steps.map(s => `<li style="font-size:14px;margin-bottom:6px;">${s}</li>`).join("")}</ol>
+          <button type="button" class="btn btn-dark" style="margin-top:12px;" onclick="toggleSaveRecipe('${r.id}')">${saved ? "Saved ✓" : "Save Recipe"}</button>
+        `);
+      }
+
+      function openReservation(prefill = "") {
+        openModal(`
+          <span class="kicker kicker-light">Concierge Table Request</span>
+          <h2 class="h-serif display-md" style="margin:6px 0 16px;">Reserve a Table</h2>
+          <form onsubmit="submitReservation(event)" style="display:flex;flex-direction:column;gap:12px;">
+            <label>Destination / Selection<input class="field field-light" required id="resDest" value="${prefill.replace(/"/g,"&quot;")}" placeholder="e.g. L'Atelier Lumière, Paris" /></label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <label>Guest Name<input class="field field-light" required id="resName" placeholder="Your full name" /></label>
+              <label>Guests<select class="field field-light" id="resGuests"><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option></select></label>
+            </div>
+            <button type="submit" class="btn btn-dark" style="margin-top:6px;">Confirm Reservation Request</button>
+          </form>
+        `);
+      }
+      function submitReservation(e) {
+        e.preventDefault();
+        const dest = document.getElementById("resDest").value;
+        const name = document.getElementById("resName").value;
+        closeModal();
+        toast(`Reservation request sent for ${name} — ${dest}.`);
+      }
+
+      function openSavedModal() {
+        const aItems = ARTICLES.filter(a => savedArticles.includes(a.id));
+        const rItems = RECIPES.filter(r => savedRecipes.includes(r.id));
+        openModal(`
+          <span class="kicker kicker-light">Your Personal Archive</span>
+          <h2 class="h-serif display-md" style="margin:6px 0 16px;">Saved Reading &amp; Recipe Box</h2>
+          ${aItems.length + rItems.length === 0 ? `<p style="color:var(--ink-muted);">You haven't saved any stories or recipes yet. Open any article or recipe to save it locally.</p>` : ""}
+          ${aItems.length ? `<h3 class="h-serif" style="font-size:20px;">Stories</h3><ul>${aItems.map(a => `<li style="margin-bottom:6px;"><a href="#journal" onclick="openArticle('${a.id}')" style="color:#8a391d;font-weight:700;">${a.title}</a></li>`).join("")}</ul>` : ""}
+          ${rItems.length ? `<h3 class="h-serif" style="font-size:20px;">Recipes</h3><ul>${rItems.map(r => `<li style="margin-bottom:6px;"><a href="#recipes" onclick="openRecipe('${r.id}')" style="color:#8a391d;font-weight:700;">${r.title}</a></li>`).join("")}</ul>` : ""}
+        `);
+      }
+
+      function submitNewsletter(e) {
+        e.preventDefault();
+        const email = document.getElementById("nlEmail").value.trim();
+        if (!email) return;
+        localStorage.setItem("tfj_newsletter_subscribed", "true");
+        document.getElementById("nlEmail").value = "";
+        document.getElementById("nlStatus").textContent = "Welcome to The Food Journal Sunday dispatch.";
+        toast("Subscribed to The Food Journal weekly letter.");
+      }
+
+      /* Scroll progress & back to top */
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        document.getElementById("scrollBar").style.transform = `scaleX(${p})`;
+        document.getElementById("backTopBtn").style.display = y > 500 ? "inline-flex" : "none";
+      }, { passive: true });
+      window.addEventListener("resize", renderHeroOrbit, { passive: true });
+
+      /* Init */
+      renderBelt();
+      renderTray();
+      renderOrbit();
+      renderMenuCards();
+      renderHeroOrbit();
+      renderSections();
+      updateSavedBadge();
+      if (localStorage.getItem("tfj_newsletter_subscribed") === "true") {
+        document.getElementById("nlStatus").textContent = "Thank you for subscribing to The Food Journal.";
+      }
+    </script>
+  </body>
+</html>
