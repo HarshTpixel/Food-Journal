@@ -1,9 +1,10 @@
 import { useState, type MouseEvent } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { NAV_ORDER, PAGES, type PageId } from '../lib/router';
 
 interface HeaderProps {
   onOpenReservation: () => void;
+  onOpenSearch: () => void;
   scrollProgress?: number;
   activePage: PageId;
   onNavigate: (page: PageId) => void;
@@ -11,6 +12,7 @@ interface HeaderProps {
 
 export function Header({
   onOpenReservation,
+  onOpenSearch,
   scrollProgress = 0,
   activePage,
   onNavigate,
@@ -63,8 +65,20 @@ export function Header({
           })}
         </nav>
 
-        {/* Primary CTA + Mobile Toggle */}
+        {/* Search + Primary CTA + Mobile Toggle */}
         <div className="flex items-center gap-gutter-sm shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label="Search The Food Journal (Command K)"
+            className="inline-flex items-center justify-center gap-2 h-10 px-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:border-light-secondary hover:text-light-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Search className="w-4 h-4" aria-hidden="true" />
+            <span className="hidden xl:inline font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+              Search ⌘K
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={onOpenReservation}
@@ -126,9 +140,20 @@ export function Header({
               type="button"
               onClick={() => {
                 setMobileOpen(false);
+                onOpenSearch();
+              }}
+              className="mt-gutter-md inline-flex items-center justify-center gap-2 px-gutter-lg py-3 border border-light-outline-variant bg-light-surface text-light-primary rounded-sm font-body text-label-lg uppercase tracking-widest hover:border-light-secondary transition-colors cursor-pointer"
+            >
+              <Search className="w-4 h-4" aria-hidden="true" />
+              <span>Quick Search</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
                 onOpenReservation();
               }}
-              className="mt-gutter-md inline-flex items-center justify-center px-gutter-lg py-3 bg-light-primary text-light-on-primary rounded-sm font-body text-label-lg uppercase tracking-widest hover:bg-light-secondary transition-colors cursor-pointer"
+              className="mt-gutter-xs inline-flex items-center justify-center px-gutter-lg py-3 bg-light-primary text-light-on-primary rounded-sm font-body text-label-lg uppercase tracking-widest hover:bg-light-secondary transition-colors cursor-pointer"
             >
               Reserve a Table
             </button>

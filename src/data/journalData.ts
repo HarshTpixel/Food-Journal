@@ -6,6 +6,10 @@ export interface Restaurant {
   city: string;
   rating: string;
   priceAvg: string;
+  priceForTwo: number;
+  area: string;
+  cuisineTag: string;
+  coordinates: { lat: number; lng: number };
   summary: string;
   image: string;
   alt: string;
@@ -128,6 +132,10 @@ export const RESTAURANTS: Restaurant[] = [
     city: 'Mumbai, India',
     rating: '4.9',
     priceAvg: '₹8,500+ / person',
+    priceForTwo: 17000,
+    area: 'Mahalaxmi',
+    cuisineTag: 'Modern Indian',
+    coordinates: { lat: 18.98982, lng: 72.82562 },
     summary:
       'Ten-course ingredient-led tasting menu inside a restored Mahalaxmi textile mill, celebrating India’s wild seasonal larder.',
     image: '/images/mumbai_masque.webp',
@@ -154,6 +162,10 @@ export const RESTAURANTS: Restaurant[] = [
     city: 'Mumbai, India',
     rating: '4.8',
     priceAvg: '₹3,000 for two',
+    priceForTwo: 3000,
+    area: 'Lower Parel',
+    cuisineTag: 'Regional Indian',
+    coordinates: { lat: 19.0032, lng: 72.8276 },
     summary:
       'Lively Lower Parel brasserie reimagining regional Indian comfort food with playful small plates and house-infused cocktails.',
     image: '/images/mumbai_bombay_canteen.webp',
@@ -180,6 +192,10 @@ export const RESTAURANTS: Restaurant[] = [
     city: 'Mumbai, India',
     rating: '4.8',
     priceAvg: '₹4,500 for two',
+    priceForTwo: 4500,
+    area: 'Colaba',
+    cuisineTag: 'Global Contemporary',
+    coordinates: { lat: 18.9242, lng: 72.8333 },
     summary:
       'Sunlit Colaba dining room famed for farm-sourced produce, iconic zucchini spaghetti, and globally inspired sharing plates.',
     image: '/images/mumbai_the_table.webp',
@@ -206,6 +222,10 @@ export const RESTAURANTS: Restaurant[] = [
     city: 'Mumbai, India',
     rating: '4.9',
     priceAvg: '₹12,000 for two',
+    priceForTwo: 12000,
+    area: 'Colaba',
+    cuisineTag: 'Japanese',
+    coordinates: { lat: 18.922, lng: 72.8333 },
     summary:
       'Celebrated Taj Mahal Palace dining room pairing Tokyo-sourced seafood, precision omakase, and signature Black Cod Miso.',
     image: '/images/mumbai_wasabi.webp',
@@ -232,6 +252,10 @@ export const RESTAURANTS: Restaurant[] = [
     city: 'Mumbai, India',
     rating: '4.7',
     priceAvg: '₹3,200 for two',
+    priceForTwo: 3200,
+    area: 'Kala Ghoda',
+    cuisineTag: 'Coastal Seafood',
+    coordinates: { lat: 18.9323, lng: 72.832 },
     summary:
       'No-frills Kala Ghoda legend renowned worldwide for sizzling Butter Pepper Garlic Crab and lacy rice neer dosa.',
     image: '/images/mumbai_trishna.webp',
@@ -258,6 +282,10 @@ export const RESTAURANTS: Restaurant[] = [
     city: 'Mumbai, India',
     rating: '4.6',
     priceAvg: '₹1,400 for two',
+    priceForTwo: 1400,
+    area: 'Ballard Estate',
+    cuisineTag: 'Parsi & Irani',
+    coordinates: { lat: 18.93447, lng: 72.84036 },
     summary:
       'Century-old Ballard Estate landmark serving jewel-toned Berry Pulao, warm caramel custard, and timeless Mumbai charm.',
     image: '/images/mumbai_britannia.webp',

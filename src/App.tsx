@@ -1,13 +1,16 @@
-import { useEffect, useState, FormEvent } from 'react';
+import { useEffect, useMemo, useState, FormEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
   Bookmark,
   BookOpen,
+  Check,
   ChefHat,
   Globe,
   Mail,
+  Plus,
+  RotateCcw,
   Star,
   Utensils,
   Wine,
@@ -38,11 +41,24 @@ import { RestaurantModal } from './components/RestaurantModal';
 import { CuisineModal } from './components/CuisineModal';
 import { ScrollReveal } from './components/ScrollReveal';
 import { EveningCurator } from './components/EveningCurator';
-import { SavedDrawer } from './components/SavedDrawer';
+import { SavedDrawer, type DrawerTab } from './components/SavedDrawer';
 import { LiquidRevealSurface } from './components/LiquidRevealSurface';
 import { MenuCardsSection } from './components/MenuCardsSection';
 import { EditorialHome } from './components/EditorialHome';
 import { BlogPage } from './components/BlogPage';
+import { MumbaiDiningMap } from './components/MumbaiDiningMap';
+import { QuickSearchModal } from './components/QuickSearchModal';
+import {
+  ITINERARY_SLOTS,
+  formatItineraryText,
+  getAverageUserRating,
+  loadItinerary,
+  loadUserReviews,
+  saveItinerary,
+  saveUserReviews,
+  type ItineraryStop,
+  type UserReview,
+} from './lib/diningStore';
 import {
   PAGES,
   parseHashRoute,
@@ -114,6 +130,24 @@ export default function App() {
     }
   });
 
+  // Saved reviews & Mumbai itinerary persisted locally
+  const [userReviews, setUserReviews] = useState<Record<string, UserReview[]>>(() =>
+    loadUserReviews()
+  );
+  const [itinerary, setItinerary] = useState<ItineraryStop[]>(() => loadItinerary());
+
+  // Google Maps demo quota notice state
+  const [quotaExceeded, setQuotaExceeded] = useState(false);
+
+  // Mumbai restaurants filter, sort, and map selection state
+  const [areaFilter, setAreaFilter] = useState('All');
+  const [budgetFilter, setBudgetFilter] = useState<
+    'all' | 'under-2000' | '2000-5000' | 'over-5000'
+  >('all');
+  const [cuisineFilter, setCuisineFilter] = useState('All');
+  const [sortBy, setSortBy] = useState<'rating' | 'price-asc' | 'price-desc'>('rating');
+  const [selectedMapId, setSelectedMapId] = useState<string | null>(null);
+
   // Interactive modals
   const [reservationOpen, setReservationOpen] = useState(false);
   const [reservationRestaurant, setReservationRestaurant] = useState<string | undefined>(
@@ -125,6 +159,8 @@ export default function App() {
   const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(null);
   const [activeRecipe, setActiveRecipe] = useState<Recipe | null>(null);
   const [savedDrawerOpen, setSavedDrawerOpen] = useState(false);
+  const [savedDrawerTab, setSavedDrawerTab] = useState<DrawerTab>('itinerary');
+  const [searchOpen, setSearchOpen] = useState(false);
 
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -167,6 +203,132 @@ export default function App() {
     });
   };
 
+  // Listen for Maps quota exceeded event from main.tsx
+  useEffect(() => {
+    const onQuotaExceeded = () => setQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
+  }, []);
+
+  // Global Cmd/Ctrl + K shortcut for Quick Search
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleAddReview = (
+    restaurantId: string,
+    rating: number,
+    author: string,
+    comment: string
+  ) => {
+    const newReview: UserReview = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      author,
+      rating,
+      comment,
+      createdAt: new Date().toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }),
+    };
+    setUserReviews((prev) => {
+      const next = {
+        ...prev,
+        [restaurantId]: [newReview, ...(prev[restaurantId] ?? [])],
+      };
+      saveUserReviews(next);
+      return next;
+    });
+    showToast('Review saved to this browser.');
+  };
+
+  const handleDeleteReview = (restaurantId: string, reviewId: string) => {
+    setUserReviews((prev) => {
+      const nextList = (prev[restaurantId] ?? []).filter((r) => r.id !== reviewId);
+      const next = { ...prev, [restaurantId]: nextList };
+      saveUserReviews(next);
+      return next;
+    });
+    showToast('Review note removed.');
+  };
+
+  const handleToggleItinerary = (restaurant: Restaurant) => {
+    setItinerary((prev) => {
+      const exists = prev.some((stop) => stop.restaurantId === restaurant.id);
+      let next: ItineraryStop[];
+      if (exists) {
+        next = prev.filter((stop) => stop.restaurantId !== restaurant.id);
+        showToast(`Removed ${restaurant.name} from your itinerary.`);
+      } else {
+        const defaultSlot = ITINERARY_SLOTS[prev.length % ITINERARY_SLOTS.length];
+        next = [
+          ...prev,
+          { restaurantId: restaurant.id, slotLabel: defaultSlot, note: '' },
+        ];
+        showToast(`Added ${restaurant.name} to your Mumbai itinerary.`);
+      }
+      saveItinerary(next);
+      return next;
+    });
+  };
+
+  const handleMoveItineraryStop = (index: number, direction: -1 | 1) => {
+    setItinerary((prev) => {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= prev.length) return prev;
+      const next = [...prev];
+      const temp = next[index];
+      next[index] = next[targetIndex];
+      next[targetIndex] = temp;
+      saveItinerary(next);
+      return next;
+    });
+  };
+
+  const handleRemoveItineraryStop = (restaurantId: string) => {
+    setItinerary((prev) => {
+      const next = prev.filter((stop) => stop.restaurantId !== restaurantId);
+      saveItinerary(next);
+      return next;
+    });
+    showToast('Removed stop from your itinerary.');
+  };
+
+  const handleUpdateItineraryStop = (
+    restaurantId: string,
+    patch: Partial<Pick<ItineraryStop, 'slotLabel' | 'note'>>
+  ) => {
+    setItinerary((prev) => {
+      const next = prev.map((stop) =>
+        stop.restaurantId === restaurantId ? { ...stop, ...patch } : stop
+      );
+      saveItinerary(next);
+      return next;
+    });
+  };
+
+  const handleCopyItinerary = () => {
+    const text = formatItineraryText(itinerary, RESTAURANTS);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast('Mumbai itinerary copied to clipboard.'))
+        .catch(() => showToast('Itinerary ready to view inside your Trip tab.'));
+    } else {
+      showToast('Itinerary ready to view inside your Trip tab.');
+    }
+  };
+
   const handleOpenReservation = (restaurantLabel?: string) => {
     setReservationRestaurant(restaurantLabel);
     setReservationOpen(true);
@@ -199,16 +361,101 @@ export default function App() {
     Math.max(-24, Math.min(24, scrollY * -0.04))
   );
 
+  const areaOptions = useMemo(
+    () => ['All', ...Array.from(new Set(RESTAURANTS.map((r) => r.area)))],
+    []
+  );
+
+  const cuisineOptions = useMemo(
+    () => ['All', ...Array.from(new Set(RESTAURANTS.map((r) => r.cuisineTag)))],
+    []
+  );
+
+  const itineraryIds = useMemo(
+    () => itinerary.map((stop) => stop.restaurantId),
+    [itinerary]
+  );
+
+  const filteredRestaurants = useMemo(() => {
+    const list = RESTAURANTS.filter((r) => {
+      if (areaFilter !== 'All' && r.area !== areaFilter) return false;
+      if (cuisineFilter !== 'All' && r.cuisineTag !== cuisineFilter) return false;
+      if (budgetFilter === 'under-2000' && r.priceForTwo >= 2000) return false;
+      if (
+        budgetFilter === '2000-5000' &&
+        (r.priceForTwo < 2000 || r.priceForTwo > 5000)
+      ) {
+        return false;
+      }
+      if (budgetFilter === 'over-5000' && r.priceForTwo <= 5000) return false;
+      return true;
+    });
+
+    const sorted = [...list];
+    if (sortBy === 'price-asc') {
+      sorted.sort((a, b) => a.priceForTwo - b.priceForTwo);
+    } else if (sortBy === 'price-desc') {
+      sorted.sort((a, b) => b.priceForTwo - a.priceForTwo);
+    } else {
+      sorted.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+    }
+    return sorted;
+  }, [areaFilter, budgetFilter, cuisineFilter, sortBy]);
+
+  const hasActiveFilters =
+    areaFilter !== 'All' ||
+    budgetFilter !== 'all' ||
+    cuisineFilter !== 'All' ||
+    sortBy !== 'rating';
+
+  const resetRestaurantFilters = () => {
+    setAreaFilter('All');
+    setBudgetFilter('all');
+    setCuisineFilter('All');
+    setSortBy('rating');
+    setSelectedMapId(null);
+  };
+
+  useEffect(() => {
+    if (
+      selectedMapId &&
+      !filteredRestaurants.some((r) => r.id === selectedMapId)
+    ) {
+      setSelectedMapId(null);
+    }
+  }, [filteredRestaurants, selectedMapId]);
+
+  const totalSavedCount =
+    bookmarkedArticles.length + bookmarkedRecipes.length + itinerary.length;
+
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
+      {quotaExceeded && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
+
       <Header
         onOpenReservation={() => handleOpenReservation()}
+        onOpenSearch={() => setSearchOpen(true)}
         scrollProgress={progress}
         activePage={activePage}
         onNavigate={navigateTo}
       />
 
-      <main key={activePage} className="flex-1 overflow-x-clip">
+      <main key={activePage} className="flex-1 overflow-x-clip animate-page-enter">
         {/* 1. HOME PAGE — Cover Hero + Revolving Conveyor Belt + Highlights */}
         {activePage === 'home' && (
           <EditorialHome
@@ -326,7 +573,7 @@ export default function App() {
           className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section"
         >
           <ScrollReveal variant="fade-up">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant mb-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant mb-gutter-lg">
               <div className="flex flex-col gap-gutter-sm max-w-2xl">
                 <span className="font-label text-label-md uppercase tracking-widest text-light-secondary">
                   Curated Dining Guide
@@ -336,68 +583,275 @@ export default function App() {
                 </h2>
               </div>
               <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
-                Six vetted Mumbai dining rooms—from progressive Mahalaxmi tasting menus and Colaba omakase to century-old Parsi cafés.
+                Six vetted Mumbai dining rooms—filter by neighborhood, budget, or cuisine to update both the live map and guide below.
               </p>
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            {RESTAURANTS.map((rest, idx) => (
-              <ScrollReveal key={rest.id} variant="mask-up" delay={idx * 90} className="h-full">
-                <article
-                  onClick={() => setActiveRestaurant(rest)}
-                  className="group bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-light-secondary hover:-translate-y-1 transition-[border-color,transform] duration-300 cursor-pointer"
+          {/* Editorial Filter & Sort Bar */}
+          <div className="mb-gutter-lg p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-sm flex flex-col gap-gutter-md">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
+              <label className="lg:col-span-3 flex flex-col gap-1">
+                <span className="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+                  Area
+                </span>
+                <select
+                  aria-label="Filter by Mumbai area"
+                  value={areaFilter}
+                  onChange={(e) => setAreaFilter(e.target.value)}
+                  className="px-3 py-2 bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
                 >
-                  <div>
-                    <div className="aspect-[4/3] overflow-hidden bg-light-surface-container-high">
-                      <EditorialImage
-                        src={rest.image}
-                        alt={rest.alt}
-                        fallbackTitle={rest.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
-                      />
-                    </div>
-                    <div className="p-gutter-lg flex flex-col gap-gutter-sm">
-                      <div className="flex items-center justify-between gap-gutter-sm">
-                        <span className="font-label text-label-md uppercase text-light-secondary">
-                          {rest.category}
-                        </span>
-                        <span className="inline-flex items-center gap-1 font-label text-label-md text-light-primary tabular-nums shrink-0">
-                          <Star className="w-3.5 h-3.5 text-light-secondary fill-current" aria-hidden="true" />
-                          {rest.rating}
-                        </span>
-                      </div>
-                      <h3 className="font-headline text-headline-sm text-light-primary">
-                        {rest.name}
-                      </h3>
-                      <p className="font-body text-body-sm text-light-on-surface-variant">
-                        {rest.cuisine} · {rest.city}
-                      </p>
-                      <p className="font-body text-body-md text-light-on-surface-variant">
-                        {rest.summary}
-                      </p>
-                    </div>
-                  </div>
-                  <footer className="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between">
-                    <span className="font-label text-label-md text-light-primary tabular-nums">
-                      {rest.priceAvg}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveRestaurant(rest);
-                      }}
-                      className="inline-flex items-center gap-1 font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
-                    >
-                      <span>Explore</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                    </button>
-                  </footer>
-                </article>
-              </ScrollReveal>
-            ))}
+                  {areaOptions.map((area) => (
+                    <option key={area} value={area}>
+                      {area === 'All' ? 'All Areas' : area}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="lg:col-span-3 flex flex-col gap-1">
+                <span className="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+                  Cuisine
+                </span>
+                <select
+                  aria-label="Filter by cuisine"
+                  value={cuisineFilter}
+                  onChange={(e) => setCuisineFilter(e.target.value)}
+                  className="px-3 py-2 bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
+                >
+                  {cuisineOptions.map((cuisine) => (
+                    <option key={cuisine} value={cuisine}>
+                      {cuisine === 'All' ? 'All Cuisines' : cuisine}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <div className="lg:col-span-4 flex flex-col gap-1">
+                <span className="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+                  Budget for Two
+                </span>
+                <div
+                  role="group"
+                  aria-label="Filter by budget"
+                  className="flex flex-wrap items-center gap-1"
+                >
+                  {(
+                    [
+                      { id: 'all', label: 'Any' },
+                      { id: 'under-2000', label: '< ₹2k' },
+                      { id: '2000-5000', label: '₹2k–5k' },
+                      { id: 'over-5000', label: '₹5k+' },
+                    ] as const
+                  ).map((opt) => {
+                    const active = budgetFilter === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setBudgetFilter(opt.id)}
+                        className={`px-2.5 py-2 rounded-sm border font-label text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer tabular-nums ${
+                          active
+                            ? 'bg-light-primary text-light-on-primary border-light-primary'
+                            : 'bg-light-surface text-light-primary border-light-outline-variant hover:border-light-secondary'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <label className="lg:col-span-2 flex flex-col gap-1">
+                <span className="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+                  Sort
+                </span>
+                <select
+                  aria-label="Sort restaurants"
+                  value={sortBy}
+                  onChange={(e) =>
+                    setSortBy(e.target.value as 'rating' | 'price-asc' | 'price-desc')
+                  }
+                  className="px-3 py-2 bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
+                >
+                  <option value="rating">Top Rated</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="pt-2 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+              <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                Showing{' '}
+                <span className="text-light-primary font-bold">
+                  {filteredRestaurants.length}
+                </span>{' '}
+                of {RESTAURANTS.length} Mumbai restaurants
+              </p>
+
+              <div className="flex items-center gap-3">
+                {itinerary.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSavedDrawerTab('itinerary');
+                      setSavedDrawerOpen(true);
+                    }}
+                    className="font-label text-label-sm uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors cursor-pointer tabular-nums whitespace-nowrap"
+                  >
+                    Open Trip ({itinerary.length})
+                  </button>
+                )}
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetRestaurantFilters}
+                    className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-wider text-light-primary hover:text-light-secondary transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Reset Filters</span>
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
+
+          {/* Interactive Google Maps Neighborhood Dining Map */}
+          <MumbaiDiningMap
+            restaurants={filteredRestaurants}
+            selectedId={selectedMapId}
+            onSelectRestaurantId={setSelectedMapId}
+            onInspectRestaurant={(rest) => setActiveRestaurant(rest)}
+            itineraryIds={itineraryIds}
+            onToggleItinerary={handleToggleItinerary}
+            quotaExceeded={quotaExceeded}
+          />
+
+          {/* Synchronized Restaurant Grid */}
+          {filteredRestaurants.length === 0 ? (
+            <div className="py-16 px-gutter-lg text-center bg-light-surface-container-low border border-light-outline-variant rounded-sm flex flex-col items-center gap-3">
+              <p className="font-headline text-headline-sm text-light-primary">
+                No Mumbai restaurants match those filters.
+              </p>
+              <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
+                Broaden your budget, area, or cuisine selection to explore all six vetted dining rooms.
+              </p>
+              <button
+                type="button"
+                onClick={resetRestaurantFilters}
+                className="mt-1 inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-widest hover:bg-light-secondary transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                <span>Reset Filters</span>
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+              {filteredRestaurants.map((rest, idx) => {
+                const inItinerary = itineraryIds.includes(rest.id);
+                const localReviews = userReviews[rest.id] ?? [];
+                const avgUser = getAverageUserRating(localReviews);
+                return (
+                  <ScrollReveal key={rest.id} variant="mask-up" delay={idx * 70} className="h-full">
+                    <article
+                      onClick={() => setActiveRestaurant(rest)}
+                      className={`group bg-light-surface-container-low border rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-light-secondary hover:-translate-y-1 transition-[border-color,transform] duration-300 cursor-pointer ${
+                        selectedMapId === rest.id
+                          ? 'border-light-secondary'
+                          : 'border-light-outline-variant'
+                      }`}
+                    >
+                      <div>
+                        <div className="aspect-[4/3] overflow-hidden bg-light-surface-container-high">
+                          <EditorialImage
+                            src={rest.image}
+                            alt={rest.alt}
+                            fallbackTitle={rest.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
+                          />
+                        </div>
+                        <div className="p-gutter-lg flex flex-col gap-gutter-sm">
+                          <div className="flex items-center justify-between gap-gutter-sm">
+                            <span className="font-label text-label-md uppercase text-light-secondary">
+                              {rest.area} · {rest.cuisineTag}
+                            </span>
+                            <span className="inline-flex items-center gap-1 font-label text-label-md text-light-primary tabular-nums shrink-0">
+                              <Star className="w-3.5 h-3.5 text-light-secondary fill-current" aria-hidden="true" />
+                              {rest.rating}
+                            </span>
+                          </div>
+                          <h3 className="font-headline text-headline-sm text-light-primary">
+                            {rest.name}
+                          </h3>
+                          <p className="font-body text-body-sm text-light-on-surface-variant">
+                            {rest.cuisine} · {rest.city}
+                          </p>
+                          <p className="font-body text-body-md text-light-on-surface-variant">
+                            {rest.summary}
+                          </p>
+                          {avgUser !== null && (
+                            <p className="font-label text-[11px] uppercase tracking-wider text-light-secondary tabular-nums pt-1">
+                              Your rating: {avgUser.toFixed(1)}/5 · {localReviews.length}{' '}
+                              {localReviews.length === 1 ? 'note' : 'notes'}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      <footer className="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-2">
+                        <span className="font-label text-label-md text-light-primary tabular-nums">
+                          {rest.priceAvg}
+                        </span>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleToggleItinerary(rest);
+                            }}
+                            aria-label={
+                              inItinerary
+                                ? `Remove ${rest.name} from itinerary`
+                                : `Add ${rest.name} to itinerary`
+                            }
+                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm border font-label text-[11px] uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                              inItinerary
+                                ? 'border-light-secondary bg-light-secondary/10 text-light-secondary font-bold'
+                                : 'border-light-outline-variant text-light-primary hover:border-light-secondary hover:text-light-secondary'
+                            }`}
+                          >
+                            {inItinerary ? (
+                              <>
+                                <Check className="w-3 h-3" aria-hidden="true" />
+                                <span>Trip</span>
+                              </>
+                            ) : (
+                              <>
+                                <Plus className="w-3 h-3" aria-hidden="true" />
+                                <span>Trip</span>
+                              </>
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveRestaurant(rest);
+                            }}
+                            className="inline-flex items-center gap-1 font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
+                          >
+                            <span>Explore</span>
+                            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </footer>
+                    </article>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          )}
         </section>
         )}
 
@@ -1042,19 +1496,26 @@ export default function App() {
         <ArrowUp className="w-4 h-4" aria-hidden="true" />
       </button>
 
-      {/* Floating Reading Box Button */}
+      {/* Floating Saved & Itinerary Button */}
       <button
         type="button"
-        onClick={() => setSavedDrawerOpen(true)}
-        aria-label="Open saved reading box"
+        onClick={() => {
+          setSavedDrawerTab(
+            itinerary.length > 0 || (bookmarkedArticles.length === 0 && bookmarkedRecipes.length === 0)
+              ? 'itinerary'
+              : 'stories'
+          );
+          setSavedDrawerOpen(true);
+        }}
+        aria-label="Open saved itinerary and reading box"
         className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 h-11 px-4 rounded-sm bg-light-primary text-light-on-primary border border-light-on-primary-container/30 hover:bg-light-secondary hover:border-light-secondary transition-colors duration-200 cursor-pointer shadow-md"
       >
         <Bookmark className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
         <span className="font-label text-label-sm uppercase tracking-widest whitespace-nowrap">
           Saved
-          {bookmarkedArticles.length + bookmarkedRecipes.length > 0 && (
+          {totalSavedCount > 0 && (
             <span className="ml-1.5 tabular-nums text-light-secondary-container">
-              ({bookmarkedArticles.length + bookmarkedRecipes.length})
+              ({totalSavedCount})
             </span>
           )}
         </span>
@@ -1072,6 +1533,14 @@ export default function App() {
       )}
 
       {/* Interactive Modals */}
+      <QuickSearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectRestaurant={(rest) => setActiveRestaurant(rest)}
+        onSelectRecipe={(recipe) => setActiveRecipe(recipe)}
+        onSelectArticle={(article) => setActiveArticle(article)}
+      />
+
       <ReservationModal
         isOpen={reservationOpen}
         initialRestaurant={reservationRestaurant}
@@ -1083,6 +1552,11 @@ export default function App() {
         restaurant={activeRestaurant}
         onClose={() => setActiveRestaurant(null)}
         onReserve={(label) => handleOpenReservation(label)}
+        inItinerary={activeRestaurant ? itineraryIds.includes(activeRestaurant.id) : false}
+        onToggleItinerary={handleToggleItinerary}
+        userReviews={activeRestaurant ? userReviews[activeRestaurant.id] ?? [] : []}
+        onAddReview={handleAddReview}
+        onDeleteReview={handleDeleteReview}
       />
 
       <CuisineModal
@@ -1111,13 +1585,20 @@ export default function App() {
 
       <SavedDrawer
         isOpen={savedDrawerOpen}
+        initialTab={savedDrawerTab}
         bookmarkedArticles={bookmarkedArticles}
         bookmarkedRecipes={bookmarkedRecipes}
+        itinerary={itinerary}
         onClose={() => setSavedDrawerOpen(false)}
         onSelectArticle={(article) => setActiveArticle(article)}
         onSelectRecipe={(recipe) => setActiveRecipe(recipe)}
+        onSelectRestaurant={(rest) => setActiveRestaurant(rest)}
         onRemoveArticle={toggleArticleBookmark}
         onRemoveRecipe={toggleRecipeBookmark}
+        onMoveItineraryStop={handleMoveItineraryStop}
+        onRemoveItineraryStop={handleRemoveItineraryStop}
+        onUpdateItineraryStop={handleUpdateItineraryStop}
+        onCopyItinerary={handleCopyItinerary}
       />
     </div>
   );
