@@ -16,12 +16,15 @@ import {
   type OrbitTileItem,
 } from './ui/orbit-cards-hero';
 
+import type { PageId } from '../lib/router';
+
 interface HomeOrbitHeroProps {
   id?: string;
   onOpenRestaurant: (restaurant: Restaurant) => void;
   onOpenRecipe: (recipe: Recipe) => void;
   onOpenCuisine: (cuisine: CuisineGuide) => void;
   onOpenArticle: (article: JournalArticle) => void;
+  onNavigate?: (page: PageId) => void;
   parallaxStyle?: React.CSSProperties;
 }
 
@@ -33,6 +36,7 @@ export const HomeOrbitHero = React.forwardRef<HTMLElement, HomeOrbitHeroProps>(
       onOpenRecipe,
       onOpenCuisine,
       onOpenArticle,
+      onNavigate,
       parallaxStyle,
     },
     ref
@@ -127,15 +131,15 @@ export const HomeOrbitHero = React.forwardRef<HTMLElement, HomeOrbitHeroProps>(
       <OrbitCardsHero
         ref={ref}
         id={id}
-        eyebrow="International Culinary & Lifestyle Edition · Issue 14"
-        headlineLead="Discover Food."
-        headlineAccent="Explore Flavours."
-        headlineTail="Create Memories."
-        subtitle="An international curation of extraordinary dining rooms, heritage kitchens, and intimate chef stories crafted for those who travel by palate."
+        eyebrow="Issue 14 · Interactive Culinary Edition"
+        headlineLead="Savour Every Table."
+        headlineAccent="Spin Every Course."
+        headlineTail="Read Every Story."
+        subtitle="An interactive tasting table featuring a revolving conveyor belt, 3D dish orbit, curated menus, and dedicated editorial chapters from Paris, Florence, Kyoto, and New Delhi."
         primaryCtaLabel="Explore Restaurants"
-        primaryCtaHref="#restaurants"
-        secondaryCtaLabel="Discover Food Stories"
-        secondaryCtaHref="#journal"
+        primaryCtaHref="#/restaurants"
+        secondaryCtaLabel="Browse Full Menus"
+        secondaryCtaHref="#/menus"
         portraitImage={HERO_IMAGE}
         portraitAlt="Artisanal gourmet table spread with handmade pasta, roasted figs, saffron broth, and warm candlelight"
         portraitCaption="Issue 14 · Paris · Florence · Kyoto"
@@ -145,8 +149,10 @@ export const HomeOrbitHero = React.forwardRef<HTMLElement, HomeOrbitHeroProps>(
           kicker: 'Curated Dining Guide',
           title: 'Four Signature Atmospheres',
           detail: 'From limestone courtyards in Paris to live-fire dining in New Delhi.',
-          onClick: () =>
-            document.getElementById('restaurants')?.scrollIntoView({ behavior: 'smooth' }),
+          onClick: () => {
+            if (onNavigate) onNavigate('restaurants');
+            else window.location.hash = '#/restaurants';
+          },
         }}
         rightNote={{
           kicker: 'Behind the Apron',

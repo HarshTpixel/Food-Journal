@@ -45,10 +45,50 @@ import { CulinaryConveyorSection } from './components/CulinaryConveyorSection';
 import { DishOrbitSection } from './components/DishOrbitSection';
 import { MenuCardsSection } from './components/MenuCardsSection';
 import { HomeOrbitHero } from './components/HomeOrbitHero';
+import { HomeShowcase } from './components/HomeShowcase';
+import { MenuSubNav } from './components/MenuSubNav';
+import {
+  isMenuFamilyPage,
+  PAGES,
+  parseHashRoute,
+  type PageId,
+} from './lib/router';
 import { useScrollMetrics } from './hooks/useScrollProgress';
 
 export default function App() {
-  const { scrollY, progress, activeSection } = useScrollMetrics();
+  const { scrollY, progress } = useScrollMetrics();
+
+  // Client-side hash router so every section lives on its own clean page
+  const [activePage, setActivePage] = useState<PageId>(() =>
+    typeof window !== 'undefined' ? parseHashRoute(window.location.hash) : 'home'
+  );
+
+  const navigateTo = (page: PageId) => {
+    setActivePage(page);
+    const targetHash = `#/${page}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = parseHashRoute(window.location.hash);
+      setActivePage(next);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    const meta = PAGES[activePage];
+    document.title =
+      activePage === 'home'
+        ? 'THE FOOD JOURNAL — Discover. Taste. Experience.'
+        : `${meta.label} — THE FOOD JOURNAL`;
+  }, [activePage]);
 
   // Testimonial slider
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -160,16 +200,15 @@ export default function App() {
   const supportingArticles = JOURNAL_ARTICLES.slice(1);
   const slide = TESTIMONIALS[currentSlide];
 
-  // Subtle scroll depth anchored to #home top offset
-  const heroTop = heroRef.current?.offsetTop ?? 560;
-  const heroClamped = Math.min(Math.max(0, scrollY - heroTop), 700);
+  // Subtle scroll depth for home hero portrait
+  const heroClamped = Math.min(Math.max(0, scrollY), 700);
   const heroPortraitParallax = {
     transform: `translateY(${Math.round(heroClamped * 0.06)}px)`,
   };
 
   // Subtle depth offset for editorial intro accent image
   const introAccentShift = Math.round(
-    Math.max(-24, Math.min(24, (scrollY - (heroTop + 680)) * -0.04))
+    Math.max(-24, Math.min(24, scrollY * -0.04))
   );
 
   return (
@@ -178,49 +217,77 @@ export default function App() {
       <Header
         onOpenReservation={() => handleOpenReservation()}
         scrollProgress={progress}
-        activeSection={activeSection}
+        activePage={activePage}
+        onNavigate={navigateTo}
       />
 
-      <main className="flex-1 overflow-x-clip">
-        {/* 0. INTERACTIVE REVOLVING TASTING COUNTER (TOP SHOWCASE) */}
-        <CulinaryConveyorSection
-          id="tasting-belt"
-          onReserve={(label) => handleOpenReservation(label)}
-          onNotify={showToast}
-        />
+      {isMenuFamilyPage(activePage) && (
+        <MenuSubNav activePage={activePage} onNavigate={navigateTo} />
+      )}
 
-        {/* 0b. SIGNATURE DISH ORBIT CAROUSEL */}
-        <DishOrbitSection
-          id="dish-orbit"
-          onReserve={(label) => handleOpenReservation(label)}
-          onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
-          onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
-          onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
-          onOpenSaved={() => setSavedDrawerOpen(true)}
-        />
+      <main key={activePage} className="flex-1 overflow-x-clip">
+        {/* HOME PAGE */}
+        {activePage === 'home' && (
+          <>
+            <HomeOrbitHero
+              ref={heroRef}
+              id="home"
+              onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
+              onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
+              onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
+              onOpenArticle={(article) => setActiveArticle(article)}
+              onNavigate={navigateTo}
+              parallaxStyle={heroPortraitParallax}
+            />
 
-        {/* 0c. INTERACTIVE MENU ITEM CARDS */}
-        <MenuCardsSection
-          id="menu-cards"
-          onReserve={(label) => handleOpenReservation(label)}
-          onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
-          onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
-          onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
-          onNotify={showToast}
-        />
+            <HomeShowcase
+              onNavigate={navigateTo}
+              onReserve={(label) => handleOpenReservation(label)}
+              onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
+              onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
+              onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
+              onOpenArticle={(article) => setActiveArticle(article)}
+              onOpenSaved={() => setSavedDrawerOpen(true)}
+              onNotify={showToast}
+            />
+          </>
+        )}
 
-        {/* 1. 3D ORBIT CARDS HOMEPAGE HERO */}
-        <HomeOrbitHero
-          ref={heroRef}
-          id="home"
-          onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
-          onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
-          onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
-          onOpenArticle={(article) => setActiveArticle(article)}
-          parallaxStyle={heroPortraitParallax}
-        />
+        {/* TASTING BELT PAGE */}
+        {activePage === 'tasting-belt' && (
+          <CulinaryConveyorSection
+            id="tasting-belt"
+            onReserve={(label) => handleOpenReservation(label)}
+            onNotify={showToast}
+          />
+        )}
 
-        {/* 2. EDITORIAL INTRODUCTION (ASYMMETRICAL LAYOUT) */}
+        {/* DISH ORBIT PAGE */}
+        {activePage === 'dish-orbit' && (
+          <DishOrbitSection
+            id="dish-orbit"
+            onReserve={(label) => handleOpenReservation(label)}
+            onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
+            onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
+            onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
+            onOpenSaved={() => setSavedDrawerOpen(true)}
+          />
+        )}
+
+        {/* À LA CARTE MENUS PAGE */}
+        {activePage === 'menus' && (
+          <MenuCardsSection
+            id="menu-cards"
+            onReserve={(label) => handleOpenReservation(label)}
+            onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
+            onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
+            onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
+            onNotify={showToast}
+          />
+        )}
+
+        {/* ABOUT US PAGE */}
+        {activePage === 'about' && (
         <section
           id="about"
           className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section border-b border-light-outline-variant"
@@ -296,8 +363,10 @@ export default function App() {
             </div>
           </div>
         </section>
+        )}
 
-        {/* 3. FEATURED RESTAURANT DISCOVERY */}
+        {/* RESTAURANTS PAGE */}
+        {activePage === 'restaurants' && (
         <section
           id="restaurants"
           className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section"
@@ -376,8 +445,10 @@ export default function App() {
             ))}
           </div>
         </section>
+        )}
 
-        {/* 4. A WORLD OF FLAVOURS (INTERACTIVE CUISINE TILES) */}
+        {/* WORLD OF FLAVOURS PAGE */}
+        {activePage === 'flavours' && (
         <section
           id="flavours"
           className="bg-light-surface-container-low border-y border-light-outline-variant py-section"
@@ -431,8 +502,10 @@ export default function App() {
             </div>
           </div>
         </section>
+        )}
 
-        {/* 5. MAGAZINE-STYLE EXPERIENCES (ASYMMETRICAL GRID) */}
+        {/* EXPERIENCES PAGE */}
+        {activePage === 'experiences' && (
         <section
           id="experiences"
           className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section"
@@ -498,8 +571,10 @@ export default function App() {
             ))}
           </div>
         </section>
+        )}
 
-        {/* 6. BEHIND THE APRON — CHEF SPOTLIGHT */}
+        {/* CHEF STORIES PAGE */}
+        {activePage === 'chef-stories' && (
         <section
           id="chef-stories"
           className="bg-light-primary text-light-on-primary py-section overflow-hidden"
@@ -566,8 +641,10 @@ export default function App() {
             </div>
           </div>
         </section>
+        )}
 
-        {/* 7. THE JOURNAL – STORIES BEYOND THE PLATE */}
+        {/* FOOD JOURNAL PAGE */}
+        {activePage === 'journal' && (
         <section
           id="journal"
           className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section border-b border-light-outline-variant"
@@ -696,8 +773,10 @@ export default function App() {
             </div>
           </div>
         </section>
+        )}
 
-        {/* 8. FROM OUR KITCHEN TO YOURS — RECIPES */}
+        {/* RECIPES PAGE */}
+        {activePage === 'recipes' && (
         <section
           id="recipes"
           className="bg-light-surface-container-low border-b border-light-outline-variant py-section"
@@ -766,8 +845,10 @@ export default function App() {
             </div>
           </div>
         </section>
+        )}
 
-        {/* 9. WHY FOOD JOURNAL? */}
+        {/* 9. WHY FOOD JOURNAL? (ABOUT US PAGE) */}
+        {activePage === 'about' && (
         <section className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section border-b border-light-outline-variant">
           <ScrollReveal variant="fade-up" className="mb-gutter-xl">
             <span className="font-label text-label-md uppercase tracking-widest text-light-secondary">
@@ -828,8 +909,10 @@ export default function App() {
             </ScrollReveal>
           </div>
         </section>
+        )}
 
-        {/* 10. WORDS FROM OUR FOOD LOVERS (INTERACTIVE SLIDER) */}
+        {/* 10. WORDS FROM OUR FOOD LOVERS (CHEF STORIES PAGE) */}
+        {activePage === 'chef-stories' && (
         <section className="bg-light-surface-container-low border-b border-light-outline-variant py-section">
           <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin">
             <ScrollReveal variant="fade-up">
@@ -916,16 +999,20 @@ export default function App() {
             </ScrollReveal>
           </div>
         </section>
+        )}
 
-        {/* 10b. INTERACTIVE EVENING CURATOR */}
+        {/* 10b. INTERACTIVE EVENING CURATOR (RESTAURANTS PAGE) */}
+        {activePage === 'restaurants' && (
         <EveningCurator
           onSelectRestaurant={(rest) => setActiveRestaurant(rest)}
           onReserve={(label) => handleOpenReservation(label)}
           onSelectArticle={(article) => setActiveArticle(article)}
           onSelectRecipe={(recipe) => setActiveRecipe(recipe)}
         />
+        )}
 
-        {/* 11. NEWSLETTER SECTION */}
+        {/* 11. NEWSLETTER SECTION (ABOUT US PAGE) */}
+        {activePage === 'about' && (
         <section className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
           <ScrollReveal variant="mask-up">
             <div className="bg-light-surface-container border border-light-outline-variant rounded-sm p-gutter-xl md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -982,9 +1069,10 @@ export default function App() {
             </div>
           </ScrollReveal>
         </section>
+        )}
       </main>
 
-      <Footer onOpenReservation={() => handleOpenReservation()} />
+      <Footer onOpenReservation={() => handleOpenReservation()} onNavigate={navigateTo} />
 
       {/* Back to Top Scroll Button */}
       <button

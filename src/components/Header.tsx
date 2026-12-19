@@ -1,36 +1,51 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { isMenuFamilyPage, type PageId } from '../lib/router';
 
 interface HeaderProps {
   onOpenReservation: () => void;
   scrollProgress?: number;
-  activeSection?: string;
+  activePage: PageId;
+  onNavigate: (page: PageId) => void;
 }
 
-const NAV_LINKS = [
-  { href: '#home', id: 'home', label: 'Home' },
-  { href: '#restaurants', id: 'restaurants', label: 'Restaurants' },
-  { href: '#flavours', id: 'flavours', label: 'Menus' },
-  { href: '#chef-stories', id: 'chef-stories', label: 'Chef Stories' },
-  { href: '#journal', id: 'journal', label: 'Food Journal' },
-  { href: '#recipes', id: 'recipes', label: 'Recipes' },
-  { href: '#experiences', id: 'experiences', label: 'Experiences' },
-  { href: '#about', id: 'about', label: 'About Us' },
+const NAV_LINKS: { href: string; id: PageId; label: string }[] = [
+  { href: '#/home', id: 'home', label: 'Home' },
+  { href: '#/restaurants', id: 'restaurants', label: 'Restaurants' },
+  { href: '#/menus', id: 'menus', label: 'Menus' },
+  { href: '#/chef-stories', id: 'chef-stories', label: 'Chef Stories' },
+  { href: '#/journal', id: 'journal', label: 'Food Journal' },
+  { href: '#/recipes', id: 'recipes', label: 'Recipes' },
+  { href: '#/experiences', id: 'experiences', label: 'Experiences' },
+  { href: '#/about', id: 'about', label: 'About Us' },
 ];
 
 export function Header({
   onOpenReservation,
   scrollProgress = 0,
-  activeSection = 'home',
+  activePage,
+  onNavigate,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isLinkActive = (id: PageId) => {
+    if (id === 'menus') return isMenuFamilyPage(activePage);
+    return activePage === id;
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, page: PageId) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(page);
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-light-surface/95 backdrop-blur-xs border-b border-light-outline-variant">
       <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
         {/* Brand Identity */}
         <a
-          href="#home"
+          href="#/home"
+          onClick={(e) => handleLinkClick(e, 'home')}
           className="flex flex-col shrink-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary"
         >
           <span className="font-headline text-headline-sm tracking-wide text-light-primary uppercase leading-none whitespace-nowrap">
@@ -44,11 +59,13 @@ export function Header({
         {/* Desktop Navigation */}
         <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-gutter-lg">
           {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.id;
+            const isActive = isLinkActive(link.id);
             return (
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleLinkClick(e, link.id)}
+                aria-current={isActive ? 'page' : undefined}
                 className={`nav-link-editorial font-body text-body-sm whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   isActive
                     ? 'is-active text-light-secondary font-bold'
@@ -107,12 +124,13 @@ export function Header({
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-gutter-md">
             {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
+              const isActive = isLinkActive(link.id);
               return (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleLinkClick(e, link.id)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`font-body text-body-md py-1 border-b border-light-outline-variant ${
                     isActive ? 'font-bold text-light-secondary' : 'text-light-on-surface'
                   }`}

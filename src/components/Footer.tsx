@@ -1,8 +1,24 @@
+import type { PageId } from '../lib/router';
+
 interface FooterProps {
   onOpenReservation: () => void;
+  onNavigate: (page: PageId) => void;
 }
 
-export function Footer({ onOpenReservation }: FooterProps) {
+export function Footer({ onOpenReservation, onNavigate }: FooterProps) {
+  const navLink = (page: PageId, label: string) => (
+    <a
+      href={`#/${page}`}
+      onClick={(e) => {
+        e.preventDefault();
+        onNavigate(page);
+      }}
+      className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors"
+    >
+      {label}
+    </a>
+  );
+
   return (
     <footer className="bg-light-primary text-light-on-primary border-t border-light-primary-container">
       <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
@@ -23,7 +39,11 @@ export function Footer({ onOpenReservation }: FooterProps) {
             {/* Social Icons */}
             <div className="flex items-center gap-gutter-md pt-gutter-xs">
               <a
-                href="#home"
+                href="#/home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('home');
+                }}
                 aria-label="Instagram"
                 className="text-light-inverse-on-surface hover:text-light-secondary-container transition-colors"
               >
@@ -34,7 +54,11 @@ export function Footer({ onOpenReservation }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="#home"
+                href="#/home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('home');
+                }}
                 aria-label="Pinterest"
                 className="text-light-inverse-on-surface hover:text-light-secondary-container transition-colors"
               >
@@ -43,7 +67,11 @@ export function Footer({ onOpenReservation }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="#home"
+                href="#/home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('home');
+                }}
                 aria-label="Facebook"
                 className="text-light-inverse-on-surface hover:text-light-secondary-container transition-colors"
               >
@@ -52,7 +80,11 @@ export function Footer({ onOpenReservation }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="#home"
+                href="#/home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('home');
+                }}
                 aria-label="YouTube"
                 className="text-light-inverse-on-surface hover:text-light-secondary-container transition-colors"
               >
@@ -69,36 +101,12 @@ export function Footer({ onOpenReservation }: FooterProps) {
               Quick Links
             </span>
             <ul className="flex flex-col gap-gutter-sm">
-              <li>
-                <a href="#home" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="#restaurants" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  Restaurants
-                </a>
-              </li>
-              <li>
-                <a href="#tasting-belt" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  Tasting Belt
-                </a>
-              </li>
-              <li>
-                <a href="#chef-stories" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  Chef Stories
-                </a>
-              </li>
-              <li>
-                <a href="#journal" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  Food Journal
-                </a>
-              </li>
-              <li>
-                <a href="#recipes" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  Recipes
-                </a>
-              </li>
+              <li>{navLink('home', 'Home')}</li>
+              <li>{navLink('restaurants', 'Restaurants')}</li>
+              <li>{navLink('menus', 'À La Carte Menus')}</li>
+              <li>{navLink('tasting-belt', 'Tasting Belt')}</li>
+              <li>{navLink('dish-orbit', 'Dish Orbit')}</li>
+              <li>{navLink('chef-stories', 'Chef Stories')}</li>
             </ul>
           </div>
 
@@ -108,26 +116,11 @@ export function Footer({ onOpenReservation }: FooterProps) {
               Explore
             </span>
             <ul className="flex flex-col gap-gutter-sm">
-              <li>
-                <a href="#flavours" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  A World of Flavours
-                </a>
-              </li>
-              <li>
-                <a href="#experiences" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  Fine Dining &amp; Rooftops
-                </a>
-              </li>
-              <li>
-                <a href="#experiences" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  Street Food &amp; Hidden Gems
-                </a>
-              </li>
-              <li>
-                <a href="#about" className="font-body text-body-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
-                  About Us
-                </a>
-              </li>
+              <li>{navLink('flavours', 'A World of Flavours')}</li>
+              <li>{navLink('journal', 'Food Journal')}</li>
+              <li>{navLink('recipes', 'Recipes')}</li>
+              <li>{navLink('experiences', 'Experiences')}</li>
+              <li>{navLink('about', 'About Us')}</li>
               <li>
                 <button
                   type="button"
@@ -165,10 +158,24 @@ export function Footer({ onOpenReservation }: FooterProps) {
             © 2026 The Food Journal. All rights reserved.
           </p>
           <div className="flex items-center gap-gutter-lg">
-            <a href="#home" className="font-label text-label-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
+            <a
+              href="#/about"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('about');
+              }}
+              className="font-label text-label-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors"
+            >
               Privacy Policy
             </a>
-            <a href="#home" className="font-label text-label-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors">
+            <a
+              href="#/about"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('about');
+              }}
+              className="font-label text-label-sm text-light-inverse-on-surface hover:text-light-on-primary transition-colors"
+            >
               Terms &amp; Conditions
             </a>
           </div>
