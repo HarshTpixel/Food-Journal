@@ -78,6 +78,30 @@ const LEGACY_REDIRECTS: Record<string, PageId> = {
   posts: 'blog',
 };
 
+const LEGACY_CONTENT_REDIRECTS: Record<string, string> = {
+  'khari-baoli-spice-market': 'spice-market',
+  'intimate-counter-dining': 'counter-dining',
+  'restaurant-style-risotto': 'risotto-tips',
+  'sunday-table-rituals': 'sunday-table',
+  'hidden-florence-trattorias': 'florence-eats',
+  'golden-hour-rooftop-dining': 'rooftop-dining',
+  'india-street-food-diaries': 'street-food',
+  'art-of-fine-dining': 'fine-dining',
+  'four-ingredient-pasta': 'simple-pasta',
+  'rise-of-cafe-culture': 'cafe-culture',
+  'chef-vikramaditya-nair': 'chef-nair',
+  'classic-italian-pasta': 'tomato-pasta',
+  'creamy-mushroom-risotto': 'mushroom-risotto',
+  'chocolate-lava-cake': 'lava-cake',
+  'butter-chicken-recipe': 'butter-chicken',
+  'masque-mumbai': 'masque',
+  'bombay-canteen-mumbai': 'bombay-canteen',
+  'the-table-colaba': 'the-table',
+  'wasabi-by-morimoto': 'wasabi',
+  'trishna-mumbai': 'trishna',
+  'britannia-and-co': 'britannia',
+};
+
 const VALID_PAGES = new Set<string>(NAV_ORDER);
 
 export interface ParsedRoute {
@@ -104,7 +128,8 @@ export function parseRoutePath(pathname: string, hash = ''): ParsedRoute {
   const cleaned = normalizeSlug(rawSegmentSource);
 
   const segments = cleaned ? cleaned.split('/').filter(Boolean) : [];
-  const leaf = segments[segments.length - 1] ?? '';
+  const rawLeaf = segments[segments.length - 1] ?? '';
+  const leaf = LEGACY_CONTENT_REDIRECTS[rawLeaf] ?? rawLeaf;
 
   if (!leaf || leaf === 'index.html') {
     return {

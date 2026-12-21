@@ -67,7 +67,7 @@ export function EditorialQaSection({
           <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">
             The strongest concentration of vetted Mumbai restaurants sits across South Mumbai and Lower Parel—from{' '}
             <a
-              href="/masque-mumbai"
+              href="/masque"
               onClick={(e) => handleInternal(e, () => onOpenRestaurantById('masque-mumbai'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -75,7 +75,7 @@ export function EditorialQaSection({
             </a>{' '}
             in Mahalaxmi and{' '}
             <a
-              href="/wasabi-by-morimoto"
+              href="/wasabi"
               onClick={(e) => handleInternal(e, () => onOpenRestaurantById('wasabi-by-morimoto'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -83,7 +83,7 @@ export function EditorialQaSection({
             </a>{' '}
             inside The Taj Mahal Palace to farm-to-table plates at{' '}
             <a
-              href="/the-table-colaba"
+              href="/the-table"
               onClick={(e) => handleInternal(e, () => onOpenRestaurantById('the-table-colaba'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -123,7 +123,7 @@ export function EditorialQaSection({
           <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">
             For standout Mumbai restaurants under ₹3,500 for two, book sizzling{' '}
             <a
-              href="/trishna-mumbai"
+              href="/trishna"
               onClick={(e) => handleInternal(e, () => onOpenRestaurantById('trishna-kala-ghoda'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -131,7 +131,7 @@ export function EditorialQaSection({
             </a>{' '}
             in Kala Ghoda, century-old{' '}
             <a
-              href="/britannia-and-co"
+              href="/britannia"
               onClick={(e) => handleInternal(e, () => onOpenRestaurantById('britannia-and-co'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -139,7 +139,7 @@ export function EditorialQaSection({
             </a>{' '}
             in Ballard Estate, or lively regional plates at{' '}
             <a
-              href="/bombay-canteen-mumbai"
+              href="/bombay-canteen"
               onClick={(e) => handleInternal(e, () => onOpenRestaurantById('the-bombay-canteen'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -182,7 +182,7 @@ export function EditorialQaSection({
           <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">
             Memorable Indian recipes rely on gently roasting whole spices, cooking aromatics until fragrant, and balancing acidity at the finish. Begin with our{' '}
             <a
-              href="/butter-chicken-recipe"
+              href="/butter-chicken"
               onClick={(e) => handleInternal(e, () => onOpenRecipeById('authentic-butter-chicken'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -190,7 +190,7 @@ export function EditorialQaSection({
             </a>
             , try our{' '}
             <a
-              href="/creamy-mushroom-risotto"
+              href="/mushroom-risotto"
               onClick={(e) => handleInternal(e, () => onOpenRecipeById('creamy-mushroom-risotto'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -219,7 +219,7 @@ export function EditorialQaSection({
           <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">
             Whole green cardamom, Kashmiri red chilli, Tellicherry black pepper, dried kokum, and crushed kasuri methi transform everyday Indian recipes in seconds. Step inside{' '}
             <a
-              href="/khari-baoli-spice-market"
+              href="/spice-market"
               onClick={(e) => handleInternal(e, () => onOpenArticleById('blog-morning-spice-markets'))}
               className={INTERNAL_LINK_CLASS}
             >
@@ -227,7 +227,7 @@ export function EditorialQaSection({
             </a>{' '}
             and read{' '}
             <a
-              href="/india-street-food-diaries"
+              href="/street-food"
               onClick={(e) => handleInternal(e, () => onOpenArticleById('indias-street-food-diaries'))}
               className={INTERNAL_LINK_CLASS}
             >

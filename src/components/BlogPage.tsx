@@ -254,11 +254,11 @@ export function BlogPage({
                 </a>
                 , try our{' '}
                 <a
-                  href="/butter-chicken-recipe"
+                  href="/butter-chicken"
                   onClick={(e) => {
                     if (onOpenContentPath) {
                       e.preventDefault();
-                      onOpenContentPath('/butter-chicken-recipe');
+                      onOpenContentPath('/butter-chicken');
                     }
                   }}
                   className="text-light-secondary font-medium border-b border-light-secondary/45 hover:text-light-primary hover:border-light-primary transition-colors"

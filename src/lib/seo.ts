@@ -98,10 +98,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'blog-morning-spice-markets': {
     kind: 'blog',
     id: 'blog-morning-spice-markets',
-    slug: 'khari-baoli-spice-market',
+    slug: 'spice-market',
     parentPage: 'blog',
     seo: {
-      path: '/khari-baoli-spice-market',
+      path: '/spice-market',
       title: "Inside Asia's Oldest Spice Market Before 6 AM",
       description:
         "Step inside Old Delhi's Khari Baoli spice market at dawn for Kashmiri chillies, green cardamom, and dried kokum sourced by top Indian chefs.",
@@ -113,10 +113,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'blog-art-of-the-counter': {
     kind: 'blog',
     id: 'blog-art-of-the-counter',
-    slug: 'intimate-counter-dining',
+    slug: 'counter-dining',
     parentPage: 'blog',
     seo: {
-      path: '/intimate-counter-dining',
+      path: '/counter-dining',
       title: 'Why 12-Seat Chef Counters Beat Luxury Dining Rooms',
       description:
         'From Kyoto hinoki omakase bars to open kitchens, discover why intimate 12-seat counter dining transforms tasting menus and chef hospitality.',
@@ -128,10 +128,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'blog-patient-risotto': {
     kind: 'blog',
     id: 'blog-patient-risotto',
-    slug: 'restaurant-style-risotto',
+    slug: 'risotto-tips',
     parentPage: 'blog',
     seo: {
-      path: '/restaurant-style-risotto',
+      path: '/risotto-tips',
       title: 'Stop Stirring Forever: 3 Rules for Perfect Risotto',
       description:
         'Learn three pro kitchen secrets for creamy restaurant-style risotto at home using toasted Carnaroli rice, warm stock, and cold butter mantecatura.',
@@ -143,10 +143,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'blog-sunday-bread-and-wine': {
     kind: 'blog',
     id: 'blog-sunday-bread-and-wine',
-    slug: 'sunday-table-rituals',
+    slug: 'sunday-table',
     parentPage: 'blog',
     seo: {
-      path: '/sunday-table-rituals',
+      path: '/sunday-table',
       title: 'The Effortless Sunday Dinner Trick Hosts Swear By',
       description:
         'Trade stressful multi-course hosting for warm country sourdough, cultured butter, and chilled wine with this essay on relaxed Sunday table rituals.',
@@ -158,10 +158,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'blog-florence-cellar-tables': {
     kind: 'blog',
     id: 'blog-florence-cellar-tables',
-    slug: 'hidden-florence-trattorias',
+    slug: 'florence-eats',
     parentPage: 'blog',
     seo: {
-      path: '/hidden-florence-trattorias',
+      path: '/florence-eats',
       title: 'Skip Tourist Traps: Where Florence Eats After Dark',
       description:
         'Find quiet Oltrarno trattorias in Florence serving hand-cut truffle tagliolini, Tuscan ribollita, and estate Chianti steps from crowded squares.',
@@ -173,10 +173,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'blog-rooftop-golden-hour': {
     kind: 'blog',
     id: 'blog-rooftop-golden-hour',
-    slug: 'golden-hour-rooftop-dining',
+    slug: 'rooftop-dining',
     parentPage: 'blog',
     seo: {
-      path: '/golden-hour-rooftop-dining',
+      path: '/rooftop-dining',
       title: 'Why Food Actually Tastes Better at Sunset Rooftops',
       description:
         'Explore how twilight light, sea breezes, and warm candlelight heighten citrus, char, and craft aperitifs at open-sky rooftop dining terraces.',
@@ -190,10 +190,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'indias-street-food-diaries': {
     kind: 'article',
     id: 'indias-street-food-diaries',
-    slug: 'india-street-food-diaries',
+    slug: 'street-food',
     parentPage: 'stories',
     seo: {
-      path: '/india-street-food-diaries',
+      path: '/street-food',
       title: "India's Spice & Street Diaries: Where Chefs Actually Eat",
       description:
         "Follow South Mumbai spice lanes, Kala Ghoda seafood kitchens, and heritage Parsi recipes in our feature story on India's living food traditions.",
@@ -205,10 +205,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'art-of-fine-dining': {
     kind: 'article',
     id: 'art-of-fine-dining',
-    slug: 'art-of-fine-dining',
+    slug: 'fine-dining',
     parentPage: 'stories',
     seo: {
-      path: '/art-of-fine-dining',
+      path: '/fine-dining',
       title: 'What Really Separates Fine Dining From Just Fancy Food',
       description:
         'Go inside the pacing, warmth, and quiet choreography of modern tasting menus at Mumbai fine dining rooms like Masque and Colaba landmarks.',
@@ -220,10 +220,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'taste-of-italy': {
     kind: 'article',
     id: 'taste-of-italy',
-    slug: 'four-ingredient-pasta',
+    slug: 'simple-pasta',
     parentPage: 'stories',
     seo: {
-      path: '/four-ingredient-pasta',
+      path: '/simple-pasta',
       title: 'Only 4 Ingredients: Why Simple Italian Pasta Wins',
       description:
         'Discover why ripe San Marzano tomatoes, extra-virgin olive oil, sweet basil, and bronze-die pasta rival the most complex restaurant dishes.',
@@ -235,10 +235,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'rise-of-cafe-culture': {
     kind: 'article',
     id: 'rise-of-cafe-culture',
-    slug: 'rise-of-cafe-culture',
+    slug: 'cafe-culture',
     parentPage: 'stories',
     seo: {
-      path: '/rise-of-cafe-culture',
+      path: '/cafe-culture',
       title: 'How Tiny Coffee Roasteries Took Over Mumbai & Kyoto',
       description:
         'See how single-origin specialty coffee roasteries and sourdough bakeries became modern neighborhood salons across Bandra, Ballard Estate, and Kyoto.',
@@ -250,10 +250,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'chef-vikramaditya-nair': {
     kind: 'article',
     id: 'chef-vikramaditya-nair',
-    slug: 'chef-vikramaditya-nair',
+    slug: 'chef-nair',
     parentPage: 'stories',
     seo: {
-      path: '/chef-vikramaditya-nair',
+      path: '/chef-nair',
       title: "Chef Vikramaditya Nair's Secret to Coastal Fire Cooking",
       description:
         'Read our chef interview with Vikramaditya Nair on Kerala fermentation, wood-fired coastal seafood, and bringing global technique back to Mumbai.',
@@ -267,10 +267,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'classic-italian-pasta': {
     kind: 'recipe',
     id: 'classic-italian-pasta',
-    slug: 'classic-italian-pasta',
+    slug: 'tomato-pasta',
     parentPage: 'stories',
     seo: {
-      path: '/classic-italian-pasta',
+      path: '/tomato-pasta',
       title: '25-Minute Classic Italian Pasta That Tastes Restaurant-Made',
       description:
         'Make silky classic Italian tomato pasta in 25 minutes with San Marzano tomatoes, garlic, basil, Parmigiano, and starchy pasta water emulsion.',
@@ -282,10 +282,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'creamy-mushroom-risotto': {
     kind: 'recipe',
     id: 'creamy-mushroom-risotto',
-    slug: 'creamy-mushroom-risotto',
+    slug: 'mushroom-risotto',
     parentPage: 'stories',
     seo: {
-      path: '/creamy-mushroom-risotto',
+      path: '/mushroom-risotto',
       title: 'Foolproof Creamy Mushroom Risotto Recipe in 40 Minutes',
       description:
         'Cook velvety wild mushroom risotto with roasted porcini, crisp sage, white wine, and 24-month Parmigiano using this step-by-step home recipe.',
@@ -297,10 +297,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'chocolate-lava-cake': {
     kind: 'recipe',
     id: 'chocolate-lava-cake',
-    slug: 'chocolate-lava-cake',
+    slug: 'lava-cake',
     parentPage: 'stories',
     seo: {
-      path: '/chocolate-lava-cake',
+      path: '/lava-cake',
       title: '20-Minute Molten Chocolate Lava Cake That Always Flows',
       description:
         'Bake rich 70% dark chocolate lava cakes in 20 minutes with a guaranteed molten ganache center, simple ingredients, and clear oven timing tips.',
@@ -312,10 +312,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'authentic-butter-chicken': {
     kind: 'recipe',
     id: 'authentic-butter-chicken',
-    slug: 'butter-chicken-recipe',
+    slug: 'butter-chicken',
     parentPage: 'stories',
     seo: {
-      path: '/butter-chicken-recipe',
+      path: '/butter-chicken',
       title: 'The Authentic Butter Chicken Recipe Worth Skipping Takeout',
       description:
         'Master authentic Indian butter chicken at home with charred tandoori thighs, silky tomato-cashew makhani gravy, butter, cream, and kasuri methi.',
@@ -329,10 +329,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'masque-mumbai': {
     kind: 'restaurant',
     id: 'masque-mumbai',
-    slug: 'masque-mumbai',
+    slug: 'masque',
     parentPage: 'restaurants',
     seo: {
-      path: '/masque-mumbai',
+      path: '/masque',
       title: "Inside Masque: Is Mumbai's Famous Tasting Menu Worth It?",
       description:
         'Explore Masque in Mahalaxmi, Mumbai: a 10-course progressive Indian tasting menu by Chef Varun Totlani inside a restored mill, with prices and hours.',
@@ -344,10 +344,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'the-bombay-canteen': {
     kind: 'restaurant',
     id: 'the-bombay-canteen',
-    slug: 'bombay-canteen-mumbai',
+    slug: 'bombay-canteen',
     parentPage: 'restaurants',
     seo: {
-      path: '/bombay-canteen-mumbai',
+      path: '/bombay-canteen',
       title: 'Why Everyone Still Lines Up at The Bombay Canteen',
       description:
         'Guide to The Bombay Canteen in Lower Parel, Mumbai—regional Indian sharing plates, inventive cocktails, chef highlights, hours, and booking tips.',
@@ -359,10 +359,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'the-table-colaba': {
     kind: 'restaurant',
     id: 'the-table-colaba',
-    slug: 'the-table-colaba',
+    slug: 'the-table',
     parentPage: 'restaurants',
     seo: {
-      path: '/the-table-colaba',
+      path: '/the-table',
       title: "The Table Colaba: Mumbai's Iconic Farm-to-Table Brunch Spot",
       description:
         'Visit The Table in Colaba, Mumbai for farm-sourced salads, zucchini spaghetti, warm sourdough, wine pairings, prices, hours, and editorial notes.',
@@ -374,10 +374,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'wasabi-by-morimoto': {
     kind: 'restaurant',
     id: 'wasabi-by-morimoto',
-    slug: 'wasabi-by-morimoto',
+    slug: 'wasabi',
     parentPage: 'restaurants',
     seo: {
-      path: '/wasabi-by-morimoto',
+      path: '/wasabi',
       title: "Inside Wasabi by Morimoto: Mumbai's Ultimate Omakase Splurge",
       description:
         'Discover Wasabi by Morimoto at The Taj Mahal Palace, Colaba—Tokyo-sourced omakase, Black Cod Miso, sake flights, dress code, and dining hours.',
@@ -389,10 +389,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'trishna-kala-ghoda': {
     kind: 'restaurant',
     id: 'trishna-kala-ghoda',
-    slug: 'trishna-mumbai',
+    slug: 'trishna',
     parentPage: 'restaurants',
     seo: {
-      path: '/trishna-mumbai',
+      path: '/trishna',
       title: 'Trishna Mumbai Review: Worth It for That Famous Garlic Crab?',
       description:
         'Plan your meal at Trishna in Kala Ghoda, Mumbai, famed for sizzling Butter Pepper Garlic Crab, lacy neer dosa, coastal seafood, prices, and hours.',
@@ -404,10 +404,10 @@ export const CONTENT_SEO: Record<string, { kind: ContentKind; id: string; slug: 
   'britannia-and-co': {
     kind: 'restaurant',
     id: 'britannia-and-co',
-    slug: 'britannia-and-co',
+    slug: 'britannia',
     parentPage: 'restaurants',
     seo: {
-      path: '/britannia-and-co',
+      path: '/britannia',
       title: 'Britannia & Co.: Why Mumbai Loves This 100-Year Parsi Café',
       description:
         'Explore Britannia & Co. in Ballard Estate, Mumbai—historic Parsi Irani café serving iconic Berry Pulao, Sali Boti, and caramel custard since 1923.',
