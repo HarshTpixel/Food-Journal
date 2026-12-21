@@ -8,7 +8,7 @@ import {
   useAdvancedMarkerRef,
   useMap,
 } from '@vis.gl/react-google-maps';
-import { MapPin, Star, Plus, Check, ArrowRight } from 'lucide-react';
+import { MapPin, Star, Plus, Check, ArrowRight, ExternalLink } from 'lucide-react';
 import type { Restaurant } from '../data/journalData';
 import { EditorialImage } from './EditorialImage';
 
@@ -214,9 +214,16 @@ export function MumbaiDiningMap({
   onToggleItinerary,
   quotaExceeded,
 }: MumbaiDiningMapProps) {
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim();
   const [activePreset, setActivePreset] = useState<PresetKey>('all');
   const [presetVersion, setPresetVersion] = useState(0);
+  const [authError, setAuthError] = useState(false);
+
+  useEffect(() => {
+    const onAuthError = () => setAuthError(true);
+    window.addEventListener('gmp-auth-error', onAuthError);
+    return () => window.removeEventListener('gmp-auth-error', onAuthError);
+  }, []);
 
   const selectedRestaurant =
     restaurants.find((r) => r.id === selectedId) ?? null;
@@ -227,7 +234,14 @@ export function MumbaiDiningMap({
     onSelectRestaurantId(null);
   };
 
-  const showFallback = !apiKey || quotaExceeded;
+  const showFallback = !apiKey || quotaExceeded || authError;
+  const fallbackReason: 'missing-key' | 'auth-error' | 'quota' | null = !apiKey
+    ? 'missing-key'
+    : authError
+      ? 'auth-error'
+      : quotaExceeded
+        ? 'quota'
+        : null;
 
   return (
     <div className="mb-gutter-xl border border-light-outline-variant rounded-sm bg-light-surface-container-low overflow-hidden">
@@ -284,15 +298,18 @@ export function MumbaiDiningMap({
                   Explore South &amp; Central Mumbai Venues
                 </p>
                 <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-                  {quotaExceeded
-                    ? 'Live map tiles are temporarily paused. Select any neighborhood pin below to preview details or add it to your itinerary.'
-                    : 'Select any numbered venue below to preview details, inspect the dossier, or add it to your itinerary.'}
+                  {fallbackReason === 'quota'
+                    ? 'Live map tiles are temporarily paused. Select any neighborhood pin below to preview details or open it directly in Google Maps.'
+                    : fallbackReason === 'auth-error'
+                      ? 'The embedded map key is not authorized for this domain yet. Allow this site URL in your Google Cloud API key HTTP referrer settings, or open any venue directly in Google Maps below.'
+                      : 'Add your Google Maps API key (VITE_GOOGLE_MAPS_API_KEY) to your deployment environment variables to enable the embedded map here, or open any venue directly in Google Maps below.'}
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
                 {restaurants.map((rest, idx) => {
                   const isSelected = selectedId === rest.id;
                   const inItinerary = itineraryIds.includes(rest.id);
+                  const externalMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${rest.name}, ${rest.neighborhood}, Mumbai, India`)}`;
                   return (
                     <div
                       key={rest.id}
@@ -331,6 +348,15 @@ export function MumbaiDiningMap({
                           {inItinerary ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Plus className="w-3.5 h-3.5" aria-hidden="true" />}
                         </button>
                       </div>
+                      <a
+                        href={externalMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 font-label text-[10px] uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors"
+                      >
+                        <span>Open in Google Maps</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
                     </div>
                   );
                 })}
