@@ -17,7 +17,7 @@ import {
   type Recipe,
   type Restaurant,
 } from '../data/journalData';
-import { BLOG_POSTS } from '../data/blogData';
+import { BLOG_POSTS, type BlogPost } from '../data/blogData';
 
 interface QuickSearchModalProps {
   isOpen: boolean;
@@ -25,6 +25,7 @@ interface QuickSearchModalProps {
   onSelectRestaurant: (restaurant: Restaurant) => void;
   onSelectRecipe: (recipe: Recipe) => void;
   onSelectArticle: (article: JournalArticle) => void;
+  onSelectBlogPost?: (post: BlogPost) => void;
 }
 
 type SearchResultItem =
@@ -62,7 +63,7 @@ type SearchResultItem =
       meta: string;
       subtitle: string;
       kind: 'blog';
-      data: JournalArticle;
+      data: BlogPost;
     };
 
 function buildCatalog(): SearchResultItem[] {
@@ -147,6 +148,7 @@ export function QuickSearchModal({
   onSelectRestaurant,
   onSelectRecipe,
   onSelectArticle,
+  onSelectBlogPost,
 }: QuickSearchModalProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -201,6 +203,8 @@ export function QuickSearchModal({
       onSelectRestaurant(item.data);
     } else if (item.kind === 'recipe') {
       onSelectRecipe(item.data);
+    } else if (item.kind === 'blog' && onSelectBlogPost) {
+      onSelectBlogPost(item.data);
     } else {
       onSelectArticle(item.data);
     }

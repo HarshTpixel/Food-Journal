@@ -3,13 +3,17 @@ import {
   CHEF_SPOTLIGHT,
   HERO_IMAGE,
   JOURNAL_ARTICLES,
+  RECIPES,
   RESTAURANTS,
   type JournalArticle,
+  type Recipe,
   type Restaurant,
 } from '../data/journalData';
-import type { PageId } from '../lib/router';
+import { BLOG_POSTS } from '../data/blogData';
+import { PAGES, type PageId } from '../lib/router';
 import { CulinaryConveyorSection } from './CulinaryConveyorSection';
 import { EditorialImage } from './EditorialImage';
+import { EditorialQaSection } from './EditorialQaSection';
 import { ScrollReveal } from './ScrollReveal';
 
 interface EditorialHomeProps {
@@ -17,6 +21,7 @@ interface EditorialHomeProps {
   onReserve: (restaurantLabel?: string) => void;
   onOpenRestaurant: (restaurant: Restaurant) => void;
   onOpenArticle: (article: JournalArticle) => void;
+  onOpenRecipe?: (recipe: Recipe) => void;
   onNotify: (message: string) => void;
 }
 
@@ -33,6 +38,7 @@ export function EditorialHome({
   onReserve,
   onOpenRestaurant,
   onOpenArticle,
+  onOpenRecipe,
   onNotify,
 }: EditorialHomeProps) {
   const leadRestaurant = RESTAURANTS[0];
@@ -61,7 +67,7 @@ export function EditorialHome({
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
-                  href="#/restaurants"
+                  href="/restaurants"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('restaurants');
@@ -72,7 +78,7 @@ export function EditorialHome({
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="#/menu"
+                  href="/menu"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('menu');
@@ -130,7 +136,7 @@ export function EditorialHome({
               </h2>
             </div>
             <a
-              href="#/stories"
+              href="/stories"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('stories');
@@ -251,7 +257,7 @@ export function EditorialHome({
           {ISSUE_CHAPTERS.map((item) => (
             <a
               key={item.page}
-              href={`#/${item.page}`}
+              href={PAGES[item.page].href}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate(item.page);
@@ -268,6 +274,26 @@ export function EditorialHome({
           ))}
         </div>
       </section>
+
+      {/* 4. TWO-KEYWORD Q&A WITH INTERNAL LINKS, OUTBOUND LINKS & DESCRIPTIVE ANCHOR TEXT */}
+      <EditorialQaSection
+        onNavigate={onNavigate}
+        onOpenRestaurantById={(id) => {
+          const rest = RESTAURANTS.find((r) => r.id === id);
+          if (rest) onOpenRestaurant(rest);
+        }}
+        onOpenRecipeById={(id) => {
+          const recipe = RECIPES.find((r) => r.id === id);
+          if (recipe && onOpenRecipe) onOpenRecipe(recipe);
+          else onNavigate('stories');
+        }}
+        onOpenArticleById={(id) => {
+          const article =
+            JOURNAL_ARTICLES.find((a) => a.id === id) ??
+            BLOG_POSTS.find((b) => b.id === id);
+          if (article) onOpenArticle(article);
+        }}
+      />
     </>
   );
 }

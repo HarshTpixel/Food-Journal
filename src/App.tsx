@@ -48,6 +48,7 @@ import { EditorialHome } from './components/EditorialHome';
 import { BlogPage } from './components/BlogPage';
 import { MumbaiDiningMap } from './components/MumbaiDiningMap';
 import { QuickSearchModal } from './components/QuickSearchModal';
+import { NotFoundPage } from './components/NotFoundPage';
 import {
   ITINERARY_SLOTS,
   formatItineraryText,
@@ -61,45 +62,99 @@ import {
 } from './lib/diningStore';
 import {
   PAGES,
-  parseHashRoute,
+  navigatePath,
+  parseRoutePath,
   type PageId,
 } from './lib/router';
+import {
+  applyDocumentSeo,
+  buildStructuredData,
+  getContentPath,
+  getSeoForState,
+  resolveArticleById,
+  resolveRecipeById,
+  resolveRestaurantById,
+  type ContentRef,
+} from './lib/seo';
+import { BLOG_POSTS, type BlogPost } from './data/blogData';
 import { useScrollMetrics } from './hooks/useScrollProgress';
 
 export default function App() {
   const { scrollY, progress } = useScrollMetrics();
 
-  // Client-side hash router so every section lives on its own clean page
-  const [activePage, setActivePage] = useState<PageId>(() =>
-    typeof window !== 'undefined' ? parseHashRoute(window.location.hash) : 'home'
+  // Resolve initial route from History API pathname (or redirect legacy #/ URLs cleanly)
+  const [initialRoute] = useState(() =>
+    typeof window !== 'undefined'
+      ? parseRoutePath(window.location.pathname, window.location.hash)
+      : {
+          page: 'home' as PageId,
+          content: null,
+          normalizedPath: '/',
+          wasLegacyHash: false,
+          isNotFound: false,
+        }
+  );
+
+  const [activePage, setActivePage] = useState<PageId>(initialRoute.page);
+  const [isNotFound, setIsNotFound] = useState<boolean>(initialRoute.isNotFound);
+  const [missingPath, setMissingPath] = useState<string>(initialRoute.normalizedPath);
+  const [activeBlogPostId, setActiveBlogPostId] = useState<string | null>(
+    initialRoute.content?.kind === 'blog' ? initialRoute.content.id : null
   );
 
   const navigateTo = (page: PageId) => {
+    setIsNotFound(false);
     setActivePage(page);
-    const targetHash = `#/${page}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
-    }
+    setActiveBlogPostId(null);
+    setActiveRestaurant(null);
+    setActiveArticle(null);
+    setActiveRecipe(null);
+    navigatePath(PAGES[page].href);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  // Replace legacy hash URLs (e.g. /#/restaurants -> /restaurants) or /home -> / immediately
+  // Do NOT overwrite an unknown URL so visitors see the custom 404 page at that path
   useEffect(() => {
-    const onHashChange = () => {
-      const next = parseHashRoute(window.location.hash);
-      setActivePage(next);
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+    if (
+      !initialRoute.isNotFound &&
+      (initialRoute.wasLegacyHash ||
+        window.location.pathname !== initialRoute.normalizedPath)
+    ) {
+      navigatePath(initialRoute.normalizedPath, true);
+    }
+  }, [initialRoute]);
 
+  // Sync app state when user navigates with browser Back / Forward buttons
   useEffect(() => {
-    const meta = PAGES[activePage];
-    document.title =
-      activePage === 'home'
-        ? 'THE FOOD JOURNAL — Discover. Taste. Experience.'
-        : `${meta.label} — THE FOOD JOURNAL`;
-  }, [activePage]);
+    const onPopState = () => {
+      const next = parseRoutePath(window.location.pathname, window.location.hash);
+      if (next.wasLegacyHash && !next.isNotFound) {
+        navigatePath(next.normalizedPath, true);
+      }
+      setIsNotFound(next.isNotFound);
+      setMissingPath(next.normalizedPath);
+      setActivePage(next.page);
+      setActiveBlogPostId(next.content?.kind === 'blog' ? next.content.id : null);
+      setActiveRestaurant(
+        next.content?.kind === 'restaurant'
+          ? resolveRestaurantById(next.content.id)
+          : null
+      );
+      setActiveArticle(
+        next.content?.kind === 'article'
+          ? resolveArticleById(next.content.id)
+          : null
+      );
+      setActiveRecipe(
+        next.content?.kind === 'recipe'
+          ? resolveRecipeById(next.content.id)
+          : null
+      );
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Testimonial slider
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -153,14 +208,104 @@ export default function App() {
   const [reservationRestaurant, setReservationRestaurant] = useState<string | undefined>(
     undefined
   );
-  const [activeRestaurant, setActiveRestaurant] = useState<Restaurant | null>(null);
+  const [activeRestaurant, setActiveRestaurant] = useState<Restaurant | null>(() =>
+    initialRoute.content?.kind === 'restaurant'
+      ? resolveRestaurantById(initialRoute.content.id)
+      : null
+  );
   const [activeCuisine, setActiveCuisine] = useState<CuisineGuide | null>(null);
   const [activeExperience, setActiveExperience] = useState<ExperienceMood | null>(null);
-  const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(null);
-  const [activeRecipe, setActiveRecipe] = useState<Recipe | null>(null);
+  const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(() =>
+    initialRoute.content?.kind === 'article'
+      ? resolveArticleById(initialRoute.content.id)
+      : null
+  );
+  const [activeRecipe, setActiveRecipe] = useState<Recipe | null>(() =>
+    initialRoute.content?.kind === 'recipe'
+      ? resolveRecipeById(initialRoute.content.id)
+      : null
+  );
   const [savedDrawerOpen, setSavedDrawerOpen] = useState(false);
   const [savedDrawerTab, setSavedDrawerTab] = useState<DrawerTab>('itinerary');
   const [searchOpen, setSearchOpen] = useState(false);
+
+  // Openers / closers that give every blog post, story, recipe, and restaurant its own clean URL
+  const openRestaurant = (rest: Restaurant) => {
+    setIsNotFound(false);
+    setActiveRestaurant(rest);
+    setActiveArticle(null);
+    setActiveRecipe(null);
+    navigatePath(getContentPath(rest.id, 'restaurants'));
+  };
+
+  const closeRestaurant = () => {
+    setActiveRestaurant(null);
+    navigatePath(PAGES[activePage].href);
+  };
+
+  const openArticle = (article: JournalArticle) => {
+    const blogMatch = BLOG_POSTS.find((p) => p.id === article.id);
+    if (blogMatch) {
+      openBlogPost(blogMatch);
+      return;
+    }
+    setIsNotFound(false);
+    setActiveArticle(article);
+    setActiveRestaurant(null);
+    setActiveRecipe(null);
+    navigatePath(getContentPath(article.id, 'stories'));
+  };
+
+  const closeArticle = () => {
+    setActiveArticle(null);
+    navigatePath(PAGES[activePage].href);
+  };
+
+  const openRecipe = (recipe: Recipe) => {
+    setIsNotFound(false);
+    setActiveRecipe(recipe);
+    setActiveRestaurant(null);
+    setActiveArticle(null);
+    navigatePath(getContentPath(recipe.id, 'stories'));
+  };
+
+  const closeRecipe = () => {
+    setActiveRecipe(null);
+    navigatePath(PAGES[activePage].href);
+  };
+
+  const openBlogPost = (post: BlogPost) => {
+    setIsNotFound(false);
+    setActivePage('blog');
+    setActiveBlogPostId(post.id);
+    setActiveRestaurant(null);
+    setActiveArticle(null);
+    setActiveRecipe(null);
+    navigatePath(getContentPath(post.id, 'blog'));
+  };
+
+  const closeBlogPost = () => {
+    setActiveBlogPostId(null);
+    navigatePath(PAGES.blog.href);
+  };
+
+  // Update <title>, meta description, robots, OpenGraph, Twitter Card, self-referencing canonical URL, and JSON-LD
+  useEffect(() => {
+    const contentRef: ContentRef | null = isNotFound
+      ? null
+      : activeRestaurant
+        ? { kind: 'restaurant', id: activeRestaurant.id }
+        : activeArticle
+          ? { kind: 'article', id: activeArticle.id }
+          : activeRecipe
+            ? { kind: 'recipe', id: activeRecipe.id }
+            : activePage === 'blog' && activeBlogPostId
+              ? { kind: 'blog', id: activeBlogPostId }
+              : null;
+    const seo = getSeoForState(activePage, contentRef, isNotFound, missingPath);
+    const jsonLd = isNotFound ? undefined : buildStructuredData(activePage, contentRef);
+    applyDocumentSeo(seo, jsonLd, { isNotFound });
+  }, [activePage, activeBlogPostId, activeRestaurant, activeArticle, activeRecipe, isNotFound, missingPath]);
 
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -455,14 +600,23 @@ export default function App() {
         onNavigate={navigateTo}
       />
 
-      <main key={activePage} className="flex-1 overflow-x-clip animate-page-enter">
+      <main key={isNotFound ? '404' : activePage} className="flex-1 overflow-x-clip animate-page-enter">
+        {isNotFound ? (
+          <NotFoundPage
+            missingPath={missingPath}
+            onNavigate={navigateTo}
+            onOpenSearch={() => setSearchOpen(true)}
+          />
+        ) : (
+        <>
         {/* 1. HOME PAGE — Cover Hero + Revolving Conveyor Belt + Highlights */}
         {activePage === 'home' && (
           <EditorialHome
             onNavigate={navigateTo}
             onReserve={(label) => handleOpenReservation(label)}
-            onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
-            onOpenArticle={(article) => setActiveArticle(article)}
+            onOpenRestaurant={openRestaurant}
+            onOpenArticle={openArticle}
+            onOpenRecipe={openRecipe}
             onNotify={showToast}
           />
         )}
@@ -472,8 +626,8 @@ export default function App() {
           <MenuCardsSection
             id="menu-cards"
             onReserve={(label) => handleOpenReservation(label)}
-            onOpenRestaurant={(rest) => setActiveRestaurant(rest)}
-            onOpenRecipe={(recipe) => setActiveRecipe(recipe)}
+            onOpenRestaurant={openRestaurant}
+            onOpenRecipe={openRecipe}
             onOpenCuisine={(cuisine) => setActiveCuisine(cuisine)}
             onNotify={showToast}
           />
@@ -484,6 +638,25 @@ export default function App() {
           <BlogPage
             bookmarkedIds={bookmarkedArticles}
             onToggleBookmark={toggleArticleBookmark}
+            activePostId={activeBlogPostId}
+            onOpenPost={openBlogPost}
+            onClosePost={closeBlogPost}
+            onNavigate={navigateTo}
+            onOpenContentPath={(path) => {
+              const parsed = parseRoutePath(path);
+              if (parsed.content?.kind === 'recipe') {
+                const recipe = resolveRecipeById(parsed.content.id);
+                if (recipe) openRecipe(recipe);
+              } else if (parsed.content?.kind === 'restaurant') {
+                const rest = resolveRestaurantById(parsed.content.id);
+                if (rest) openRestaurant(rest);
+              } else if (parsed.content?.kind === 'article') {
+                const article = resolveArticleById(parsed.content.id);
+                if (article) openArticle(article);
+              } else {
+                navigateTo(parsed.page);
+              }
+            }}
           />
         )}
 
@@ -518,7 +691,7 @@ export default function App() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setActiveArticle(featuredArticle)}
+                  onClick={() => openArticle(featuredArticle)}
                   className="inline-flex items-center gap-gutter-xs font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer shrink-0 group"
                 >
                   <span>Read Featured Story</span>
@@ -723,7 +896,7 @@ export default function App() {
             restaurants={filteredRestaurants}
             selectedId={selectedMapId}
             onSelectRestaurantId={setSelectedMapId}
-            onInspectRestaurant={(rest) => setActiveRestaurant(rest)}
+            onInspectRestaurant={openRestaurant}
             itineraryIds={itineraryIds}
             onToggleItinerary={handleToggleItinerary}
             quotaExceeded={quotaExceeded}
@@ -756,7 +929,7 @@ export default function App() {
                 return (
                   <ScrollReveal key={rest.id} variant="mask-up" delay={idx * 70} className="h-full">
                     <article
-                      onClick={() => setActiveRestaurant(rest)}
+                      onClick={() => openRestaurant(rest)}
                       className={`group bg-light-surface-container-low border rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-light-secondary hover:-translate-y-1 transition-[border-color,transform] duration-300 cursor-pointer ${
                         selectedMapId === rest.id
                           ? 'border-light-secondary'
@@ -837,7 +1010,7 @@ export default function App() {
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              setActiveRestaurant(rest);
+                              openRestaurant(rest);
                             }}
                             className="inline-flex items-center gap-1 font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
                           >
@@ -1038,7 +1211,7 @@ export default function App() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setActiveArticle(CHEF_SPOTLIGHT.interview)}
+                    onClick={() => openArticle(CHEF_SPOTLIGHT.interview)}
                     className="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-lg py-3 bg-light-secondary text-light-on-secondary rounded-sm uppercase tracking-widest hover:bg-light-on-primary hover:text-light-primary transition-colors duration-200 cursor-pointer group"
                   >
                     <span className="font-body text-label-lg">Read Chef's Story</span>
@@ -1070,7 +1243,7 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => setActiveArticle(featuredArticle)}
+                onClick={() => openArticle(featuredArticle)}
                 className="self-start md:self-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-transparent text-light-primary rounded-sm border border-light-primary uppercase tracking-widest hover:bg-light-primary hover:text-light-on-primary transition-colors duration-200 cursor-pointer"
               >
                 <span className="font-body text-label-lg">Explore All Stories</span>
@@ -1082,7 +1255,7 @@ export default function App() {
             {/* Featured Article */}
             <ScrollReveal variant="mask-up" className="lg:col-span-7">
               <article
-                onClick={() => setActiveArticle(featuredArticle)}
+                onClick={() => openArticle(featuredArticle)}
                 className="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden cursor-pointer hover:border-light-secondary transition-colors duration-200"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-light-surface-container-high">
@@ -1119,7 +1292,7 @@ export default function App() {
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setActiveArticle(featuredArticle);
+                        openArticle(featuredArticle);
                       }}
                       className="inline-flex items-center gap-gutter-xs font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
                     >
@@ -1136,7 +1309,7 @@ export default function App() {
               {supportingArticles.map((article, idx) => (
                 <ScrollReveal key={article.id} variant="slide-right" delay={idx * 110}>
                   <article
-                    onClick={() => setActiveArticle(article)}
+                    onClick={() => openArticle(article)}
                     className={`group grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center cursor-pointer ${
                       idx < supportingArticles.length - 1
                         ? 'pb-gutter-lg border-b border-light-outline-variant'
@@ -1210,7 +1383,7 @@ export default function App() {
               {RECIPES.map((recipe, idx) => (
                 <ScrollReveal key={recipe.id} variant="mask-up" delay={idx * 90} className="h-full">
                   <article
-                    onClick={() => setActiveRecipe(recipe)}
+                    onClick={() => openRecipe(recipe)}
                     className="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full cursor-pointer hover:border-light-secondary hover:-translate-y-1 transition-[border-color,transform] duration-300"
                   >
                     <div>
@@ -1239,7 +1412,7 @@ export default function App() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setActiveRecipe(recipe);
+                          openRecipe(recipe);
                         }}
                         className="inline-flex items-center gap-gutter-xs font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
                       >
@@ -1412,10 +1585,10 @@ export default function App() {
         {/* 10b. INTERACTIVE EVENING CURATOR (RESTAURANTS PAGE) */}
         {activePage === 'restaurants' && (
         <EveningCurator
-          onSelectRestaurant={(rest) => setActiveRestaurant(rest)}
+          onSelectRestaurant={openRestaurant}
           onReserve={(label) => handleOpenReservation(label)}
-          onSelectArticle={(article) => setActiveArticle(article)}
-          onSelectRecipe={(recipe) => setActiveRecipe(recipe)}
+          onSelectArticle={openArticle}
+          onSelectRecipe={openRecipe}
         />
         )}
 
@@ -1478,6 +1651,8 @@ export default function App() {
           </ScrollReveal>
         </section>
         )}
+        </>
+        )}
       </main>
 
       <Footer onOpenReservation={() => handleOpenReservation()} onNavigate={navigateTo} />
@@ -1536,9 +1711,10 @@ export default function App() {
       <QuickSearchModal
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
-        onSelectRestaurant={(rest) => setActiveRestaurant(rest)}
-        onSelectRecipe={(recipe) => setActiveRecipe(recipe)}
-        onSelectArticle={(article) => setActiveArticle(article)}
+        onSelectRestaurant={openRestaurant}
+        onSelectRecipe={openRecipe}
+        onSelectArticle={openArticle}
+        onSelectBlogPost={openBlogPost}
       />
 
       <ReservationModal
@@ -1550,7 +1726,7 @@ export default function App() {
 
       <RestaurantModal
         restaurant={activeRestaurant}
-        onClose={() => setActiveRestaurant(null)}
+        onClose={closeRestaurant}
         onReserve={(label) => handleOpenReservation(label)}
         inItinerary={activeRestaurant ? itineraryIds.includes(activeRestaurant.id) : false}
         onToggleItinerary={handleToggleItinerary}
@@ -1573,14 +1749,14 @@ export default function App() {
         article={activeArticle}
         isBookmarked={activeArticle ? bookmarkedArticles.includes(activeArticle.id) : false}
         onToggleBookmark={toggleArticleBookmark}
-        onClose={() => setActiveArticle(null)}
+        onClose={closeArticle}
       />
 
       <RecipeModal
         recipe={activeRecipe}
         isBookmarked={activeRecipe ? bookmarkedRecipes.includes(activeRecipe.id) : false}
         onToggleBookmark={toggleRecipeBookmark}
-        onClose={() => setActiveRecipe(null)}
+        onClose={closeRecipe}
       />
 
       <SavedDrawer
@@ -1590,9 +1766,9 @@ export default function App() {
         bookmarkedRecipes={bookmarkedRecipes}
         itinerary={itinerary}
         onClose={() => setSavedDrawerOpen(false)}
-        onSelectArticle={(article) => setActiveArticle(article)}
-        onSelectRecipe={(recipe) => setActiveRecipe(recipe)}
-        onSelectRestaurant={(rest) => setActiveRestaurant(rest)}
+        onSelectArticle={openArticle}
+        onSelectRecipe={openRecipe}
+        onSelectRestaurant={openRestaurant}
         onRemoveArticle={toggleArticleBookmark}
         onRemoveRecipe={toggleRecipeBookmark}
         onMoveItineraryStop={handleMoveItineraryStop}

@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
+  ExternalLink,
   MapPin,
   Search,
   X,
@@ -13,12 +14,20 @@ import {
   type BlogCategory,
   type BlogPost,
 } from '../data/blogData';
+import { OFFICIAL_EXTERNAL_LINKS } from '../data/externalLinks';
+import { getContentPath } from '../lib/seo';
+import type { PageId } from '../lib/router';
 import { EditorialImage } from './EditorialImage';
 import { ScrollReveal } from './ScrollReveal';
 
 interface BlogPageProps {
   bookmarkedIds: string[];
   onToggleBookmark: (id: string) => void;
+  activePostId?: string | null;
+  onOpenPost?: (post: BlogPost) => void;
+  onClosePost?: () => void;
+  onNavigate?: (page: PageId) => void;
+  onOpenContentPath?: (path: string) => void;
 }
 
 type ActiveFilter = BlogCategory | 'Saved';
@@ -26,10 +35,18 @@ type ActiveFilter = BlogCategory | 'Saved';
 export function BlogPage({
   bookmarkedIds,
   onToggleBookmark,
+  activePostId: controlledPostId,
+  onOpenPost,
+  onClosePost,
+  onNavigate,
+  onOpenContentPath,
 }: BlogPageProps) {
   const [category, setCategory] = useState<ActiveFilter>('All');
   const [query, setQuery] = useState('');
-  const [activePostId, setActivePostId] = useState<string | null>(null);
+  const [localPostId, setLocalPostId] = useState<string | null>(null);
+
+  const activePostId =
+    controlledPostId !== undefined ? controlledPostId : localPostId;
 
   const activePost = useMemo(
     () => BLOG_POSTS.find((p) => p.id === activePostId) ?? null,
@@ -66,12 +83,20 @@ export function BlogPage({
   }, [category, query, bookmarkedIds]);
 
   const openPost = (post: BlogPost) => {
-    setActivePostId(post.id);
+    if (onOpenPost) {
+      onOpenPost(post);
+    } else {
+      setLocalPostId(post.id);
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const closePost = () => {
-    setActivePostId(null);
+    if (onClosePost) {
+      onClosePost();
+    } else {
+      setLocalPostId(null);
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -90,14 +115,17 @@ export function BlogPage({
         <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-10 md:py-16">
           {/* Top Reader Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-light-outline-variant mb-10">
-            <button
-              type="button"
-              onClick={closePost}
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
+                closePost();
+              }}
               className="inline-flex items-center gap-2 font-body text-label-lg uppercase tracking-widest text-light-on-surface-variant hover:text-light-primary transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to All Posts</span>
-            </button>
+            </a>
 
             <button
               type="button"
@@ -197,10 +225,71 @@ export function BlogPage({
                   }}
                   className="font-label text-label-sm uppercase tracking-widest text-light-secondary border-b border-transparent hover:border-light-secondary transition-colors cursor-pointer"
                 >
-                  #{tag}
+                  {tag}
                 </button>
               ))}
             </div>
+
+            {/* Internal & Outbound Editorial Reading Links */}
+            <aside
+              aria-label="Related guides and external sources"
+              className="mt-6 p-6 bg-light-surface-container-low border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface-variant leading-relaxed"
+            >
+              <span className="block font-label text-label-sm uppercase tracking-widest text-light-secondary mb-2">
+                Continue Exploring &amp; Official Sources
+              </span>
+              <p>
+                Plan your next table using our{' '}
+                <a
+                  href="/restaurants"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate('restaurants');
+                    }
+                  }}
+                  className="text-light-secondary font-medium border-b border-light-secondary/45 hover:text-light-primary hover:border-light-primary transition-colors"
+                >
+                  Mumbai restaurants directory
+                </a>
+                , try our{' '}
+                <a
+                  href="/butter-chicken-recipe"
+                  onClick={(e) => {
+                    if (onOpenContentPath) {
+                      e.preventDefault();
+                      onOpenContentPath('/butter-chicken-recipe');
+                    }
+                  }}
+                  className="text-light-secondary font-medium border-b border-light-secondary/45 hover:text-light-primary hover:border-light-primary transition-colors"
+                >
+                  authentic Indian butter chicken recipe
+                </a>
+                , or explore official regional culinary guides from the{' '}
+                <a
+                  href={OFFICIAL_EXTERNAL_LINKS.spicesBoardIndia}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-light-primary font-medium border-b border-light-primary/35 hover:text-light-secondary hover:border-light-secondary transition-colors inline-flex items-center gap-1"
+                >
+                  Spices Board India
+                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span className="sr-only"> (opens external website)</span>
+                </a>{' '}
+                and{' '}
+                <a
+                  href={OFFICIAL_EXTERNAL_LINKS.incredibleIndia}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-light-primary font-medium border-b border-light-primary/35 hover:text-light-secondary hover:border-light-secondary transition-colors inline-flex items-center gap-1"
+                >
+                  Incredible India
+                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span className="sr-only"> (opens external website)</span>
+                </a>
+                .
+              </p>
+            </aside>
           </div>
 
           {/* Previous / Next Post Navigation */}
@@ -210,10 +299,13 @@ export function BlogPage({
           >
             <div>
               {prevPost && (
-                <button
-                  type="button"
-                  onClick={() => openPost(prevPost)}
-                  className="group text-left flex flex-col gap-1 cursor-pointer"
+                <a
+                  href={getContentPath(prevPost.id, 'blog')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPost(prevPost);
+                  }}
+                  className="group text-left inline-flex flex-col gap-1 cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant group-hover:text-light-secondary transition-colors">
                     <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -222,14 +314,17 @@ export function BlogPage({
                   <span className="font-headline text-headline-sm text-light-primary group-hover:text-light-secondary transition-colors">
                     {prevPost.title}
                   </span>
-                </button>
+                </a>
               )}
             </div>
             <div className="sm:text-right">
               {nextPost && (
-                <button
-                  type="button"
-                  onClick={() => openPost(nextPost)}
+                <a
+                  href={getContentPath(nextPost.id, 'blog')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPost(nextPost);
+                  }}
                   className="group text-left sm:text-right inline-flex flex-col sm:items-end gap-1 cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant group-hover:text-light-secondary transition-colors">
@@ -239,7 +334,7 @@ export function BlogPage({
                   <span className="font-headline text-headline-sm text-light-primary group-hover:text-light-secondary transition-colors">
                     {nextPost.title}
                   </span>
-                </button>
+                </a>
               )}
             </div>
           </nav>
@@ -394,10 +489,18 @@ export function BlogPage({
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   {featuredPost.author} · {featuredPost.readTime}
                 </span>
-                <span className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-secondary shrink-0">
+                <a
+                  href={getContentPath(featuredPost.id, 'blog')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openPost(featuredPost);
+                  }}
+                  className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-secondary shrink-0"
+                >
                   <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                </span>
+                </a>
               </div>
             </div>
           </article>
@@ -490,10 +593,18 @@ export function BlogPage({
                     <span className="font-label text-label-sm text-light-on-surface-variant truncate">
                       {post.author} · {post.date}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-secondary shrink-0">
+                    <a
+                      href={getContentPath(post.id, 'blog')}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openPost(post);
+                      }}
+                      className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-secondary shrink-0"
+                    >
                       Read
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-                    </span>
+                    </a>
                   </footer>
                 </article>
               </ScrollReveal>

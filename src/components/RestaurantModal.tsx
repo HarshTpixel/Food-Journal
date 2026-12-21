@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { X, Star, MapPin, Clock, Plus, Check, Trash2 } from 'lucide-react';
+import { X, Star, MapPin, Clock, Plus, Check, Trash2, ExternalLink } from 'lucide-react';
 import type { Restaurant } from '../data/journalData';
+import { RESTAURANT_OFFICIAL_SITES } from '../data/externalLinks';
 import { getAverageUserRating, type UserReview } from '../lib/diningStore';
 import { EditorialImage } from './EditorialImage';
 
@@ -171,8 +172,23 @@ export function RestaurantModal({
               </p>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs pb-gutter-md border-b border-light-outline-variant">
+            {/* Action Buttons & Official Outbound Link */}
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs pb-gutter-md border-b border-light-outline-variant">
+              <div>
+                {RESTAURANT_OFFICIAL_SITES[restaurant.id] && (
+                  <a
+                    href={RESTAURANT_OFFICIAL_SITES[restaurant.id].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-label text-label-sm uppercase tracking-wider text-light-secondary border-b border-light-secondary/45 pb-0.5 hover:text-light-primary hover:border-light-primary transition-colors"
+                  >
+                    <span>{RESTAURANT_OFFICIAL_SITES[restaurant.id].label}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="sr-only"> (opens external website)</span>
+                  </a>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center justify-end gap-gutter-sm">
               <button
                 type="button"
                 onClick={() => onToggleItinerary(restaurant)}
@@ -205,6 +221,7 @@ export function RestaurantModal({
               >
                 Reserve a Table
               </button>
+              </div>
             </div>
 
             {/* Browser-Saved Reader Reviews & Ratings */}

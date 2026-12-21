@@ -30,7 +30,7 @@ export function Header({
       <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-4 flex items-center justify-between gap-gutter-md">
         {/* Masthead */}
         <a
-          href="#/home"
+          href="/"
           onClick={(e) => handleLinkClick(e, 'home')}
           className="flex flex-col shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary"
         >

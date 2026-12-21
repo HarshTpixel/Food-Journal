@@ -137,9 +137,9 @@ export const HomeOrbitHero = React.forwardRef<HTMLElement, HomeOrbitHeroProps>(
         headlineTail="Read Every Story."
         subtitle="An interactive tasting table featuring a revolving conveyor belt, 3D dish orbit, curated menus, and dedicated editorial chapters from Paris, Florence, Kyoto, and New Delhi."
         primaryCtaLabel="Explore Restaurants"
-        primaryCtaHref="#/restaurants"
+        primaryCtaHref="/restaurants"
         secondaryCtaLabel="Browse Full Menus"
-        secondaryCtaHref="#/menus"
+        secondaryCtaHref="/menu"
         portraitImage={HERO_IMAGE}
         portraitAlt="Artisanal gourmet table spread with handmade pasta, roasted figs, saffron broth, and warm candlelight"
         portraitCaption="Mumbai · Colaba · Mahalaxmi"
@@ -151,7 +151,7 @@ export const HomeOrbitHero = React.forwardRef<HTMLElement, HomeOrbitHeroProps>(
           detail: 'From limestone courtyards in Paris to live-fire dining in New Delhi.',
           onClick: () => {
             if (onNavigate) onNavigate('restaurants');
-            else window.location.hash = '#/restaurants';
+            else window.history.pushState(null, '', '/restaurants');
           },
         }}
         rightNote={{
