@@ -51,9 +51,9 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
 
   return (
     <article
-      className={`group relative flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-light-secondary hover:shadow-md ${className}`}
+      className={`group relative flex flex-col transition-transform duration-300 hover:-translate-y-0.5 ${className}`}
     >
-      {/* Food Media Container with Overlapping Interactive ADD Control */}
+      {/* Frameless Food Media Container with Floating ADD Control */}
       <div className="relative">
         <div
           onClick={onInspectClick}
@@ -68,7 +68,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="w-full h-full object-cover transition-transform duration-500 ease-image-zoom group-hover:scale-105"
+              className="w-full h-full object-cover transition-transform duration-700 ease-image-zoom group-hover:scale-105"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center bg-gradient-to-br from-light-surface-container-low via-light-surface-variant to-light-surface-container">
@@ -78,12 +78,12 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
               </span>
             </div>
           )}
-          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
         </div>
 
-        {/* Crisp Discount / Edition Tag (Single tag max, un-cluttered) */}
+        {/* Crisp Edition Tag */}
         {discount && (
-          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-light-primary/90 text-light-on-primary font-label text-label-sm uppercase tracking-wider shadow-xs">
+          <div className="absolute top-3 left-3 px-2.5 py-1 bg-kado-espresso/90 text-kado-cream font-label text-[10px] uppercase tracking-[0.16em]">
             {discount}
           </div>
         )}
@@ -92,10 +92,10 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
         {dietary && (
           <span
             aria-label={dietary === 'veg' ? 'Vegetarian dish' : 'Chef protein selection'}
-            className="absolute top-3 right-3 w-5 h-5 rounded-xs bg-light-surface-container-lowest/95 border border-light-outline-variant flex items-center justify-center shadow-xs"
+            className="absolute top-3 right-3 w-5 h-5 bg-light-surface/95 flex items-center justify-center"
           >
             <span
-              className={`w-2.5 h-2.5 rounded-full ${
+              className={`w-2 h-2 rounded-full ${
                 dietary === 'veg' ? 'bg-emerald-700' : 'bg-light-secondary'
               }`}
             />
@@ -109,7 +109,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
               type="button"
               onClick={onAddClick}
               aria-label={`Add ${name}`}
-              className="inline-flex items-center justify-center gap-1.5 min-w-[88px] h-9 px-4 rounded-sm bg-light-surface-container-lowest text-light-secondary border border-light-secondary font-body text-label-md font-bold uppercase tracking-widest shadow-sm hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
+              className="inline-flex items-center justify-center gap-1.5 min-w-[84px] h-9 px-4 bg-kado-espresso text-kado-ivory font-body text-label-md font-bold uppercase tracking-widest hover:bg-light-secondary transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
             >
               <span>ADD</span>
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
             <div
               role="group"
               aria-label={`${name} quantity controls`}
-              className="inline-flex items-center h-9 rounded-sm bg-light-secondary text-light-on-secondary border border-light-secondary shadow-sm overflow-hidden"
+              className="inline-flex items-center h-9 bg-light-secondary text-light-on-secondary overflow-hidden"
             >
               <button
                 type="button"
@@ -147,11 +147,11 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
         </div>
       </div>
 
-      {/* Card Body: Metadata -> Title -> Description -> Pricing */}
-      <div className="pt-6 px-4 pb-4 flex flex-col flex-1 justify-between gap-3">
+      {/* Unboxed Typography directly on warm canvas */}
+      <div className="pt-7 pb-1 flex flex-col flex-1 justify-between gap-3">
         <div className="flex flex-col gap-1.5">
           {prepTime && (
-            <div className="inline-flex items-center gap-1.5 text-light-on-surface-variant font-label text-label-sm">
+            <div className="inline-flex items-center gap-1.5 text-light-on-surface-variant font-label text-[11px] uppercase tracking-wider">
               <Clock className="w-3.5 h-3.5 text-light-secondary shrink-0" aria-hidden="true" />
               <span className="tabular-nums">{prepTime}</span>
             </div>
@@ -159,7 +159,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
 
           <h3
             onClick={onInspectClick}
-            className={`font-headline text-headline-sm text-light-primary leading-snug ${
+            className={`font-headline text-2xl text-light-primary leading-[1.18] ${
               onInspectClick ? 'cursor-pointer hover:text-light-secondary transition-colors' : ''
             }`}
           >
@@ -167,15 +167,15 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
           </h3>
 
           {description && (
-            <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
+            <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2 leading-relaxed">
               {description}
             </p>
           )}
         </div>
 
-        <div className="pt-3 border-t border-light-outline-variant flex items-baseline justify-between gap-2">
+        <div className="pt-3 border-t border-light-outline-variant/80 flex items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2">
-            <span className="font-headline text-title-lg font-bold text-light-primary tabular-nums">
+            <span className="font-headline text-xl font-semibold text-light-primary tabular-nums">
               {price}
             </span>
             {originalPrice && (
@@ -189,7 +189,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
             <button
               type="button"
               onClick={onInspectClick}
-              className="font-label text-label-sm uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="font-label text-label-sm uppercase tracking-[0.16em] text-light-secondary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Details
             </button>

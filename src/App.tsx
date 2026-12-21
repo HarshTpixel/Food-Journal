@@ -700,8 +700,8 @@ export default function App() {
               </div>
             </ScrollReveal>
 
-            <div className="lg:col-span-7 grid grid-cols-12 gap-gutter-md items-end">
-              <ScrollReveal variant="scale-in" delay={120} className="col-span-12 sm:col-span-8 overflow-hidden rounded-sm border border-light-outline-variant">
+            <div className="lg:col-span-7 grid grid-cols-12 gap-8 items-end">
+              <ScrollReveal variant="scale-in" delay={120} className="col-span-12 sm:col-span-8 editorial-arch-soft overflow-hidden bg-light-surface-container-high">
                 <LiquidRevealSurface
                   src={EDITORIAL_INTRO_MAIN_IMAGE}
                   alt="Chef plating delicate microgreens with brass tweezers in warm morning light"
@@ -713,11 +713,11 @@ export default function App() {
                 />
               </ScrollReveal>
               <div
-                className="parallax-hero col-span-12 sm:col-span-4 flex flex-col gap-gutter-md will-change-transform"
+                className="parallax-hero col-span-12 sm:col-span-4 flex flex-col gap-6 will-change-transform"
                 style={{ transform: `translateY(${introAccentShift}px)` }}
               >
                 <ScrollReveal variant="fade-up" delay={240}>
-                  <div className="overflow-hidden rounded-sm border border-light-outline-variant">
+                  <div className="overflow-hidden bg-light-surface-container-high">
                     <EditorialImage
                       src={EDITORIAL_INTRO_ACCENT_IMAGE}
                       alt="Artisan sourdough bread, cultured butter, and crystal wine glass on warm linen"
@@ -727,11 +727,11 @@ export default function App() {
                   </div>
                 </ScrollReveal>
                 <ScrollReveal variant="fade-up" delay={340}>
-                  <div className="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md">
-                    <p className="font-body text-body-sm italic text-light-primary">
-                      "Hospitality is the art of making a stranger feel like the table was set solely for them."
+                  <blockquote className="pt-4 border-t border-light-outline-variant">
+                    <p className="font-headline text-lg italic text-light-primary leading-snug">
+                      &ldquo;Hospitality is the art of making a stranger feel like the table was set solely for them.&rdquo;
                     </p>
-                  </div>
+                  </blockquote>
                 </ScrollReveal>
               </div>
             </div>
@@ -761,18 +761,18 @@ export default function App() {
             </div>
           </ScrollReveal>
 
-          {/* Editorial Filter & Sort Bar */}
-          <div className="mb-gutter-lg p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-sm flex flex-col gap-gutter-md">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
-              <label className="lg:col-span-3 flex flex-col gap-1">
-                <span className="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+          {/* Open Underline Filter & Sort Bar */}
+          <div className="mb-10 pb-6 border-b border-light-outline-variant flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 items-end">
+              <label className="lg:col-span-3 flex flex-col gap-1.5">
+                <span className="font-label text-[11px] uppercase tracking-[0.18em] text-light-on-surface-variant">
                   Area
                 </span>
                 <select
                   aria-label="Filter by Mumbai area"
                   value={areaFilter}
                   onChange={(e) => setAreaFilter(e.target.value)}
-                  className="px-3 py-2 bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
+                  className="py-2 bg-transparent border-0 border-b border-light-outline font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
                 >
                   {areaOptions.map((area) => (
                     <option key={area} value={area}>
@@ -782,15 +782,15 @@ export default function App() {
                 </select>
               </label>
 
-              <label className="lg:col-span-3 flex flex-col gap-1">
-                <span className="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+              <label className="lg:col-span-3 flex flex-col gap-1.5">
+                <span className="font-label text-[11px] uppercase tracking-[0.18em] text-light-on-surface-variant">
                   Cuisine
                 </span>
                 <select
                   aria-label="Filter by cuisine"
                   value={cuisineFilter}
                   onChange={(e) => setCuisineFilter(e.target.value)}
-                  className="px-3 py-2 bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
+                  className="py-2 bg-transparent border-0 border-b border-light-outline font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
                 >
                   {cuisineOptions.map((cuisine) => (
                     <option key={cuisine} value={cuisine}>
@@ -800,14 +800,14 @@ export default function App() {
                 </select>
               </label>
 
-              <div className="lg:col-span-4 flex flex-col gap-1">
-                <span className="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+              <div className="lg:col-span-4 flex flex-col gap-1.5">
+                <span className="font-label text-[11px] uppercase tracking-[0.18em] text-light-on-surface-variant">
                   Budget for Two
                 </span>
                 <div
                   role="group"
                   aria-label="Filter by budget"
-                  className="flex flex-wrap items-center gap-1"
+                  className="flex flex-wrap items-center gap-5 border-b border-light-outline/60"
                 >
                   {(
                     [
@@ -823,21 +823,27 @@ export default function App() {
                         key={opt.id}
                         type="button"
                         onClick={() => setBudgetFilter(opt.id)}
-                        className={`px-2.5 py-2 rounded-sm border font-label text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer tabular-nums ${
+                        className={`relative py-2 font-label text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer tabular-nums ${
                           active
-                            ? 'bg-light-primary text-light-on-primary border-light-primary'
-                            : 'bg-light-surface text-light-primary border-light-outline-variant hover:border-light-secondary'
+                            ? 'text-light-secondary font-bold'
+                            : 'text-light-on-surface-variant hover:text-light-primary'
                         }`}
                       >
                         {opt.label}
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-x-0 -bottom-px h-[2px] bg-light-secondary"
+                          />
+                        )}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <label className="lg:col-span-2 flex flex-col gap-1">
-                <span className="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+              <label className="lg:col-span-2 flex flex-col gap-1.5">
+                <span className="font-label text-[11px] uppercase tracking-[0.18em] text-light-on-surface-variant">
                   Sort
                 </span>
                 <select
@@ -846,7 +852,7 @@ export default function App() {
                   onChange={(e) =>
                     setSortBy(e.target.value as 'rating' | 'price-asc' | 'price-desc')
                   }
-                  className="px-3 py-2 bg-light-surface border border-light-outline-variant rounded-sm font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
+                  className="py-2 bg-transparent border-0 border-b border-light-outline font-body text-body-sm text-light-primary focus:border-light-secondary focus:outline-none cursor-pointer"
                 >
                   <option value="rating">Top Rated</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -855,7 +861,7 @@ export default function App() {
               </label>
             </div>
 
-            <div className="pt-2 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
                 Showing{' '}
                 <span className="text-light-primary font-bold">
@@ -864,7 +870,7 @@ export default function App() {
                 of {RESTAURANTS.length} Mumbai restaurants
               </p>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 {itinerary.length > 0 && (
                   <button
                     type="button"
@@ -902,9 +908,9 @@ export default function App() {
             quotaExceeded={quotaExceeded}
           />
 
-          {/* Synchronized Restaurant Grid */}
+          {/* Synchronized Frameless Restaurant Grid */}
           {filteredRestaurants.length === 0 ? (
-            <div className="py-16 px-gutter-lg text-center bg-light-surface-container-low border border-light-outline-variant rounded-sm flex flex-col items-center gap-3">
+            <div className="py-16 border-y border-light-outline-variant text-center flex flex-col items-center gap-3">
               <p className="font-headline text-headline-sm text-light-primary">
                 No Mumbai restaurants match those filters.
               </p>
@@ -914,69 +920,74 @@ export default function App() {
               <button
                 type="button"
                 onClick={resetRestaurantFilters}
-                className="mt-1 inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-widest hover:bg-light-secondary transition-colors cursor-pointer"
+                className="mt-1 inline-flex items-center gap-2 px-6 py-3 bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-widest hover:bg-light-secondary transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 <span>Reset Filters</span>
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 items-start mt-12">
               {filteredRestaurants.map((rest, idx) => {
                 const inItinerary = itineraryIds.includes(rest.id);
                 const localReviews = userReviews[rest.id] ?? [];
                 const avgUser = getAverageUserRating(localReviews);
+                const isSelected = selectedMapId === rest.id;
+                const isMiddleOffset = idx % 3 === 1;
                 return (
-                  <ScrollReveal key={rest.id} variant="mask-up" delay={idx * 70} className="h-full">
+                  <ScrollReveal
+                    key={rest.id}
+                    variant="mask-up"
+                    delay={idx * 70}
+                    className={isMiddleOffset ? 'lg:mt-10' : ''}
+                  >
                     <article
                       onClick={() => openRestaurant(rest)}
-                      className={`group bg-light-surface-container-low border rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-light-secondary hover:-translate-y-1 transition-[border-color,transform] duration-300 cursor-pointer ${
-                        selectedMapId === rest.id
-                          ? 'border-light-secondary'
-                          : 'border-light-outline-variant'
-                      }`}
+                      className="group flex flex-col gap-4 cursor-pointer"
                     >
-                      <div>
-                        <div className="aspect-[4/3] overflow-hidden bg-light-surface-container-high">
-                          <EditorialImage
-                            src={rest.image}
-                            alt={rest.alt}
-                            fallbackTitle={rest.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
-                          />
-                        </div>
-                        <div className="p-gutter-lg flex flex-col gap-gutter-sm">
-                          <div className="flex items-center justify-between gap-gutter-sm">
-                            <span className="font-label text-label-md uppercase text-light-secondary">
-                              {rest.area} · {rest.cuisineTag}
-                            </span>
-                            <span className="inline-flex items-center gap-1 font-label text-label-md text-light-primary tabular-nums shrink-0">
-                              <Star className="w-3.5 h-3.5 text-light-secondary fill-current" aria-hidden="true" />
-                              {rest.rating}
-                            </span>
-                          </div>
-                          <h3 className="font-headline text-headline-sm text-light-primary">
-                            {rest.name}
-                          </h3>
-                          <p className="font-body text-body-sm text-light-on-surface-variant">
-                            {rest.cuisine} · {rest.city}
-                          </p>
-                          <p className="font-body text-body-md text-light-on-surface-variant">
-                            {rest.summary}
-                          </p>
-                          {avgUser !== null && (
-                            <p className="font-label text-[11px] uppercase tracking-wider text-light-secondary tabular-nums pt-1">
-                              Your rating: {avgUser.toFixed(1)}/5 · {localReviews.length}{' '}
-                              {localReviews.length === 1 ? 'note' : 'notes'}
-                            </p>
-                          )}
-                        </div>
+                      <div
+                        className={`overflow-hidden bg-light-surface-container-high ${
+                          idx % 2 === 0 ? 'aspect-[4/3]' : 'aspect-[4/5]'
+                        } ${isSelected ? 'ring-2 ring-light-secondary ring-offset-4 ring-offset-light-surface' : ''}`}
+                      >
+                        <EditorialImage
+                          src={rest.image}
+                          alt={rest.alt}
+                          fallbackTitle={rest.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
+                        />
                       </div>
-                      <footer className="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-2">
+                      <div className="flex flex-col gap-2">
+                        <div className="flex items-center justify-between gap-gutter-sm">
+                          <span className="font-label text-label-sm uppercase tracking-[0.16em] text-light-secondary">
+                            {rest.area} · {rest.cuisineTag}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-label text-label-sm text-light-primary tabular-nums shrink-0">
+                            <Star className="w-3.5 h-3.5 text-light-secondary fill-current" aria-hidden="true" />
+                            {rest.rating}
+                          </span>
+                        </div>
+                        <h3 className="font-headline text-[28px] leading-[1.15] text-light-primary group-hover:text-light-secondary transition-colors">
+                          {rest.name}
+                        </h3>
+                        <p className="font-body text-body-sm text-light-on-surface-variant">
+                          {rest.cuisine} · {rest.city}
+                        </p>
+                        <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+                          {rest.summary}
+                        </p>
+                        {avgUser !== null && (
+                          <p className="font-label text-[11px] uppercase tracking-wider text-light-secondary tabular-nums pt-0.5">
+                            Your rating: {avgUser.toFixed(1)}/5 · {localReviews.length}{' '}
+                            {localReviews.length === 1 ? 'note' : 'notes'}
+                          </p>
+                        )}
+                      </div>
+                      <footer className="pt-3 border-t border-light-outline-variant/85 flex items-center justify-between gap-2">
                         <span className="font-label text-label-md text-light-primary tabular-nums">
                           {rest.priceAvg}
                         </span>
-                        <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex items-center gap-4 shrink-0">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -988,16 +999,16 @@ export default function App() {
                                 ? `Remove ${rest.name} from itinerary`
                                 : `Add ${rest.name} to itinerary`
                             }
-                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm border font-label text-[11px] uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                            className={`inline-flex items-center gap-1 font-label text-[11px] uppercase tracking-[0.14em] border-b pb-0.5 transition-colors cursor-pointer whitespace-nowrap ${
                               inItinerary
-                                ? 'border-light-secondary bg-light-secondary/10 text-light-secondary font-bold'
-                                : 'border-light-outline-variant text-light-primary hover:border-light-secondary hover:text-light-secondary'
+                                ? 'border-light-secondary text-light-secondary font-bold'
+                                : 'border-transparent text-light-on-surface-variant hover:border-light-secondary hover:text-light-secondary'
                             }`}
                           >
                             {inItinerary ? (
                               <>
                                 <Check className="w-3 h-3" aria-hidden="true" />
-                                <span>Trip</span>
+                                <span>In Trip</span>
                               </>
                             ) : (
                               <>
@@ -1012,10 +1023,10 @@ export default function App() {
                               e.stopPropagation();
                               openRestaurant(rest);
                             }}
-                            className="inline-flex items-center gap-1 font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
+                            className="inline-flex items-center gap-1 font-body text-label-md uppercase tracking-[0.14em] text-light-primary hover:text-light-secondary transition-colors duration-200 cursor-pointer"
                           >
                             <span>Explore</span>
-                            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                           </button>
                         </div>
                       </footer>
@@ -1051,13 +1062,18 @@ export default function App() {
               </div>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
               {CUISINE_GUIDES.map((cuisine, idx) => (
-                <ScrollReveal key={cuisine.id} variant="scale-in" delay={(idx % 3) * 90}>
+                <ScrollReveal
+                  key={cuisine.id}
+                  variant="scale-in"
+                  delay={(idx % 3) * 90}
+                  className={idx % 3 === 1 ? 'lg:mt-10' : ''}
+                >
                   <button
                     type="button"
                     onClick={() => setActiveCuisine(cuisine)}
-                    className="group relative aspect-[3/4] overflow-hidden rounded-sm border border-light-outline-variant block text-left w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary hover:-translate-y-1 transition-transform duration-300"
+                    className="group relative aspect-[3/4] overflow-hidden block text-left w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary hover:-translate-y-1 transition-transform duration-300"
                   >
                     <EditorialImage
                       src={cuisine.image}
@@ -1113,7 +1129,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActiveExperience(exp)}
-                  className={`h-full min-h-[inherit] group relative overflow-hidden rounded-sm border border-light-outline-variant text-left w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary`}
+                  className={`h-full min-h-[inherit] group relative overflow-hidden text-left w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary`}
                 >
                   <EditorialImage
                     src={exp.image}
@@ -1163,7 +1179,7 @@ export default function App() {
           <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
               <ScrollReveal variant="scale-in" className="lg:col-span-5">
-                <div className="overflow-hidden rounded-sm border border-light-on-primary-container/30">
+                <div className="editorial-arch overflow-hidden bg-kado-umber">
                   <LiquidRevealSurface
                     src={CHEF_SPOTLIGHT.image}
                     alt={CHEF_SPOTLIGHT.alt}
@@ -1177,8 +1193,8 @@ export default function App() {
               </ScrollReveal>
 
               <ScrollReveal variant="slide-right" delay={140} className="lg:col-span-7 flex flex-col gap-gutter-lg">
-                <span className="font-label text-label-md uppercase tracking-widest text-light-secondary-container">
-                  BEHIND THE APRON
+                <span className="font-label text-label-md uppercase tracking-[0.22em] text-kado-amber">
+                  Behind the Apron
                 </span>
 
                 <div className="flex flex-col gap-gutter-xs">
@@ -1194,27 +1210,27 @@ export default function App() {
                   {CHEF_SPOTLIGHT.bio}
                 </p>
 
-                <blockquote className="py-gutter-md border-y border-light-on-primary-container/30">
-                  <p className="font-headline text-headline-sm italic text-light-on-primary">
-                    "{CHEF_SPOTLIGHT.quote}"
+                <blockquote className="py-gutter-md border-y border-light-on-primary-container/25">
+                  <p className="font-headline text-2xl md:text-[28px] leading-[1.32] italic text-light-on-primary">
+                    &ldquo;{CHEF_SPOTLIGHT.quote}&rdquo;
                   </p>
                 </blockquote>
 
-                <div className="bg-light-primary-container border border-light-on-primary-container/30 rounded-sm p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-                  <div className="flex flex-col gap-gutter-xs">
-                    <span className="font-label text-label-sm uppercase text-light-secondary-container">
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                  <div className="flex flex-col gap-1">
+                    <span className="font-label text-label-sm uppercase tracking-[0.2em] text-kado-amber">
                       Signature Dish
                     </span>
-                    <span className="font-body text-title-md text-light-on-primary">
+                    <span className="font-headline text-xl text-light-on-primary">
                       {CHEF_SPOTLIGHT.signatureDish}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => openArticle(CHEF_SPOTLIGHT.interview)}
-                    className="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-lg py-3 bg-light-secondary text-light-on-secondary rounded-sm uppercase tracking-widest hover:bg-light-on-primary hover:text-light-primary transition-colors duration-200 cursor-pointer group"
+                    className="shrink-0 inline-flex items-center gap-gutter-sm px-7 py-3.5 bg-light-secondary text-light-on-secondary uppercase tracking-[0.16em] hover:bg-light-on-primary hover:text-light-primary transition-colors duration-200 cursor-pointer group"
                   >
-                    <span className="font-body text-label-lg">Read Chef's Story</span>
+                    <span className="font-body text-label-md">Read Chef&apos;s Story</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                   </button>
                 </div>
@@ -1252,13 +1268,13 @@ export default function App() {
           </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            {/* Featured Article */}
+            {/* Frameless Featured Article */}
             <ScrollReveal variant="mask-up" className="lg:col-span-7">
               <article
                 onClick={() => openArticle(featuredArticle)}
-                className="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden cursor-pointer hover:border-light-secondary transition-colors duration-200"
+                className="group flex flex-col gap-6 cursor-pointer"
               >
-                <div className="aspect-[16/9] overflow-hidden bg-light-surface-container-high">
+                <div className="aspect-[16/10] overflow-hidden bg-light-surface-container-high">
                   <LiquidRevealSurface
                     src={featuredArticle.image}
                     alt={featuredArticle.alt}
@@ -1269,12 +1285,12 @@ export default function App() {
                     imageClassName="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-gutter-xl flex flex-col gap-gutter-md">
+                <div className="flex flex-col gap-3">
                   <div className="flex flex-wrap items-center gap-gutter-md">
-                    <span className="font-label text-label-md uppercase text-light-secondary">
+                    <span className="font-label text-label-sm uppercase tracking-[0.2em] text-light-secondary">
                       {featuredArticle.kicker}
                     </span>
-                    <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
+                    <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
                       {featuredArticle.date} · {featuredArticle.readTime}
                     </span>
                   </div>
@@ -1284,7 +1300,7 @@ export default function App() {
                   <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
                     {featuredArticle.excerpt}
                   </p>
-                  <div className="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                  <div className="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
                     <span className="font-body text-body-sm text-light-primary">
                       By {featuredArticle.author}
                     </span>
@@ -1294,7 +1310,7 @@ export default function App() {
                         e.stopPropagation();
                         openArticle(featuredArticle);
                       }}
-                      className="inline-flex items-center gap-gutter-xs font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
+                      className="inline-flex items-center gap-gutter-xs font-body text-label-md uppercase tracking-[0.16em] text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
                     >
                       <span>Read Full Story</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -1316,7 +1332,7 @@ export default function App() {
                         : ''
                     }`}
                   >
-                    <div className="sm:col-span-5 aspect-[4/3] overflow-hidden rounded-sm border border-light-outline-variant">
+                    <div className="sm:col-span-5 aspect-[4/3] overflow-hidden bg-light-surface-container-high">
                       <EditorialImage
                         src={article.image}
                         alt={article.alt}
@@ -1379,45 +1395,52 @@ export default function App() {
               </div>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-12 items-start">
               {RECIPES.map((recipe, idx) => (
-                <ScrollReveal key={recipe.id} variant="mask-up" delay={idx * 90} className="h-full">
+                <ScrollReveal
+                  key={recipe.id}
+                  variant="mask-up"
+                  delay={idx * 90}
+                  className={idx % 2 === 1 ? 'xl:mt-8' : ''}
+                >
                   <article
                     onClick={() => openRecipe(recipe)}
-                    className="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full cursor-pointer hover:border-light-secondary hover:-translate-y-1 transition-[border-color,transform] duration-300"
+                    className="group flex flex-col gap-4 cursor-pointer"
                   >
-                    <div>
-                      <div className="aspect-[4/3] overflow-hidden">
-                        <EditorialImage
-                          src={recipe.image}
-                          alt={recipe.alt}
-                          fallbackTitle={recipe.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
-                        />
-                      </div>
-                      <div className="p-gutter-lg flex flex-col gap-gutter-xs">
-                        <span className="font-label text-label-md uppercase text-light-secondary tabular-nums">
-                          {recipe.time} · {recipe.difficulty}
-                        </span>
-                        <h3 className="font-headline text-headline-sm text-light-primary">
-                          {recipe.title}
-                        </h3>
-                        <p className="font-body text-body-md text-light-on-surface-variant">
-                          {recipe.summary}
-                        </p>
-                      </div>
+                    <div
+                      className={`overflow-hidden bg-light-surface-container-high ${
+                        idx % 2 === 0 ? 'aspect-[4/3]' : 'aspect-[4/5]'
+                      }`}
+                    >
+                      <EditorialImage
+                        src={recipe.image}
+                        alt={recipe.alt}
+                        fallbackTitle={recipe.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
+                      />
                     </div>
-                    <footer className="px-gutter-lg py-gutter-md border-t border-light-outline-variant">
+                    <div className="flex flex-col gap-1.5">
+                      <span className="font-label text-label-sm uppercase tracking-[0.16em] text-light-secondary tabular-nums">
+                        {recipe.time} · {recipe.difficulty}
+                      </span>
+                      <h3 className="font-headline text-2xl leading-[1.18] text-light-primary group-hover:text-light-secondary transition-colors">
+                        {recipe.title}
+                      </h3>
+                      <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                        {recipe.summary}
+                      </p>
+                    </div>
+                    <footer className="pt-3 border-t border-light-outline-variant/80">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           openRecipe(recipe);
                         }}
-                        className="inline-flex items-center gap-gutter-xs font-body text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
+                        className="inline-flex items-center gap-gutter-xs font-body text-label-md uppercase tracking-[0.16em] text-light-secondary hover:text-light-primary transition-colors duration-200 cursor-pointer"
                       >
                         <span>View Recipe</span>
-                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                       </button>
                     </footer>
                   </article>
@@ -1533,17 +1556,17 @@ export default function App() {
             </ScrollReveal>
 
             <ScrollReveal variant="scale-in" delay={100}>
-              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-xl md:p-12">
-                <div className="flex flex-col gap-gutter-lg">
+              <div className="py-12 md:py-16 border-y border-light-outline-variant">
+                <div className="flex flex-col gap-gutter-lg max-w-4xl">
                   <div className="flex items-center gap-1 text-light-secondary" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((i) => (
                       <Star key={i} className="w-4 h-4 fill-current" aria-hidden="true" />
                     ))}
                   </div>
-                  <p className="font-headline text-headline-md text-light-primary italic max-w-4xl">
-                    "{slide.quote}"
+                  <p className="font-headline text-3xl md:text-[40px] md:leading-[1.24] text-light-primary italic">
+                    &ldquo;{slide.quote}&rdquo;
                   </p>
-                  <div className="flex items-center gap-gutter-md pt-gutter-sm">
+                  <div className="flex items-center gap-gutter-md pt-2">
                     <div
                       className={`w-12 h-12 rounded-full flex items-center justify-center font-headline text-title-lg ${slide.avatarBg}`}
                     >
@@ -1560,7 +1583,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-gutter-sm mt-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+                <div className="flex items-center gap-gutter-sm mt-10 pt-6">
                   {TESTIMONIALS.map((t, idx) => (
                     <button
                       key={t.id}
@@ -1592,63 +1615,65 @@ export default function App() {
         />
         )}
 
-        {/* 11. NEWSLETTER SECTION (HOME & ABOUT PAGES) */}
+        {/* 11. FULL-BLEED OBSIDIAN NEWSLETTER BAND (HOME & ABOUT PAGES) */}
         {(activePage === 'home' || activePage === 'about') && (
-        <section className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-section">
-          <ScrollReveal variant="mask-up">
-            <div className="bg-light-surface-container border border-light-outline-variant rounded-sm p-gutter-xl md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-              <div className="lg:col-span-6 flex flex-col gap-gutter-sm">
-                <span className="font-label text-label-md uppercase tracking-widest text-light-secondary">
-                  Weekly Dispatch
-                </span>
-                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
-                  GOOD FOOD. GREAT STORIES. STRAIGHT TO YOUR INBOX.
-                </h2>
-                <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-                  Receive our Sunday editorial letter featuring new restaurant openings, chef interviews, and seasonal kitchen recipes.
-                </p>
-              </div>
-
-              <form
-                onSubmit={handleNewsletterSubmit}
-                className="lg:col-span-6 flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-md"
-              >
-                <label className="flex flex-col gap-gutter-xs flex-1">
-                  <span className="font-label text-label-md uppercase text-light-on-surface-variant">
-                    Email address
+        <section className="bg-kado-espresso text-kado-ivory py-20 md:py-24">
+          <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin">
+            <ScrollReveal variant="mask-up">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+                <div className="lg:col-span-6 flex flex-col gap-4">
+                  <span className="font-label text-label-sm uppercase tracking-[0.24em] text-kado-amber">
+                    Weekly Dispatch
                   </span>
-                  <div className="relative flex items-center">
-                    <Mail
-                      className="w-4 h-4 absolute left-3 text-light-on-surface-variant"
-                      aria-hidden="true"
-                    />
-                    <input
-                      type="email"
-                      required
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      placeholder="you@thefoodjournal.com"
-                      inputMode="email"
-                      className="w-full pl-10 pr-gutter-md py-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:outline-none"
-                    />
-                  </div>
-                </label>
+                  <h2 className="font-headline text-[36px] leading-[1.08] md:text-[48px] md:leading-[1.06] text-kado-ivory text-balance">
+                    Good Food. Great Stories. Straight to Your Inbox.
+                  </h2>
+                  <p className="font-body text-body-md text-kado-cream/80 max-w-prose leading-relaxed">
+                    Receive our Sunday editorial letter featuring new restaurant openings, chef interviews, and seasonal kitchen recipes.
+                  </p>
+                </div>
 
-                <button
-                  type="submit"
-                  className="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 bg-light-primary text-light-on-primary rounded-sm border border-light-primary uppercase tracking-widest hover:bg-light-secondary hover:border-light-secondary transition-colors duration-200 cursor-pointer"
+                <form
+                  onSubmit={handleNewsletterSubmit}
+                  className="lg:col-span-6 flex flex-col sm:flex-row items-stretch sm:items-end gap-6"
                 >
-                  <span className="font-body text-label-lg">Subscribe</span>
-                </button>
-              </form>
+                  <label className="flex flex-col gap-2 flex-1">
+                    <span className="font-label text-[11px] uppercase tracking-[0.2em] text-kado-stone">
+                      Email address
+                    </span>
+                    <div className="relative flex items-center">
+                      <Mail
+                        className="w-4 h-4 absolute left-0 text-kado-amber"
+                        aria-hidden="true"
+                      />
+                      <input
+                        type="email"
+                        required
+                        value={newsletterEmail}
+                        onChange={(e) => setNewsletterEmail(e.target.value)}
+                        placeholder="you@thefoodjournal.com"
+                        inputMode="email"
+                        className="w-full pl-7 pr-2 py-3 bg-transparent border-0 border-b border-kado-stone/55 font-body text-body-md text-kado-ivory placeholder:text-kado-stone/70 focus:border-kado-amber focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </label>
 
-              {newsletterSubscribed && (
-                <p className="lg:col-span-12 font-body text-body-sm text-light-secondary">
-                  Thank you for subscribing. Your first Sunday edition of The Food Journal is on its way.
-                </p>
-              )}
-            </div>
-          </ScrollReveal>
+                  <button
+                    type="submit"
+                    className="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-8 py-3.5 bg-kado-copper text-kado-ivory uppercase tracking-[0.18em] hover:bg-kado-ivory hover:text-kado-obsidian transition-colors duration-200 cursor-pointer"
+                  >
+                    <span className="font-body text-label-md">Subscribe</span>
+                  </button>
+                </form>
+
+                {newsletterSubscribed && (
+                  <p className="lg:col-span-12 font-body text-body-sm text-kado-amber">
+                    Thank you for subscribing. Your first Sunday edition of The Food Journal is on its way.
+                  </p>
+                )}
+              </div>
+            </ScrollReveal>
+          </div>
         </section>
         )}
         </>
@@ -1662,7 +1687,7 @@ export default function App() {
         type="button"
         onClick={scrollToTop}
         aria-label="Scroll back to top"
-        className={`fixed bottom-6 left-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-primary/90 text-light-on-primary border border-light-outline-variant hover:bg-light-secondary hover:border-light-secondary transition-[opacity,transform,background-color] duration-300 cursor-pointer ${
+        className={`fixed bottom-6 left-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-sm bg-kado-obsidian/95 text-light-on-primary border border-kado-ivory/25 hover:bg-light-secondary hover:border-light-secondary transition-[opacity,transform,background-color] duration-300 cursor-pointer shadow-md ${
           scrollY > 500
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'
@@ -1683,7 +1708,7 @@ export default function App() {
           setSavedDrawerOpen(true);
         }}
         aria-label="Open saved itinerary and reading box"
-        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 h-11 px-4 rounded-sm bg-light-primary text-light-on-primary border border-light-on-primary-container/30 hover:bg-light-secondary hover:border-light-secondary transition-colors duration-200 cursor-pointer shadow-md"
+        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 h-11 px-4 rounded-sm bg-kado-obsidian/95 text-light-on-primary border border-kado-ivory/25 hover:bg-light-secondary hover:border-light-secondary transition-colors duration-200 cursor-pointer shadow-md"
       >
         <Bookmark className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
         <span className="font-label text-label-sm uppercase tracking-widest whitespace-nowrap">

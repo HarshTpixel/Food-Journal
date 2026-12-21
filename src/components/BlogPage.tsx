@@ -167,9 +167,9 @@ export function BlogPage({
             </div>
           </header>
 
-          {/* Framed Lead Photograph */}
+          {/* Frameless Lead Photograph */}
           <figure className="max-w-4xl mx-auto mb-12">
-            <div className="overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface-container-high aspect-[16/10]">
+            <div className="overflow-hidden bg-light-surface-container-high aspect-[16/10]">
               <EditorialImage
                 src={activePost.image}
                 alt={activePost.alt}
@@ -233,7 +233,7 @@ export function BlogPage({
             {/* Internal & Outbound Editorial Reading Links */}
             <aside
               aria-label="Related guides and external sources"
-              className="mt-6 p-6 bg-light-surface-container-low border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface-variant leading-relaxed"
+              className="mt-8 py-6 border-y border-light-outline-variant font-body text-body-sm text-light-on-surface-variant leading-relaxed"
             >
               <span className="block font-label text-label-sm uppercase tracking-widest text-light-secondary mb-2">
                 Continue Exploring &amp; Official Sources
@@ -366,10 +366,10 @@ export function BlogPage({
           </p>
         </div>
 
-        <label className="relative w-full lg:w-80 shrink-0">
+        <label className="relative w-full lg:w-72 shrink-0">
           <span className="sr-only">Search blog posts</span>
           <Search
-            className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none"
+            className="w-4 h-4 absolute left-0 top-1/2 -translate-y-1/2 text-light-secondary pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -377,14 +377,14 @@ export function BlogPage({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search posts, cities, or chefs..."
-            className="w-full pl-10 pr-9 py-2.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:outline-none"
+            className="w-full pl-7 pr-8 py-2.5 bg-transparent border-0 border-b border-light-outline focus:border-light-secondary font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none transition-colors"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-light-on-surface-variant hover:text-light-primary cursor-pointer"
+              className="absolute right-0 top-1/2 -translate-y-1/2 p-1 text-light-on-surface-variant hover:text-light-primary cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -426,14 +426,14 @@ export function BlogPage({
         })}
       </div>
 
-      {/* Featured Lead Post */}
+      {/* Featured Lead Post — Open Frameless Editorial Spread */}
       {featuredPost && (
-        <ScrollReveal variant="mask-up" className="mb-gutter-xl">
+        <ScrollReveal variant="mask-up" className="mb-16 md:mb-20 pb-14 border-b border-light-outline-variant">
           <article
             onClick={() => openPost(featuredPost)}
-            className="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 cursor-pointer hover:border-light-secondary transition-colors"
+            className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center cursor-pointer"
           >
-            <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto overflow-hidden bg-light-surface-container-high min-h-[300px]">
+            <div className="lg:col-span-7 aspect-[16/10] overflow-hidden bg-light-surface-container-high">
               <EditorialImage
                 src={featuredPost.image}
                 alt={featuredPost.alt}
@@ -442,50 +442,48 @@ export function BlogPage({
               />
             </div>
 
-            <div className="lg:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-md">
-              <div className="flex flex-col gap-gutter-sm">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-label text-label-sm uppercase tracking-widest text-light-secondary">
-                    Featured · {featuredPost.category}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onToggleBookmark(featuredPost.id);
-                    }}
-                    aria-label={
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-label text-label-sm uppercase tracking-[0.2em] text-light-secondary">
+                  Featured · {featuredPost.category}
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleBookmark(featuredPost.id);
+                  }}
+                  aria-label={
+                    bookmarkedIds.includes(featuredPost.id)
+                      ? `Remove ${featuredPost.title} from saved`
+                      : `Save ${featuredPost.title}`
+                  }
+                  className="p-1.5 text-light-on-surface-variant hover:text-light-secondary transition-colors cursor-pointer"
+                >
+                  <Bookmark
+                    className={`w-4 h-4 ${
                       bookmarkedIds.includes(featuredPost.id)
-                        ? `Remove ${featuredPost.title} from saved`
-                        : `Save ${featuredPost.title}`
-                    }
-                    className="p-1.5 text-light-on-surface-variant hover:text-light-secondary transition-colors cursor-pointer"
-                  >
-                    <Bookmark
-                      className={`w-4 h-4 ${
-                        bookmarkedIds.includes(featuredPost.id)
-                          ? 'fill-current text-light-secondary'
-                          : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-
-                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary group-hover:text-light-secondary transition-colors">
-                  {featuredPost.title}
-                </h2>
-                <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">
-                  {featuredPost.excerpt}
-                </p>
-                {featuredPost.pullQuote && (
-                  <p className="font-headline text-body-lg italic text-light-primary pt-3 border-t border-light-outline-variant">
-                    &ldquo;{featuredPost.pullQuote}&rdquo;
-                  </p>
-                )}
+                        ? 'fill-current text-light-secondary'
+                        : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
               </div>
 
-              <div className="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-4">
+              <h2 className="font-headline text-3xl md:text-[42px] md:leading-[1.1] text-light-primary group-hover:text-light-secondary transition-colors">
+                {featuredPost.title}
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant leading-[1.75]">
+                {featuredPost.excerpt}
+              </p>
+              {featuredPost.pullQuote && (
+                <p className="font-headline text-xl italic text-light-primary pt-4 border-t border-light-outline-variant/80">
+                  &ldquo;{featuredPost.pullQuote}&rdquo;
+                </p>
+              )}
+
+              <div className="pt-3 flex items-center justify-between gap-4">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   {featuredPost.author} · {featuredPost.readTime}
                 </span>
@@ -496,7 +494,7 @@ export function BlogPage({
                     e.stopPropagation();
                     openPost(featuredPost);
                   }}
-                  className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-secondary shrink-0"
+                  className="inline-flex items-center gap-1.5 font-label text-label-sm uppercase tracking-[0.18em] text-light-secondary border-b border-light-secondary/45 pb-0.5 shrink-0"
                 >
                   <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -507,9 +505,9 @@ export function BlogPage({
         </ScrollReveal>
       )}
 
-      {/* Post Grid */}
+      {/* Staggered Open-Canvas Post Grid */}
       {filteredPosts.length === 0 ? (
-        <div className="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-12 text-center flex flex-col items-center gap-3">
+        <div className="py-16 border-y border-light-outline-variant text-center flex flex-col items-center gap-3">
           <p className="font-headline text-headline-sm text-light-primary">
             {category === 'Saved'
               ? 'No saved blog posts yet.'
@@ -526,70 +524,73 @@ export function BlogPage({
               setCategory('All');
               setQuery('');
             }}
-            className="mt-2 px-5 py-2 bg-light-primary text-light-on-primary rounded-sm font-label text-label-sm uppercase tracking-widest hover:bg-light-secondary transition-colors cursor-pointer"
+            className="mt-2 px-6 py-2.5 bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-widest hover:bg-light-secondary transition-colors cursor-pointer"
           >
             Show All Posts
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 items-start">
           {gridPosts.map((post, idx) => {
             const isSaved = bookmarkedIds.includes(post.id);
+            const isMiddleOffset = idx % 3 === 1;
             return (
               <ScrollReveal
                 key={post.id}
                 variant="fade-up"
                 delay={(idx % 3) * 70}
-                className="h-full"
+                className={isMiddleOffset ? 'lg:mt-10' : ''}
               >
                 <article
                   onClick={() => openPost(post)}
-                  className="group bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full cursor-pointer hover:border-light-secondary hover:-translate-y-0.5 transition-[border-color,transform] duration-200"
+                  className="group flex flex-col gap-4 cursor-pointer"
                 >
-                  <div>
-                    <div className="aspect-[4/3] overflow-hidden bg-light-surface-container-high">
-                      <EditorialImage
-                        src={post.image}
-                        alt={post.alt}
-                        fallbackTitle={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
-                      />
-                    </div>
-                    <div className="p-gutter-lg flex flex-col gap-gutter-xs">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-label text-label-sm uppercase tracking-wider text-light-secondary">
-                          {post.category} · {post.readTime}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onToggleBookmark(post.id);
-                          }}
-                          aria-label={
-                            isSaved
-                              ? `Remove ${post.title} from saved`
-                              : `Save ${post.title}`
-                          }
-                          className="p-1 text-light-on-surface-variant hover:text-light-secondary transition-colors cursor-pointer shrink-0"
-                        >
-                          <Bookmark
-                            className={`w-4 h-4 ${
-                              isSaved ? 'fill-current text-light-secondary' : ''
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      </div>
-                      <h3 className="font-headline text-headline-sm text-light-primary group-hover:text-light-secondary transition-colors">
-                        {post.title}
-                      </h3>
-                      <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
-                        {post.excerpt}
-                      </p>
-                    </div>
+                  <div
+                    className={`overflow-hidden bg-light-surface-container-high ${
+                      idx % 2 === 0 ? 'aspect-[4/3]' : 'aspect-[4/5]'
+                    }`}
+                  >
+                    <EditorialImage
+                      src={post.image}
+                      alt={post.alt}
+                      fallbackTitle={post.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
+                    />
                   </div>
-                  <footer className="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-2">
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-label text-label-sm uppercase tracking-[0.16em] text-light-secondary">
+                        {post.category} · {post.readTime}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleBookmark(post.id);
+                        }}
+                        aria-label={
+                          isSaved
+                            ? `Remove ${post.title} from saved`
+                            : `Save ${post.title}`
+                        }
+                        className="p-1 text-light-on-surface-variant hover:text-light-secondary transition-colors cursor-pointer shrink-0"
+                      >
+                        <Bookmark
+                          className={`w-4 h-4 ${
+                            isSaved ? 'fill-current text-light-secondary' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                    <h3 className="font-headline text-2xl leading-[1.2] text-light-primary group-hover:text-light-secondary transition-colors">
+                      {post.title}
+                    </h3>
+                    <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                  <footer className="pt-3 border-t border-light-outline-variant/80 flex items-center justify-between gap-2">
                     <span className="font-label text-label-sm text-light-on-surface-variant truncate">
                       {post.author} · {post.date}
                     </span>
@@ -603,7 +604,7 @@ export function BlogPage({
                       className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-secondary shrink-0"
                     >
                       Read
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                     </a>
                   </footer>
                 </article>

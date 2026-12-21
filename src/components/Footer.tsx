@@ -7,7 +7,7 @@ interface FooterProps {
 
 export function Footer({ onOpenReservation, onNavigate }: FooterProps) {
   return (
-    <footer className="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+    <footer className="bg-kado-obsidian text-light-on-primary border-t border-kado-ivory/12">
       <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-on-primary-container/25">
           {/* Brand */}

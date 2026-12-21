@@ -316,12 +316,12 @@ export function MenuCardsSection({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-gutter-md">
-              {/* Category Filter Segmented Bar */}
+            <div className="flex flex-wrap items-center gap-6">
+              {/* Sleek Editorial Underline Tabs */}
               <div
                 role="tablist"
                 aria-label="Filter curated menu plates"
-                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-sm bg-light-surface-container border border-light-outline-variant"
+                className="flex flex-wrap items-center gap-6 border-b border-light-outline-variant"
               >
                 {FILTERS.map((tab) => {
                   const active = filter === tab.id;
@@ -332,13 +332,19 @@ export function MenuCardsSection({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setFilter(tab.id)}
-                      className={`px-3 py-1.5 rounded-xs font-body text-label-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`relative pb-2.5 font-body text-body-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-light-primary text-light-on-primary font-bold'
+                          ? 'text-light-secondary font-bold'
                           : 'text-light-on-surface-variant hover:text-light-primary'
                       }`}
                     >
                       {tab.label}
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 -bottom-px h-[2px] bg-light-secondary"
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -349,7 +355,7 @@ export function MenuCardsSection({
                 type="button"
                 onClick={handleReserveSelections}
                 aria-label={`Reserve table with ${totalCount} selected dishes`}
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary border border-light-primary font-body text-label-md uppercase tracking-wider hover:bg-light-secondary hover:border-light-secondary transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 px-5 py-3 bg-light-primary text-light-on-primary font-body text-label-md uppercase tracking-[0.16em] hover:bg-light-secondary transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <ShoppingBag className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
                 <span data-menu-cart-count="" className="tabular-nums">
@@ -361,7 +367,7 @@ export function MenuCardsSection({
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 items-start">
           {visibleItems.map((item) => (
             <MenuItemCard
               key={item.id}

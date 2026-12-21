@@ -218,10 +218,45 @@
   animation: pageEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes editorialMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.editorial-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorialMarquee 38s linear infinite;
+}
+
+.editorial-marquee:hover .editorial-marquee-track {
+  animation-play-state: paused;
+}
+
+.editorial-arch {
+  border-radius: 9999px 9999px 0 0;
+}
+
+.editorial-arch-soft {
+  border-radius: 180px 180px 0 0;
+}
+
+/* Soft open-canvas editorial rule hover */
+.editorial-row-link {
+  position: relative;
+  transition: background-color 240ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    padding-left 240ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .parallax-hero,
   .scroll-reveal,
-  .animate-page-enter {
+  .animate-page-enter,
+  .editorial-marquee-track {
     transform: none !important;
     opacity: 1 !important;
     transition: none !important;

@@ -119,7 +119,7 @@ export function CulinaryConveyorSection({
   return (
     <div
       id={id}
-      className="relative bg-light-surface border-b border-light-outline-variant"
+      className="relative bg-light-surface-container-low"
     >
       <SushiConveyorMenu
         items={dishes}

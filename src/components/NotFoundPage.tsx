@@ -21,33 +21,33 @@ export function NotFoundPage({
   return (
     <section
       aria-labelledby="not-found-title"
-      className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-16 md:py-24 border-b border-light-outline-variant"
+      className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-20 md:py-28"
     >
       <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
-        <span className="font-label text-label-md uppercase tracking-[0.22em] text-light-secondary">
+        <span className="font-label text-label-sm uppercase tracking-[0.24em] text-light-secondary">
           Error 404 · Page Not Found
         </span>
 
         <h1
           id="not-found-title"
-          className="font-headline text-display-lg-mobile md:text-display-lg text-light-primary text-balance"
+          className="font-headline text-[46px] leading-[1.05] md:text-[68px] md:leading-[1.02] text-light-primary text-balance"
         >
-          This Table Isn&apos;t Set Yet.
+          This Table Isn&apos;t <em className="font-normal text-light-secondary">Set Yet.</em>
         </h1>
 
-        <p className="font-body text-body-lg text-light-on-surface-variant max-w-xl leading-relaxed text-pretty">
+        <p className="font-body text-body-lg text-light-on-surface-variant max-w-xl leading-[1.75] text-pretty">
           We couldn&apos;t find{' '}
-          <span className="font-label text-body-sm text-light-primary bg-light-surface-container px-2 py-0.5 rounded-sm border border-light-outline-variant break-all">
+          <span className="font-label text-body-sm text-light-secondary border-b border-light-secondary/40 pb-0.5 break-all">
             {missingPath}
           </span>
           . The page may have moved or been typed slightly differently—let&apos;s bring you back to our dining guide, recipes, or latest stories.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 pt-3">
           <a
             href="/"
             onClick={(e) => handleLink(e, 'home')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-light-primary text-light-on-primary rounded-sm border border-light-primary font-body text-label-lg uppercase tracking-widest hover:bg-light-secondary hover:border-light-secondary transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-7 py-4 bg-light-primary text-light-on-primary font-body text-label-lg uppercase tracking-[0.18em] hover:bg-light-secondary transition-colors duration-200"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to Home</span>
@@ -56,7 +56,7 @@ export function NotFoundPage({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-light-surface-container-lowest text-light-primary rounded-sm border border-light-outline font-body text-label-lg uppercase tracking-widest hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-200 cursor-pointer"
+            className="inline-flex items-center gap-2 font-body text-label-lg uppercase tracking-[0.16em] text-light-primary border-b border-light-primary/45 pb-1 hover:text-light-secondary hover:border-light-secondary transition-colors duration-200 cursor-pointer"
           >
             <Search className="w-4 h-4" aria-hidden="true" />
             <span>Search the Journal</span>
@@ -64,38 +64,37 @@ export function NotFoundPage({
         </div>
       </div>
 
-      {/* Main Pages Directory */}
+      {/* Open Hairline Directory Ledger */}
       <nav
         aria-label="Main sections directory"
-        className="max-w-4xl mx-auto mt-14 pt-10 border-t border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        className="max-w-4xl mx-auto mt-20 divide-y divide-light-outline-variant border-y border-light-outline-variant"
       >
-        {NAV_ORDER.map((pageId) => {
+        {NAV_ORDER.map((pageId, idx) => {
           const meta = PAGES[pageId];
           return (
             <a
               key={pageId}
               href={meta.href}
               onClick={(e) => handleLink(e, pageId)}
-              className="group p-5 bg-light-surface-container-low border border-light-outline-variant rounded-sm flex flex-col justify-between gap-3 hover:border-light-secondary transition-colors duration-200"
+              className="editorial-row-link group flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 py-5 hover:bg-light-surface-container-low/65 hover:pl-3 pr-2"
             >
-              <div className="flex flex-col gap-1">
-                <span className="font-label text-label-sm uppercase tracking-widest text-light-secondary">
-                  {meta.kicker}
+              <div className="flex items-baseline gap-5">
+                <span className="font-label text-label-sm text-light-secondary tabular-nums w-6 shrink-0">
+                  0{idx + 1}
                 </span>
-                <span className="font-headline text-headline-sm text-light-primary group-hover:text-light-secondary transition-colors">
+                <span className="font-headline text-2xl md:text-3xl text-light-primary group-hover:text-light-secondary transition-colors">
                   {meta.label}
                 </span>
-                <span className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+              </div>
+              <div className="flex items-center justify-between sm:justify-end gap-5 pl-11 sm:pl-0">
+                <span className="font-body text-body-sm text-light-on-surface-variant">
                   {meta.summary}
                 </span>
-              </div>
-              <span className="inline-flex items-center gap-1 font-label text-label-sm uppercase tracking-widest text-light-secondary">
-                <span>Visit {meta.label}</span>
                 <ArrowRight
-                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="w-4 h-4 text-light-secondary transition-transform duration-200 group-hover:translate-x-1.5 shrink-0"
                   aria-hidden="true"
                 />
-              </span>
+              </div>
             </a>
           );
         })}

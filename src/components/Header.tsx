@@ -66,15 +66,15 @@ export function Header({
         </nav>
 
         {/* Search + Primary CTA + Mobile Toggle */}
-        <div className="flex items-center gap-gutter-sm shrink-0">
+        <div className="flex items-center gap-4 shrink-0">
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label="Search The Food Journal (Command K)"
-            className="inline-flex items-center justify-center gap-2 h-10 px-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:border-light-secondary hover:text-light-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 h-10 px-2 text-light-primary hover:text-light-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Search className="w-4 h-4" aria-hidden="true" />
-            <span className="hidden xl:inline font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">
+            <span className="hidden xl:inline font-label text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant">
               Search ⌘K
             </span>
           </button>
@@ -82,7 +82,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenReservation}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-light-primary text-light-on-primary rounded-sm border border-light-primary font-body text-label-lg uppercase tracking-widest whitespace-nowrap shrink-0 hover:bg-light-secondary hover:border-light-secondary transition-colors duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-light-primary text-light-on-primary font-body text-label-md uppercase tracking-[0.16em] whitespace-nowrap shrink-0 hover:bg-light-secondary transition-colors duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
           >
             Reserve a Table
           </button>
@@ -93,7 +93,7 @@ export function Header({
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-200 cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-light-primary hover:text-light-secondary transition-colors duration-200 cursor-pointer"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
