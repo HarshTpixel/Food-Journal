@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://food-journal.vercel.app/sitemap.xml
+Sitemap: https://food-journal-seo.vercel.app/sitemap.xml
