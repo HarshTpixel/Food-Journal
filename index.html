@@ -45,6 +45,8 @@
       name="twitter:description"
       content="Discover Mumbai's best restaurants, fine dining tasting menus, coastal seafood icons, Parsi cafés, and tested Indian recipes in The Food Journal."
     />
+    <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
+    <link rel="apple-touch-icon" href="/images/logo.jpg" />
     <meta name="twitter:image" content="https://food-journal-seo.vercel.app/images/hero_table.webp" />
     <script type="application/ld+json">
       {
@@ -58,30 +60,37 @@
             "url": "https://food-journal-seo.vercel.app/",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://food-journal-seo.vercel.app/images/hero_table.webp",
-              "width": 1200,
-              "height": 800
+              "@id": "https://food-journal-seo.vercel.app/#logo",
+              "url": "https://food-journal-seo.vercel.app/images/logo.jpg",
+              "contentUrl": "https://food-journal-seo.vercel.app/images/logo.jpg",
+              "width": 1024,
+              "height": 1024,
+              "caption": "The Food Journal Logo"
             },
-            "image": "https://food-journal-seo.vercel.app/images/hero_table.webp",
+            "image": {
+              "@id": "https://food-journal-seo.vercel.app/#logo"
+            },
             "description": "An independent food magazine and vetted dining guide celebrating Mumbai's best restaurants, tasting menus, chef stories, and tested Indian recipes.",
+            "foundingDate": "2024",
             "email": "editorial@thefoodjournal.com",
             "telephone": "+44-20-7946-0821",
+            "areaServed": ["Mumbai", "London", "Milan"],
+            "publishingPrinciples": "https://food-journal-seo.vercel.app/about",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Mumbai",
               "addressRegion": "Maharashtra",
               "addressCountry": "IN"
             },
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "contactType": "editorial desk",
-              "email": "editorial@thefoodjournal.com",
-              "telephone": "+44-20-7946-0821",
-              "availableLanguage": ["English"]
-            },
-            "sameAs": [
-              "https://food-journal-seo.vercel.app/about",
-              "https://food-journal-seo.vercel.app/restaurants"
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "editorial desk",
+                "email": "editorial@thefoodjournal.com",
+                "telephone": "+44-20-7946-0821",
+                "areaServed": ["IN", "GB", "IT"],
+                "availableLanguage": ["English"]
+              }
             ]
           },
           {

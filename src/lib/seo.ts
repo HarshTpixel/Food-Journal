@@ -459,7 +459,7 @@ export function resolveRestaurantById(id: string): Restaurant | null {
 }
 
 export function buildOrganizationSchema(origin: string = SITE_ORIGIN): Record<string, unknown> {
-  const logoUrl = `${origin}${DEFAULT_OG_IMAGE}`;
+  const logoUrl = `${origin}/images/logo.jpg`;
   return {
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
@@ -468,29 +468,37 @@ export function buildOrganizationSchema(origin: string = SITE_ORIGIN): Record<st
     url: `${origin}/`,
     logo: {
       '@type': 'ImageObject',
+      '@id': `${origin}/#logo`,
       url: logoUrl,
-      width: 1200,
-      height: 800,
+      contentUrl: logoUrl,
+      width: 1024,
+      height: 1024,
+      caption: 'The Food Journal Logo',
     },
-    image: logoUrl,
+    image: { '@id': `${origin}/#logo` },
     description:
       "An independent food magazine and vetted dining guide celebrating Mumbai's best restaurants, tasting menus, chef stories, and tested Indian recipes.",
+    foundingDate: '2024',
     email: 'editorial@thefoodjournal.com',
     telephone: '+44-20-7946-0821',
+    areaServed: ['Mumbai', 'London', 'Milan'],
+    publishingPrinciples: `${origin}/about`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Mumbai',
       addressRegion: 'Maharashtra',
       addressCountry: 'IN',
     },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'editorial desk',
-      email: 'editorial@thefoodjournal.com',
-      telephone: '+44-20-7946-0821',
-      availableLanguage: ['English'],
-    },
-    sameAs: [`${origin}/about`, `${origin}/restaurants`],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'editorial desk',
+        email: 'editorial@thefoodjournal.com',
+        telephone: '+44-20-7946-0821',
+        areaServed: ['IN', 'GB', 'IT'],
+        availableLanguage: ['English'],
+      },
+    ],
   };
 }
 

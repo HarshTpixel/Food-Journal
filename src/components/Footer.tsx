@@ -24,20 +24,29 @@ export function Footer({ onOpenReservation, onNavigate, onNavigatePath }: Footer
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-kado-ivory/15">
           {/* Brand */}
           <div className="md:col-span-5 flex flex-col gap-gutter-md">
-            <div className="flex flex-col">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('home');
-                }}
-                className="font-headline text-headline-md text-kado-ivory uppercase hover:text-kado-sand transition-colors w-fit"
-              >
-                THE FOOD JOURNAL
-              </a>
-              <span className="font-label text-label-sm text-kado-sand uppercase tracking-widest mt-1">
-                Food Magazine &amp; Restaurant Guide
-              </span>
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/images/logo.jpg"
+                alt="The Food Journal monogram logo"
+                width={48}
+                height={48}
+                className="w-12 h-12 rounded-sm object-cover shrink-0 border border-kado-amber/40"
+              />
+              <div className="flex flex-col">
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('home');
+                  }}
+                  className="font-headline text-headline-md text-kado-ivory uppercase hover:text-kado-sand transition-colors w-fit leading-tight"
+                >
+                  THE FOOD JOURNAL
+                </a>
+                <span className="font-label text-label-sm text-kado-sand uppercase tracking-widest mt-0.5">
+                  Food Magazine &amp; Restaurant Guide
+                </span>
+              </div>
             </div>
             <p className="font-body text-body-md text-kado-cream/85 max-w-sm leading-relaxed">
               An international food magazine and vetted dining guide celebrating culinary craft, thoughtful hospitality, and stories from the pass.
