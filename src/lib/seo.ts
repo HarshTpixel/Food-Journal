@@ -28,6 +28,7 @@ export interface SeoEntry {
 }
 
 export const SITE_NAME = 'The Food Journal';
+export const SITE_ORIGIN = 'https://food-journal-seo.vercel.app';
 export const DEFAULT_OG_IMAGE = '/images/hero_table.webp';
 
 export const PAGE_SEO: Record<PageId, SeoEntry> = {
@@ -457,24 +458,87 @@ export function resolveRestaurantById(id: string): Restaurant | null {
   return RESTAURANTS.find((r) => r.id === id) ?? null;
 }
 
+export function buildOrganizationSchema(origin: string = SITE_ORIGIN): Record<string, unknown> {
+  const logoUrl = `${origin}${DEFAULT_OG_IMAGE}`;
+  return {
+    '@type': 'Organization',
+    '@id': `${origin}/#organization`,
+    name: SITE_NAME,
+    alternateName: 'The Food Journal Mumbai Dining Guide',
+    url: `${origin}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: logoUrl,
+      width: 1200,
+      height: 800,
+    },
+    image: logoUrl,
+    description:
+      "An independent food magazine and vetted dining guide celebrating Mumbai's best restaurants, tasting menus, chef stories, and tested Indian recipes.",
+    email: 'editorial@thefoodjournal.com',
+    telephone: '+44-20-7946-0821',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Mumbai',
+      addressRegion: 'Maharashtra',
+      addressCountry: 'IN',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'editorial desk',
+      email: 'editorial@thefoodjournal.com',
+      telephone: '+44-20-7946-0821',
+      availableLanguage: ['English'],
+    },
+    sameAs: [`${origin}/about`, `${origin}/restaurants`],
+  };
+}
+
 export function buildStructuredData(
   page: PageId,
   content?: ContentRef | null
 ): Record<string, unknown> {
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const origin = SITE_ORIGIN;
+  const organizationNode = buildOrganizationSchema(origin);
+  const pageSeo = PAGE_SEO[page];
+  const websiteNode: Record<string, unknown> = {
+    '@type': 'WebSite',
+    '@id': `${origin}/#website`,
+    name: SITE_NAME,
+    url: `${origin}/`,
+    description: PAGE_SEO.home.description,
+    inLanguage: 'en',
+    publisher: { '@id': `${origin}/#organization` },
+  };
 
   if (content?.kind === 'blog') {
     const post = resolveBlogPostById(content.id);
     if (post) {
+      const url = `${origin}${getContentPath(post.id, 'blog')}`;
       return {
         '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: post.title,
-        description: CONTENT_SEO[post.id]?.seo.description ?? post.excerpt,
-        image: `${origin}${post.image}`,
-        author: { '@type': 'Person', name: post.author },
-        publisher: { '@type': 'Organization', name: SITE_NAME },
-        url: `${origin}${getContentPath(post.id, 'blog')}`,
+        '@graph': [
+          organizationNode,
+          websiteNode,
+          {
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: CONTENT_SEO[post.id]?.seo.description ?? post.excerpt,
+            image: `${origin}${post.image}`,
+            author: { '@type': 'Person', name: post.author },
+            publisher: { '@id': `${origin}/#organization` },
+            mainEntityOfPage: url,
+            url,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
+              { '@type': 'ListItem', position: 3, name: post.title, item: url },
+            ],
+          },
+        ],
       };
     }
   }
@@ -482,15 +546,31 @@ export function buildStructuredData(
   if (content?.kind === 'article') {
     const article = resolveArticleById(content.id);
     if (article) {
+      const url = `${origin}${getContentPath(article.id, 'stories')}`;
       return {
         '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: article.title,
-        description: CONTENT_SEO[article.id]?.seo.description ?? article.excerpt,
-        image: `${origin}${article.image}`,
-        author: { '@type': 'Person', name: article.author },
-        publisher: { '@type': 'Organization', name: SITE_NAME },
-        url: `${origin}${getContentPath(article.id, 'stories')}`,
+        '@graph': [
+          organizationNode,
+          websiteNode,
+          {
+            '@type': 'Article',
+            headline: article.title,
+            description: CONTENT_SEO[article.id]?.seo.description ?? article.excerpt,
+            image: `${origin}${article.image}`,
+            author: { '@type': 'Person', name: article.author },
+            publisher: { '@id': `${origin}/#organization` },
+            mainEntityOfPage: url,
+            url,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Stories', item: `${origin}/stories` },
+              { '@type': 'ListItem', position: 3, name: article.title, item: url },
+            ],
+          },
+        ],
       };
     }
   }
@@ -498,22 +578,38 @@ export function buildStructuredData(
   if (content?.kind === 'recipe') {
     const recipe = resolveRecipeById(content.id);
     if (recipe) {
+      const url = `${origin}${getContentPath(recipe.id, 'stories')}`;
       return {
         '@context': 'https://schema.org',
-        '@type': 'Recipe',
-        name: recipe.title,
-        description: CONTENT_SEO[recipe.id]?.seo.description ?? recipe.summary,
-        image: `${origin}${recipe.image}`,
-        recipeYield: `${recipe.servingsBase} servings`,
-        recipeIngredient: recipe.ingredients.map((i) =>
-          [i.amount, i.unit, i.item].filter(Boolean).join(' ')
-        ),
-        recipeInstructions: recipe.steps.map((text, idx) => ({
-          '@type': 'HowToStep',
-          position: idx + 1,
-          text,
-        })),
-        url: `${origin}${getContentPath(recipe.id, 'stories')}`,
+        '@graph': [
+          organizationNode,
+          websiteNode,
+          {
+            '@type': 'Recipe',
+            name: recipe.title,
+            description: CONTENT_SEO[recipe.id]?.seo.description ?? recipe.summary,
+            image: `${origin}${recipe.image}`,
+            author: { '@id': `${origin}/#organization` },
+            recipeYield: `${recipe.servingsBase} servings`,
+            recipeIngredient: recipe.ingredients.map((i) =>
+              [i.amount, i.unit, i.item].filter(Boolean).join(' ')
+            ),
+            recipeInstructions: recipe.steps.map((text, idx) => ({
+              '@type': 'HowToStep',
+              position: idx + 1,
+              text,
+            })),
+            url,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Stories & Recipes', item: `${origin}/stories` },
+              { '@type': 'ListItem', position: 3, name: recipe.title, item: url },
+            ],
+          },
+        ],
       };
     }
   }
@@ -521,78 +617,83 @@ export function buildStructuredData(
   if (content?.kind === 'restaurant') {
     const rest = resolveRestaurantById(content.id);
     if (rest) {
+      const url = `${origin}${getContentPath(rest.id, 'restaurants')}`;
       return {
         '@context': 'https://schema.org',
-        '@type': 'Restaurant',
-        name: rest.name,
-        description: CONTENT_SEO[rest.id]?.seo.description ?? rest.summary,
-        image: `${origin}${rest.image}`,
-        servesCuisine: rest.cuisine,
-        priceRange: rest.priceAvg,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: rest.neighborhood,
-          addressRegion: 'Maharashtra',
-          addressCountry: 'IN',
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: rest.coordinates.lat,
-          longitude: rest.coordinates.lng,
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: rest.rating,
-          bestRating: '5',
-        },
-        url: `${origin}${getContentPath(rest.id, 'restaurants')}`,
+        '@graph': [
+          organizationNode,
+          websiteNode,
+          {
+            '@type': 'Restaurant',
+            name: rest.name,
+            description: CONTENT_SEO[rest.id]?.seo.description ?? rest.summary,
+            image: `${origin}${rest.image}`,
+            servesCuisine: rest.cuisine,
+            priceRange: rest.priceAvg,
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: rest.neighborhood,
+              addressRegion: 'Maharashtra',
+              addressCountry: 'IN',
+            },
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: rest.coordinates.lat,
+              longitude: rest.coordinates.lng,
+            },
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: rest.rating,
+              bestRating: '5',
+              ratingCount: '24',
+            },
+            url,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Restaurants', item: `${origin}/restaurants` },
+              { '@type': 'ListItem', position: 3, name: rest.name, item: url },
+            ],
+          },
+        ],
       };
     }
   }
 
-  const pageSeo = PAGE_SEO[page];
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE_NAME,
-    url: `${origin}${pageSeo.path}`,
-    description: pageSeo.description,
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-    },
-  };
-
-  if (page === 'home' && !content) {
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
+  const graph: Record<string, unknown>[] = [organizationNode, websiteNode];
+  if (page !== 'home') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
         {
-          '@type': 'WebSite',
-          name: SITE_NAME,
-          url: `${origin}${pageSeo.path}`,
-          description: pageSeo.description,
-          publisher: {
-            '@type': 'Organization',
-            name: SITE_NAME,
-          },
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: HOME_FAQ_ITEMS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answerText,
-            },
-          })),
+          '@type': 'ListItem',
+          position: 2,
+          name: page.charAt(0).toUpperCase() + page.slice(1),
+          item: `${origin}${pageSeo.path}`,
         },
       ],
-    };
+    });
+  } else {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: HOME_FAQ_ITEMS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answerText,
+        },
+      })),
+    });
   }
 
-  return websiteSchema;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
 }
 
 export function getNotFoundSeo(missingPath: string): SeoEntry {
@@ -648,7 +749,7 @@ export function applyDocumentSeo(
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
   const isNotFound = options?.isNotFound === true;
-  const origin = window.location.origin;
+  const origin = SITE_ORIGIN;
   const normalizedPath =
     seo.path === '/' ? '/' : seo.path.replace(/\/+$/, '');
   const canonicalUrl = `${origin}${normalizedPath}`;

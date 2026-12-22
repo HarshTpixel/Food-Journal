@@ -1687,7 +1687,37 @@ export default function App() {
         )}
       </main>
 
-      <Footer onOpenReservation={() => handleOpenReservation()} onNavigate={navigateTo} />
+      <Footer
+        onOpenReservation={() => handleOpenReservation()}
+        onNavigate={navigateTo}
+        onNavigatePath={(path) => {
+          const parsed = parseRoutePath(path);
+          if (parsed.isNotFound) return;
+          setIsNotFound(false);
+          setActivePage(parsed.page);
+          setActiveBlogPostId(null);
+          setActiveRestaurant(null);
+          setActiveArticle(null);
+          setActiveRecipe(null);
+          if (parsed.content?.kind === 'blog') {
+            setActiveBlogPostId(parsed.content.id);
+          } else if (parsed.content?.kind === 'restaurant') {
+            const found = RESTAURANTS.find((r) => r.id === parsed.content?.id) ?? null;
+            setActiveRestaurant(found);
+          } else if (parsed.content?.kind === 'article') {
+            const found =
+              CHEF_SPOTLIGHT.interview.id === parsed.content.id
+                ? CHEF_SPOTLIGHT.interview
+                : JOURNAL_ARTICLES.find((a) => a.id === parsed.content?.id) ?? null;
+            setActiveArticle(found);
+          } else if (parsed.content?.kind === 'recipe') {
+            const found = RECIPES.find((r) => r.id === parsed.content?.id) ?? null;
+            setActiveRecipe(found);
+          }
+          navigatePath(parsed.normalizedPath);
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }}
+      />
 
       {/* Back to Top Scroll Button */}
       <button
