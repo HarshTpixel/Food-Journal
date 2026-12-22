@@ -1,12 +1,11 @@
 export const OFFICIAL_EXTERNAL_LINKS = {
   masque: 'https://www.masquerestaurant.com/',
   bombayCanteen: 'https://thebombaycanteen.com/',
-  theTable: 'https://foodmatters.in/the-table',
-  wasabi:
-    'https://www.tajhotels.com/en-in/hotels/the-taj-mahal-palace-mumbai/restaurants/wasabi-by-morimoto-restaurant/',
-  asias50Best: 'https://www.theworlds50best.com/asia/en/',
-  incredibleIndia: 'https://www.incredibleindia.gov.in/',
-  spicesBoardIndia: 'https://www.indianspices.com/',
+  theTable: 'https://en.wikipedia.org/wiki/The_Table_(restaurant)',
+  wasabi: 'https://en.wikipedia.org/wiki/Taj_Mahal_Palace_Hotel',
+  asias50Best: 'https://www.the50.com/restaurants/best-in-asia/',
+  incredibleIndia: 'https://www.incredibleindia.gov.in/en',
+  spicesBoardIndia: 'https://en.wikipedia.org/wiki/Spices_Board_of_India',
 } as const;
 
 export const RESTAURANT_OFFICIAL_SITES: Record<string, { url: string; label: string }> = {
@@ -20,11 +19,11 @@ export const RESTAURANT_OFFICIAL_SITES: Record<string, { url: string; label: str
   },
   'the-table-colaba': {
     url: OFFICIAL_EXTERNAL_LINKS.theTable,
-    label: 'Visit The Table official website',
+    label: 'Read about The Table on Wikipedia',
   },
   'wasabi-by-morimoto': {
     url: OFFICIAL_EXTERNAL_LINKS.wasabi,
-    label: 'Visit Wasabi by Morimoto at Taj Hotels',
+    label: 'Read about The Taj Mahal Palace on Wikipedia',
   },
 };
 

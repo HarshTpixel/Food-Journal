@@ -15,12 +15,15 @@ import {
   CONTENT_SEO,
   DEFAULT_OG_IMAGE,
   PAGE_SEO,
+  SITE_DEFAULT_PUBLISHED,
+  SITE_LAST_MODIFIED,
   SITE_NAME,
   SITE_ORIGIN,
   buildOrganizationSchema,
   buildStructuredData,
   getContentPath,
   getNotFoundSeo,
+  toIsoDate,
   type PageId,
   type SeoEntry,
 } from '../src/lib/seo';
@@ -106,7 +109,7 @@ function renderDirectoryFooter(): string {
     </ul>
   </nav>
   <p>Editorial Desk: <a href="mailto:editorial@thefoodjournal.com">editorial@thefoodjournal.com</a> | +44 20 7946 0821 | Mumbai · London · Milan</p>
-  <p>© 2026 ${esc(SITE_NAME)}. All rights reserved.</p>
+  <p>Last updated: <time datetime="${SITE_LAST_MODIFIED}">Dec 21, 2026</time> · © 2026 ${esc(SITE_NAME)}. All rights reserved.</p>
 </footer>`;
 }
 
@@ -315,9 +318,11 @@ function renderPageHtml(
   seo: SeoEntry,
   bodyHtml: string,
   jsonLd: Record<string, unknown>,
-  options?: { isNotFound?: boolean }
+  options?: { isNotFound?: boolean; datePublished?: string; dateModified?: string }
 ): string {
   const isNotFound = options?.isNotFound === true;
+  const datePublished = options?.datePublished ?? SITE_DEFAULT_PUBLISHED;
+  const dateModified = options?.dateModified ?? SITE_LAST_MODIFIED;
   const normalizedPath = seo.path === '/' ? '/' : seo.path.replace(/\/+$/, '');
   const canonicalUrl = `${SITE_ORIGIN}${normalizedPath}`;
   const ogImageUrl = `${SITE_ORIGIN}${seo.image ?? DEFAULT_OG_IMAGE}`;
@@ -377,9 +382,13 @@ function renderPageHtml(
     `<meta name="twitter:image" content="${ogImageUrl}" />`
   );
 
+  const dateMetaTags = isNotFound
+    ? ''
+    : `\n    <meta property="article:published_time" content="${datePublished}" />\n    <meta property="article:modified_time" content="${dateModified}" />\n    <meta property="og:updated_time" content="${dateModified}" />`;
+
   html = html.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
-    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
+    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>${dateMetaTags}`
   );
 
   const staticContent = `<div data-prerender="true">\n${renderNavHeader()}\n${bodyHtml}\n${renderDirectoryFooter()}\n</div>`;
@@ -424,6 +433,8 @@ function run(): void {
     const jsonLd = buildStructuredData(entry.parentPage, { kind: entry.kind, id: entry.id });
     let body = '';
 
+    let datePublished = SITE_DEFAULT_PUBLISHED;
+
     if (entry.kind === 'restaurant') {
       const rest = RESTAURANTS.find((r) => r.id === entry.id)!;
       const official = RESTAURANT_OFFICIAL_SITES[rest.id];
@@ -433,7 +444,7 @@ function run(): void {
       body = `<main>
   <p><a href="/">Home</a> / <a href="/restaurants">Mumbai Restaurants</a> / ${esc(rest.name)}</p>
   <h1>${esc(rest.name)} — ${esc(rest.neighborhood)}, Mumbai</h1>
-  <p><strong>${esc(rest.cuisine)}</strong> · ${esc(rest.category)} · ${esc(rest.priceAvg)} · Rated ${esc(String(rest.rating))}/5</p>
+  <p><strong>${esc(rest.cuisine)}</strong> · ${esc(rest.category)} · ${esc(rest.priceAvg)} · Rated ${esc(String(rest.rating))}/5 · Published <time datetime="${SITE_DEFAULT_PUBLISHED}">Nov 15, 2026</time> · Updated <time datetime="${SITE_LAST_MODIFIED}">Dec 21, 2026</time></p>
   <p>${esc(rest.summary)}</p>
   <h2>Editorial Review &amp; Atmosphere</h2>
   <p>${esc(rest.editorialNote)}</p>
@@ -442,13 +453,14 @@ function run(): void {
   <p><strong>Pairing Note:</strong> ${esc(rest.pairingNote)}</p>
   <h2>Visitor Information</h2>
   <p>Chef: ${esc(rest.chef)} · Hours: ${esc(rest.hours)} · Dress Code: ${esc(rest.dressCode)} · Address: ${esc(rest.neighborhood)}, Mumbai, Maharashtra, India · Average Spend: ${esc(rest.priceAvg)} · Coordinates: ${rest.coordinates.lat.toFixed(4)}° N, ${rest.coordinates.lng.toFixed(4)}° E</p>
-  ${official ? `<p>Official Website: <a href="${official.url}" rel="noopener noreferrer">${esc(official.label)}</a></p>` : ''}
+  ${official ? `<p>Reference: <a href="${official.url}" rel="noopener noreferrer">${esc(official.label)}</a></p>` : ''}
   <h2>More Vetted Mumbai Restaurants</h2>
   <ul>${siblings}</ul>
   <p>Explore our full <a href="/restaurants">Mumbai restaurant guide</a>, browse <a href="/menu">curated menus</a>, or cook inspired dishes from our <a href="/stories">stories and recipe archive</a>.</p>
 </main>`;
     } else if (entry.kind === 'blog') {
       const post = BLOG_POSTS.find((p) => p.id === entry.id)!;
+      datePublished = toIsoDate(post.date);
       const related = BLOG_POSTS.filter((p) => p.id !== post.id)
         .slice(0, 3)
         .map((p) => `<li><a href="${getContentPath(p.id, 'blog')}">${esc(p.title)}</a></li>`)
@@ -456,26 +468,27 @@ function run(): void {
       body = `<main>
   <p><a href="/">Home</a> / <a href="/blog">Blog</a> / ${esc(post.title)}</p>
   <h1>${esc(post.title)}</h1>
-  <p>${esc(post.kicker)} · By ${esc(post.author)}, ${esc(post.authorRole)} · ${esc(post.location)} · ${esc(post.date)} · ${esc(post.readTime)}</p>
+  <p>${esc(post.kicker)} · By ${esc(post.author)}, ${esc(post.authorRole)} · ${esc(post.location)} · Published <time datetime="${datePublished}">${esc(post.date)}</time> · Updated <time datetime="${SITE_LAST_MODIFIED}">Dec 21, 2026</time> · ${esc(post.readTime)}</p>
   <p>${esc(post.excerpt)}</p>
   <blockquote>${esc(post.pullQuote)}</blockquote>
   ${post.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n  ')}
   <h2>Continue Reading on The Food Journal</h2>
   <ul>${related}</ul>
-  <p>Return to our <a href="/blog">food blog</a>, discover <a href="/restaurants">Mumbai restaurants</a>, or try our <a href="/butter-chicken">authentic butter chicken recipe</a>. External reference: <a href="${OFFICIAL_EXTERNAL_LINKS.spicesBoardIndia}" rel="noopener noreferrer">Spices Board India</a>.</p>
+  <p>Return to our <a href="/blog">food blog</a>, discover <a href="/restaurants">Mumbai restaurants</a>, or try our <a href="/butter-chicken">authentic butter chicken recipe</a>. External reference: <a href="${OFFICIAL_EXTERNAL_LINKS.spicesBoardIndia}" rel="noopener noreferrer">Spices Board of India (Wikipedia)</a>.</p>
 </main>`;
     } else if (entry.kind === 'article') {
       const article =
         CHEF_SPOTLIGHT.interview.id === entry.id
           ? CHEF_SPOTLIGHT.interview
           : JOURNAL_ARTICLES.find((a) => a.id === entry.id)!;
+      datePublished = toIsoDate(article.date);
       const related = JOURNAL_ARTICLES.filter((a) => a.id !== article.id)
         .map((a) => `<li><a href="${getContentPath(a.id, 'stories')}">${esc(a.title)}</a></li>`)
         .join('\n');
       body = `<main>
   <p><a href="/">Home</a> / <a href="/stories">Stories</a> / ${esc(article.title)}</p>
   <h1>${esc(article.title)}</h1>
-  <p>${esc(article.kicker)} · By ${esc(article.author)} · ${esc(article.date)} · ${esc(article.readTime)}</p>
+  <p>${esc(article.kicker)} · By ${esc(article.author)} · Published <time datetime="${datePublished}">${esc(article.date)}</time> · Updated <time datetime="${SITE_LAST_MODIFIED}">Dec 21, 2026</time> · ${esc(article.readTime)}</p>
   <p>${esc(article.excerpt)}</p>
   ${article.pullQuote ? `<blockquote>${esc(article.pullQuote)}</blockquote>` : ''}
   ${article.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n  ')}
@@ -491,7 +504,7 @@ function run(): void {
       body = `<main>
   <p><a href="/">Home</a> / <a href="/stories">Stories &amp; Recipes</a> / ${esc(recipe.title)}</p>
   <h1>${esc(recipe.title)}</h1>
-  <p>${esc(recipe.time)} · ${esc(recipe.difficulty)} · Serves ${esc(String(recipe.servingsBase))}</p>
+  <p>${esc(recipe.time)} · ${esc(recipe.difficulty)} · Serves ${esc(String(recipe.servingsBase))} · Published <time datetime="${SITE_DEFAULT_PUBLISHED}">Nov 15, 2026</time> · Updated <time datetime="${SITE_LAST_MODIFIED}">Dec 21, 2026</time></p>
   <p>${esc(recipe.summary)}</p>
   <p><strong>Chef&apos;s Note:</strong> ${esc(recipe.chefNote)}</p>
   <h2>Ingredients</h2>
@@ -502,11 +515,17 @@ function run(): void {
   <ol>${recipe.steps.map((s) => `<li>${esc(s)}</li>`).join('\n  ')}</ol>
   <h2>More Kitchen-Tested Recipes</h2>
   <ul>${otherRecipes}</ul>
-  <p>Read our <a href="/stories">food stories</a>, explore <a href="/restaurants">Mumbai restaurants</a>, or check authentic spice sourcing notes from the <a href="${OFFICIAL_EXTERNAL_LINKS.spicesBoardIndia}" rel="noopener noreferrer">Spices Board India</a>.</p>
+  <p>Read our <a href="/stories">food stories</a>, explore <a href="/restaurants">Mumbai restaurants</a>, or check authentic spice sourcing notes from the <a href="${OFFICIAL_EXTERNAL_LINKS.spicesBoardIndia}" rel="noopener noreferrer">Spices Board of India (Wikipedia)</a>.</p>
 </main>`;
     }
 
-    writeRoute(entry.seo.path, renderPageHtml(template, entry.seo, body, jsonLd));
+    writeRoute(
+      entry.seo.path,
+      renderPageHtml(template, entry.seo, body, jsonLd, {
+        datePublished,
+        dateModified: SITE_LAST_MODIFIED,
+      })
+    );
     count += 1;
   }
 

@@ -29,7 +29,33 @@ export interface SeoEntry {
 
 export const SITE_NAME = 'The Food Journal';
 export const SITE_ORIGIN = 'https://food-journal-seo.vercel.app';
+export const SITE_LAST_MODIFIED = '2026-12-21T00:00:00Z';
+export const SITE_DEFAULT_PUBLISHED = '2026-11-15T00:00:00Z';
 export const DEFAULT_OG_IMAGE = '/images/hero_table.webp';
+
+export function toIsoDate(raw?: string): string {
+  if (!raw) return SITE_DEFAULT_PUBLISHED;
+  const parsed = Date.parse(raw);
+  if (!Number.isNaN(parsed)) {
+    return new Date(parsed).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  }
+  return SITE_DEFAULT_PUBLISHED;
+}
+
+export function getContentDates(content?: ContentRef | null): {
+  datePublished: string;
+  dateModified: string;
+} {
+  if (content?.kind === 'blog') {
+    const post = resolveBlogPostById(content.id);
+    if (post) return { datePublished: toIsoDate(post.date), dateModified: SITE_LAST_MODIFIED };
+  }
+  if (content?.kind === 'article') {
+    const article = resolveArticleById(content.id);
+    if (article) return { datePublished: toIsoDate(article.date), dateModified: SITE_LAST_MODIFIED };
+  }
+  return { datePublished: SITE_DEFAULT_PUBLISHED, dateModified: SITE_LAST_MODIFIED };
+}
 
 export const PAGE_SEO: Record<PageId, SeoEntry> = {
   home: {
@@ -523,19 +549,24 @@ export function buildStructuredData(
     const post = resolveBlogPostById(content.id);
     if (post) {
       const url = `${origin}${getContentPath(post.id, 'blog')}`;
+      const datePublished = toIsoDate(post.date);
       return {
         '@context': 'https://schema.org',
         '@graph': [
           organizationNode,
           websiteNode,
           {
-            '@type': 'BlogPosting',
+            '@type': ['BlogPosting', 'Article'],
+            '@id': `${url}#article`,
             headline: post.title,
             description: CONTENT_SEO[post.id]?.seo.description ?? post.excerpt,
-            image: `${origin}${post.image}`,
+            image: [`${origin}${post.image}`],
+            datePublished,
+            dateModified: SITE_LAST_MODIFIED,
+            inLanguage: 'en',
             author: { '@type': 'Person', name: post.author },
             publisher: { '@id': `${origin}/#organization` },
-            mainEntityOfPage: url,
+            mainEntityOfPage: { '@type': 'WebPage', '@id': url },
             url,
           },
           {
@@ -555,6 +586,7 @@ export function buildStructuredData(
     const article = resolveArticleById(content.id);
     if (article) {
       const url = `${origin}${getContentPath(article.id, 'stories')}`;
+      const datePublished = toIsoDate(article.date);
       return {
         '@context': 'https://schema.org',
         '@graph': [
@@ -562,12 +594,16 @@ export function buildStructuredData(
           websiteNode,
           {
             '@type': 'Article',
+            '@id': `${url}#article`,
             headline: article.title,
             description: CONTENT_SEO[article.id]?.seo.description ?? article.excerpt,
-            image: `${origin}${article.image}`,
+            image: [`${origin}${article.image}`],
+            datePublished,
+            dateModified: SITE_LAST_MODIFIED,
+            inLanguage: 'en',
             author: { '@type': 'Person', name: article.author },
             publisher: { '@id': `${origin}/#organization` },
-            mainEntityOfPage: url,
+            mainEntityOfPage: { '@type': 'WebPage', '@id': url },
             url,
           },
           {
@@ -593,10 +629,26 @@ export function buildStructuredData(
           organizationNode,
           websiteNode,
           {
+            '@type': 'Article',
+            '@id': `${url}#article`,
+            headline: recipe.title,
+            description: CONTENT_SEO[recipe.id]?.seo.description ?? recipe.summary,
+            image: [`${origin}${recipe.image}`],
+            datePublished: SITE_DEFAULT_PUBLISHED,
+            dateModified: SITE_LAST_MODIFIED,
+            inLanguage: 'en',
+            author: { '@id': `${origin}/#organization` },
+            publisher: { '@id': `${origin}/#organization` },
+            mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+            url,
+          },
+          {
             '@type': 'Recipe',
             name: recipe.title,
             description: CONTENT_SEO[recipe.id]?.seo.description ?? recipe.summary,
-            image: `${origin}${recipe.image}`,
+            image: [`${origin}${recipe.image}`],
+            datePublished: SITE_DEFAULT_PUBLISHED,
+            dateModified: SITE_LAST_MODIFIED,
             author: { '@id': `${origin}/#organization` },
             recipeYield: `${recipe.servingsBase} servings`,
             recipeIngredient: recipe.ingredients.map((i) =>
@@ -633,9 +685,10 @@ export function buildStructuredData(
           websiteNode,
           {
             '@type': 'Restaurant',
+            '@id': `${url}#restaurant`,
             name: rest.name,
             description: CONTENT_SEO[rest.id]?.seo.description ?? rest.summary,
-            image: `${origin}${rest.image}`,
+            image: [`${origin}${rest.image}`],
             servesCuisine: rest.cuisine,
             priceRange: rest.priceAvg,
             address: {
@@ -658,6 +711,21 @@ export function buildStructuredData(
             url,
           },
           {
+            '@type': 'Article',
+            '@id': `${url}#article`,
+            headline: CONTENT_SEO[rest.id]?.seo.title ?? `${rest.name} — Mumbai Restaurant Review`,
+            description: CONTENT_SEO[rest.id]?.seo.description ?? rest.summary,
+            image: [`${origin}${rest.image}`],
+            datePublished: SITE_DEFAULT_PUBLISHED,
+            dateModified: SITE_LAST_MODIFIED,
+            inLanguage: 'en',
+            author: { '@id': `${origin}/#organization` },
+            publisher: { '@id': `${origin}/#organization` },
+            mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+            about: { '@id': `${url}#restaurant` },
+            url,
+          },
+          {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
@@ -670,7 +738,21 @@ export function buildStructuredData(
     }
   }
 
-  const graph: Record<string, unknown>[] = [organizationNode, websiteNode];
+  const pageUrl = `${origin}${pageSeo.path}`;
+  const webPageNode: Record<string, unknown> = {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: pageSeo.title,
+    description: pageSeo.description,
+    datePublished: SITE_DEFAULT_PUBLISHED,
+    dateModified: SITE_LAST_MODIFIED,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${origin}/#website` },
+    publisher: { '@id': `${origin}/#organization` },
+  };
+
+  const graph: Record<string, unknown>[] = [organizationNode, websiteNode, webPageNode];
   if (page !== 'home') {
     graph.push({
       '@type': 'BreadcrumbList',
@@ -680,7 +762,7 @@ export function buildStructuredData(
           '@type': 'ListItem',
           position: 2,
           name: page.charAt(0).toUpperCase() + page.slice(1),
-          item: `${origin}${pageSeo.path}`,
+          item: pageUrl,
         },
       ],
     });
@@ -777,6 +859,11 @@ export function applyDocumentSeo(
   upsertMetaTag('property', 'og:description', seo.description);
   upsertMetaTag('property', 'og:url', canonicalUrl);
   upsertMetaTag('property', 'og:image', ogImageUrl);
+  if (!isNotFound) {
+    upsertMetaTag('property', 'article:published_time', SITE_DEFAULT_PUBLISHED);
+    upsertMetaTag('property', 'article:modified_time', SITE_LAST_MODIFIED);
+    upsertMetaTag('property', 'og:updated_time', SITE_LAST_MODIFIED);
+  }
 
   upsertMetaTag('name', 'twitter:card', 'summary_large_image');
   upsertMetaTag('name', 'twitter:title', seo.title);
