@@ -490,6 +490,7 @@ export function buildOrganizationSchema(origin: string = SITE_ORIGIN): Record<st
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
     name: SITE_NAME,
+    legalName: SITE_NAME,
     alternateName: 'The Food Journal Mumbai Dining Guide',
     url: `${origin}/`,
     logo: {
@@ -501,10 +502,23 @@ export function buildOrganizationSchema(origin: string = SITE_ORIGIN): Record<st
       height: 1024,
       caption: 'The Food Journal Logo',
     },
-    image: { '@id': `${origin}/#logo` },
+    image: logoUrl,
     description:
       "An independent food magazine and vetted dining guide celebrating Mumbai's best restaurants, tasting menus, chef stories, and tested Indian recipes.",
     foundingDate: '2024',
+    founder: {
+      '@type': 'Person',
+      name: 'Elena Vance-Moretti',
+      jobTitle: 'Editor-in-Chief',
+    },
+    knowsAbout: [
+      'Mumbai restaurants',
+      'Fine dining tasting menus',
+      'Indian recipes',
+      'Coastal seafood',
+      'Parsi cuisine',
+      'Culinary journalism',
+    ],
     email: 'editorial@thefoodjournal.com',
     telephone: '+44-20-7946-0821',
     areaServed: ['Mumbai', 'London', 'Milan'],
