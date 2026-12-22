@@ -355,9 +355,9 @@ export function MenuCardsSection({
                 type="button"
                 onClick={handleReserveSelections}
                 aria-label={`Reserve table with ${totalCount} selected dishes`}
-                className="inline-flex items-center gap-2.5 px-5 py-3 bg-light-primary text-light-on-primary font-body text-label-md uppercase tracking-[0.16em] hover:bg-light-secondary transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 px-5 py-3 bg-light-primary text-light-on-primary font-body text-label-md uppercase tracking-[0.16em] hover:bg-light-secondary hover:text-light-on-secondary transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                <ShoppingBag className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
+                <ShoppingBag className="w-4 h-4 opacity-85" aria-hidden="true" />
                 <span data-menu-cart-count="" className="tabular-nums">
                   {totalCount > 0 ? `${totalCount} Selected · ₹${subtotal.toLocaleString('en-IN')}` : 'Book Tasting Table'}
                 </span>

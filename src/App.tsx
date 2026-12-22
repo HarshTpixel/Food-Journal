@@ -49,6 +49,7 @@ import { BlogPage } from './components/BlogPage';
 import { MumbaiDiningMap } from './components/MumbaiDiningMap';
 import { QuickSearchModal } from './components/QuickSearchModal';
 import { NotFoundPage } from './components/NotFoundPage';
+import { useTheme } from './lib/useTheme';
 import {
   ITINERARY_SLOTS,
   formatItineraryText,
@@ -155,6 +156,9 @@ export default function App() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  // Light / Dark theme persisted locally
+  const { theme, toggleTheme } = useTheme();
 
   // Testimonial slider
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -598,6 +602,8 @@ export default function App() {
         scrollProgress={progress}
         activePage={activePage}
         onNavigate={navigateTo}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main key={isNotFound ? '404' : activePage} className="flex-1 overflow-x-clip animate-page-enter">
@@ -906,6 +912,7 @@ export default function App() {
             itineraryIds={itineraryIds}
             onToggleItinerary={handleToggleItinerary}
             quotaExceeded={quotaExceeded}
+            theme={theme}
           />
 
           {/* Synchronized Frameless Restaurant Grid */}
@@ -1081,15 +1088,15 @@ export default function App() {
                       fallbackTitle={cuisine.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-image-zoom"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/70 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-kado-obsidian via-kado-obsidian/70 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-gutter-lg flex flex-col gap-gutter-xs transition-transform duration-300 group-hover:-translate-y-1">
-                      <span className="font-label text-label-sm uppercase tracking-widest text-light-inverse-primary">
+                      <span className="font-label text-label-sm uppercase tracking-widest text-kado-sand">
                         {cuisine.tableCount}
                       </span>
-                      <h3 className="font-headline text-headline-md text-light-on-primary">
+                      <h3 className="font-headline text-headline-md text-kado-ivory">
                         {cuisine.name}
                       </h3>
-                      <p className="font-body text-body-sm text-light-inverse-on-surface">
+                      <p className="font-body text-body-sm text-kado-cream/90">
                         {cuisine.description}
                       </p>
                     </div>
@@ -1143,11 +1150,11 @@ export default function App() {
                       exp.id === 'hidden-gems' ? 'p-gutter-xl max-w-xl' : 'inset-x-0 p-gutter-lg'
                     } flex flex-col gap-gutter-xs transition-transform duration-300 group-hover:-translate-y-1`}
                   >
-                    <span className="font-label text-label-sm uppercase text-light-inverse-primary">
+                    <span className="font-label text-label-sm uppercase text-kado-sand">
                       {exp.kicker}
                     </span>
                     <h3
-                      className={`font-headline text-light-on-primary ${
+                      className={`font-headline text-kado-ivory ${
                         exp.id === 'hidden-gems'
                           ? 'text-headline-lg-mobile md:text-headline-lg'
                           : exp.id === 'fine-dining' || exp.id === 'street-food'
@@ -1158,7 +1165,7 @@ export default function App() {
                       {exp.title}
                     </h3>
                     {exp.id === 'hidden-gems' && (
-                      <p className="font-body text-body-md text-light-inverse-on-surface">
+                      <p className="font-body text-body-md text-kado-cream/90">
                         {exp.description}
                       </p>
                     )}
@@ -1174,7 +1181,7 @@ export default function App() {
         {activePage === 'stories' && (
         <section
           id="chef-stories"
-          className="bg-light-primary text-light-on-primary py-section overflow-hidden"
+          className="bg-kado-espresso text-kado-ivory py-section overflow-hidden"
         >
           <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -1198,20 +1205,20 @@ export default function App() {
                 </span>
 
                 <div className="flex flex-col gap-gutter-xs">
-                  <h2 className="font-headline text-display-md-mobile md:text-display-md text-light-on-primary">
+                  <h2 className="font-headline text-display-md-mobile md:text-display-md text-kado-ivory">
                     {CHEF_SPOTLIGHT.name}
                   </h2>
-                  <p className="font-body text-title-lg text-light-inverse-primary">
+                  <p className="font-body text-title-lg text-kado-sand">
                     {CHEF_SPOTLIGHT.role}
                   </p>
                 </div>
 
-                <p className="font-body text-body-lg text-light-inverse-on-surface text-pretty">
+                <p className="font-body text-body-lg text-kado-cream/90 text-pretty">
                   {CHEF_SPOTLIGHT.bio}
                 </p>
 
-                <blockquote className="py-gutter-md border-y border-light-on-primary-container/25">
-                  <p className="font-headline text-2xl md:text-[28px] leading-[1.32] italic text-light-on-primary">
+                <blockquote className="py-gutter-md border-y border-kado-ivory/20">
+                  <p className="font-headline text-2xl md:text-[28px] leading-[1.32] italic text-kado-ivory">
                     &ldquo;{CHEF_SPOTLIGHT.quote}&rdquo;
                   </p>
                 </blockquote>
@@ -1221,14 +1228,14 @@ export default function App() {
                     <span className="font-label text-label-sm uppercase tracking-[0.2em] text-kado-amber">
                       Signature Dish
                     </span>
-                    <span className="font-headline text-xl text-light-on-primary">
+                    <span className="font-headline text-xl text-kado-ivory">
                       {CHEF_SPOTLIGHT.signatureDish}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => openArticle(CHEF_SPOTLIGHT.interview)}
-                    className="shrink-0 inline-flex items-center gap-gutter-sm px-7 py-3.5 bg-light-secondary text-light-on-secondary uppercase tracking-[0.16em] hover:bg-light-on-primary hover:text-light-primary transition-colors duration-200 cursor-pointer group"
+                    className="shrink-0 inline-flex items-center gap-gutter-sm px-7 py-3.5 bg-kado-copper text-kado-ivory uppercase tracking-[0.16em] hover:bg-kado-ivory hover:text-kado-obsidian transition-colors duration-200 cursor-pointer group"
                   >
                     <span className="font-body text-label-md">Read Chef&apos;s Story</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -1687,7 +1694,7 @@ export default function App() {
         type="button"
         onClick={scrollToTop}
         aria-label="Scroll back to top"
-        className={`fixed bottom-6 left-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-sm bg-kado-obsidian/95 text-light-on-primary border border-kado-ivory/25 hover:bg-light-secondary hover:border-light-secondary transition-[opacity,transform,background-color] duration-300 cursor-pointer shadow-md ${
+        className={`fixed bottom-6 left-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-sm bg-kado-obsidian/95 text-kado-ivory border border-kado-ivory/25 hover:bg-kado-copper hover:border-kado-copper transition-[opacity,transform,background-color] duration-300 cursor-pointer shadow-md ${
           scrollY > 500
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'
@@ -1708,13 +1715,13 @@ export default function App() {
           setSavedDrawerOpen(true);
         }}
         aria-label="Open saved itinerary and reading box"
-        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 h-11 px-4 rounded-sm bg-kado-obsidian/95 text-light-on-primary border border-kado-ivory/25 hover:bg-light-secondary hover:border-light-secondary transition-colors duration-200 cursor-pointer shadow-md"
+        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 h-11 px-4 rounded-sm bg-kado-obsidian/95 text-kado-ivory border border-kado-ivory/25 hover:bg-kado-copper hover:border-kado-copper transition-colors duration-200 cursor-pointer shadow-md"
       >
-        <Bookmark className="w-4 h-4 text-light-secondary-container" aria-hidden="true" />
+        <Bookmark className="w-4 h-4 text-kado-sand" aria-hidden="true" />
         <span className="font-label text-label-sm uppercase tracking-widest whitespace-nowrap">
           Saved
           {totalSavedCount > 0 && (
-            <span className="ml-1.5 tabular-nums text-light-secondary-container">
+            <span className="ml-1.5 tabular-nums text-kado-sand">
               ({totalSavedCount})
             </span>
           )}
@@ -1725,9 +1732,9 @@ export default function App() {
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-20 right-6 z-50 bg-light-primary text-light-on-primary border border-light-secondary px-gutter-lg py-gutter-md rounded-sm flex items-center gap-gutter-md max-w-md"
+          className="fixed bottom-20 right-6 z-50 bg-kado-espresso text-kado-ivory border border-kado-amber px-gutter-lg py-gutter-md rounded-sm flex items-center gap-gutter-md max-w-md shadow-lg"
         >
-          <BookOpen className="w-5 h-5 text-light-secondary-container shrink-0" aria-hidden="true" />
+          <BookOpen className="w-5 h-5 text-kado-amber shrink-0" aria-hidden="true" />
           <span className="font-body text-body-sm">{toastMessage}</span>
         </div>
       )}

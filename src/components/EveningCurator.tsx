@@ -101,22 +101,22 @@ export function EveningCurator({
   return (
     <section
       id="evening-curator"
-      className="bg-light-primary text-light-on-primary py-section border-y border-light-primary-container"
+      className="bg-kado-espresso text-kado-ivory py-section border-y border-kado-umber"
     >
       <div className="max-w-[1360px] mx-auto px-gutter-md md:px-page-margin">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl pb-gutter-lg border-b border-light-on-primary-container/30">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl pb-gutter-lg border-b border-kado-ivory/15">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
-            <span className="font-label text-label-md uppercase tracking-widest text-light-secondary-container">
+            <span className="font-label text-label-md uppercase tracking-widest text-kado-sand">
               Interactive Concierge
             </span>
-            <h2 className="font-headline text-display-md-mobile md:text-display-md text-light-on-primary text-balance">
+            <h2 className="font-headline text-display-md-mobile md:text-display-md text-kado-ivory text-balance">
               CURATE YOUR EVENING
             </h2>
           </div>
           <button
             type="button"
             onClick={handleReset}
-            className="self-start md:self-auto inline-flex items-center gap-2 font-label text-label-sm uppercase tracking-widest text-light-inverse-on-surface hover:text-light-secondary-container transition-colors cursor-pointer"
+            className="self-start md:self-auto inline-flex items-center gap-2 font-label text-label-sm uppercase tracking-widest text-kado-cream/85 hover:text-kado-sand transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Reset Selections</span>
@@ -129,10 +129,10 @@ export function EveningCurator({
             {/* Step 1: Atmosphere */}
             <div className="flex flex-col gap-gutter-sm">
               <div className="flex items-baseline gap-2">
-                <span className="font-label text-label-sm text-light-secondary-container tabular-nums">
+                <span className="font-label text-label-sm text-kado-amber tabular-nums">
                   01
                 </span>
-                <span className="font-headline text-headline-sm text-light-on-primary">
+                <span className="font-headline text-headline-sm text-kado-ivory">
                   Choose Your Setting
                 </span>
               </div>
@@ -146,8 +146,8 @@ export function EveningCurator({
                       onClick={() => setMood(item.id)}
                       className={`px-gutter-md py-3 rounded-sm border text-left font-body text-body-sm transition-colors duration-200 cursor-pointer ${
                         active
-                          ? 'bg-light-secondary border-light-secondary text-light-on-secondary font-bold'
-                          : 'bg-light-primary-container border-light-on-primary-container/30 text-light-inverse-on-surface hover:border-light-secondary-container'
+                          ? 'bg-kado-amber border-kado-amber text-kado-obsidian font-bold'
+                          : 'bg-kado-umber border-kado-ivory/20 text-kado-cream hover:border-kado-sand'
                       }`}
                     >
                       {item.label}
@@ -160,10 +160,10 @@ export function EveningCurator({
             {/* Step 2: Flavor */}
             <div className="flex flex-col gap-gutter-sm">
               <div className="flex items-baseline gap-2">
-                <span className="font-label text-label-sm text-light-secondary-container tabular-nums">
+                <span className="font-label text-label-sm text-kado-amber tabular-nums">
                   02
                 </span>
-                <span className="font-headline text-headline-sm text-light-on-primary">
+                <span className="font-headline text-headline-sm text-kado-ivory">
                   Select a Flavor Profile
                 </span>
               </div>
@@ -177,8 +177,8 @@ export function EveningCurator({
                       onClick={() => setFlavor(item.id)}
                       className={`px-gutter-md py-3 rounded-sm border text-left font-body text-body-sm transition-colors duration-200 cursor-pointer ${
                         active
-                          ? 'bg-light-secondary border-light-secondary text-light-on-secondary font-bold'
-                          : 'bg-light-primary-container border-light-on-primary-container/30 text-light-inverse-on-surface hover:border-light-secondary-container'
+                          ? 'bg-kado-amber border-kado-amber text-kado-obsidian font-bold'
+                          : 'bg-kado-umber border-kado-ivory/20 text-kado-cream hover:border-kado-sand'
                       }`}
                     >
                       {item.label}
@@ -191,10 +191,10 @@ export function EveningCurator({
             {/* Step 3: Pairing */}
             <div className="flex flex-col gap-gutter-sm">
               <div className="flex items-baseline gap-2">
-                <span className="font-label text-label-sm text-light-secondary-container tabular-nums">
+                <span className="font-label text-label-sm text-kado-amber tabular-nums">
                   03
                 </span>
-                <span className="font-headline text-headline-sm text-light-on-primary">
+                <span className="font-headline text-headline-sm text-kado-ivory">
                   Preferred Pour
                 </span>
               </div>
@@ -208,8 +208,8 @@ export function EveningCurator({
                       onClick={() => setPairing(item.id)}
                       className={`px-gutter-md py-3 rounded-sm border text-left font-body text-body-sm transition-colors duration-200 cursor-pointer ${
                         active
-                          ? 'bg-light-secondary border-light-secondary text-light-on-secondary font-bold'
-                          : 'bg-light-primary-container border-light-on-primary-container/30 text-light-inverse-on-surface hover:border-light-secondary-container'
+                          ? 'bg-kado-amber border-kado-amber text-kado-obsidian font-bold'
+                          : 'bg-kado-umber border-kado-ivory/20 text-kado-cream hover:border-kado-sand'
                       }`}
                     >
                       {item.label}
@@ -230,18 +230,18 @@ export function EveningCurator({
                 fallbackTitle={matchedRestaurant.name}
                 className="w-full h-full object-cover transition-transform duration-700 ease-image-zoom hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/35 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-kado-obsidian via-kado-obsidian/35 to-transparent" />
               <div className="absolute bottom-0 inset-x-0 p-gutter-lg flex items-end justify-between gap-gutter-md">
                 <div>
-                  <span className="font-label text-label-sm uppercase tracking-widest text-light-secondary-container block">
+                  <span className="font-label text-label-sm uppercase tracking-widest text-kado-sand block">
                     Your Curated Match
                   </span>
-                  <h3 className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-primary">
+                  <h3 className="font-headline text-headline-lg-mobile md:text-headline-md text-kado-ivory">
                     {matchedRestaurant.name}
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-1 font-label text-label-md text-light-on-primary tabular-nums shrink-0">
-                  <Star className="w-4 h-4 text-light-secondary-container fill-current" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 font-label text-label-md text-kado-ivory tabular-nums shrink-0">
+                  <Star className="w-4 h-4 text-kado-amber fill-current" aria-hidden="true" />
                   {matchedRestaurant.rating}
                 </span>
               </div>

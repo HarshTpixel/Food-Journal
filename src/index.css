@@ -1,69 +1,70 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Kado Luxury Dining & Editorial Tokens */
-  --color-kado-obsidian: #0E0603;
-  --color-kado-espresso: #170C07;
-  --color-kado-umber: #24130C;
-  --color-kado-sienna: #591E0B;
-  --color-kado-copper: #9B4428;
-  --color-kado-amber: #D98A56;
-  --color-kado-cream: #F1E4CF;
-  --color-kado-ivory: #F8F1E4;
-  --color-kado-sand: #EECFAF;
-  --color-kado-stone: #B8A38C;
+  /* Editorial Midnight Navy, Porcelain & Antique Brass Palette */
+  --color-kado-obsidian: #0B1324;
+  --color-kado-espresso: #111E36;
+  --color-kado-umber: #1B2D4B;
+  --color-kado-sienna: #173359;
+  --color-kado-copper: #2A528A;
+  --color-kado-amber: #C49B54;
+  --color-kado-cream: #F2F4F8;
+  --color-kado-ivory: #FAFBFD;
+  --color-kado-sand: #D9C598;
+  --color-kado-stone: #A5B2C6;
 
-  /* Editorial Light Surface Tokens (Modals, Parchment Bands & Cards) */
-  --color-light-primary: #0E0603;
-  --color-light-on-primary: #F1E4CF;
-  --color-light-primary-container: #24130C;
-  --color-light-on-primary-container: #C7B29B;
-  --color-light-secondary: #8A391D;
-  --color-light-on-secondary: #F8F1E4;
-  --color-light-secondary-container: #EECFAF;
-  --color-light-on-secondary-container: #591E0B;
-  --color-light-tertiary: #170C07;
-  --color-light-on-tertiary: #F1E4CF;
-  --color-light-tertiary-container: #2B1810;
-  --color-light-on-tertiary-container: #B8A38C;
+  /* Editorial Light Surface Tokens (Modals, Cool Mist Bands & Plates) */
+  --color-light-primary: #0E1A30;
+  --color-light-on-primary: #F2F4F8;
+  --color-light-primary-container: #1B2D4B;
+  --color-light-on-primary-container: #B4C0D3;
+  --color-light-secondary: #1D4273;
+  --color-light-on-secondary: #FAFBFD;
+  --color-light-secondary-container: #E1E8F4;
+  --color-light-on-secondary-container: #132B4C;
+  --color-light-tertiary: #111E36;
+  --color-light-on-tertiary: #F2F4F8;
+  --color-light-tertiary-container: #203354;
+  --color-light-on-tertiary-container: #A5B2C6;
   --color-light-error: #BA1A1A;
   --color-light-on-error: #FFFFFF;
   --color-light-error-container: #FFDAD6;
   --color-light-on-error-container: #93000A;
-  --color-light-background: #F1E4CF;
-  --color-light-on-background: #0E0603;
-  --color-light-surface: #F4EAE0;
-  --color-light-surface-dim: #E4D5C1;
-  --color-light-surface-bright: #FBF6EE;
-  --color-light-surface-container-lowest: #FBF6EE;
-  --color-light-surface-container-low: #EFE2CF;
-  --color-light-surface-container: #E8D8C2;
-  --color-light-surface-container-high: #DFCBB1;
-  --color-light-surface-container-highest: #D6BE9F;
-  --color-light-on-surface: #0E0603;
-  --color-light-surface-variant: #E8D5C2;
-  --color-light-on-surface-variant: #4F3A2F;
-  --color-light-outline: #8A7361;
-  --color-light-outline-variant: #D1BEA9;
-  --color-light-inverse-surface: #170C07;
-  --color-light-inverse-on-surface: #F1E4CF;
-  --color-light-inverse-primary: #EECFAF;
+  --color-light-background: #F5F6F9;
+  --color-light-on-background: #0E1A30;
+  --color-light-surface: #F5F6F9;
+  --color-light-surface-dim: #DDE3EE;
+  --color-light-surface-bright: #FCFDFF;
+  --color-light-surface-container-lowest: #FCFDFF;
+  --color-light-surface-container-low: #ECEFF5;
+  --color-light-surface-container: #E3E8F1;
+  --color-light-surface-container-high: #D8DFEC;
+  --color-light-surface-container-highest: #CCD5E5;
+  --color-light-on-surface: #0E1A30;
+  --color-light-surface-variant: #E3E8F1;
+  --color-light-on-surface-variant: #415068;
+  --color-light-outline: #6D7C93;
+  --color-light-outline-variant: #CDD5E2;
+  --color-light-inverse-surface: #111E36;
+  --color-light-inverse-on-surface: #F2F4F8;
+  --color-light-inverse-primary: #D9C598;
 
-  /* Unified Warm Cream Editorial Tokens (aligned with conveyor belt & cards) */
-  --color-background: #F4EAE0;
-  --color-foreground: #170C07;
-  --color-primary: #8A391D;
-  --color-card: #FBF6EE;
-  --color-card-foreground: #170C07;
-  --color-muted: #EFE2CF;
-  --color-muted-foreground: #4F3A2F;
-  --color-border: #D1BEA9;
-  --color-ring: #8A391D;
-  --color-chart-1: #C89B6E;
-  --color-chart-2: #8A391D;
-  --color-chart-3: #591E0B;
-  --color-chart-4: #4A6B5D;
-  --color-chart-5: #24130C;
+  /* Unified Porcelain & Midnight Navy Editorial Tokens */
+  --color-background: #F5F6F9;
+  --color-foreground: #0E1A30;
+  --color-primary: #1D4273;
+  --color-card: #FCFDFF;
+  --color-card-foreground: #0E1A30;
+  --color-muted: #ECEFF5;
+  --color-muted-foreground: #415068;
+  --color-border: #CDD5E2;
+  --color-ring: #1D4273;
+  --color-chart-1: #C49B54;
+  --color-chart-2: #1D4273;
+  --color-chart-3: #111E36;
+  --color-chart-4: #5C749A;
+  --color-chart-5: #283F63;
 
   --radius-none: 0px;
   --radius-xs: 2px;
@@ -172,15 +173,99 @@
   --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Dark Theme — Deep Midnight Navy, Slate & Antique Brass */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"],
+html.dark {
+  color-scheme: dark;
+
+  --color-kado-obsidian: #070D19;
+  --color-kado-espresso: #0E192E;
+  --color-kado-umber: #182947;
+  --color-kado-sienna: #173359;
+  --color-kado-copper: #2A528A;
+  --color-kado-amber: #D4AC63;
+  --color-kado-cream: #E8EDF5;
+  --color-kado-ivory: #F5F7FB;
+  --color-kado-sand: #E0CCA0;
+  --color-kado-stone: #9AA9C2;
+
+  --color-light-primary: #F0F3F8;
+  --color-light-on-primary: #0B1324;
+  --color-light-primary-container: #1A2C4B;
+  --color-light-on-primary-container: #B9C7DC;
+  --color-light-secondary: #D4AC63;
+  --color-light-on-secondary: #0B1324;
+  --color-light-secondary-container: #1E3254;
+  --color-light-on-secondary-container: #F2E2BD;
+  --color-light-tertiary: #111E36;
+  --color-light-on-tertiary: #F0F3F8;
+  --color-light-tertiary-container: #1D2F50;
+  --color-light-on-tertiary-container: #A5B2C6;
+  --color-light-error: #FF8A80;
+  --color-light-on-error: #3B0808;
+  --color-light-error-container: #5C1414;
+  --color-light-on-error-container: #FFDAD6;
+  --color-light-background: #0B1324;
+  --color-light-on-background: #F0F3F8;
+  --color-light-surface: #0B1324;
+  --color-light-surface-dim: #080E1C;
+  --color-light-surface-bright: #162642;
+  --color-light-surface-container-lowest: #101B30;
+  --color-light-surface-container-low: #111E36;
+  --color-light-surface-container: #162642;
+  --color-light-surface-container-high: #1D3052;
+  --color-light-surface-container-highest: #253B62;
+  --color-light-on-surface: #F0F3F8;
+  --color-light-surface-variant: #162642;
+  --color-light-on-surface-variant: #B1BDD1;
+  --color-light-outline: #7E91AD;
+  --color-light-outline-variant: #273B5E;
+  --color-light-inverse-surface: #F0F3F8;
+  --color-light-inverse-on-surface: #0B1324;
+  --color-light-inverse-primary: #1D4273;
+
+  --color-background: #0B1324;
+  --color-foreground: #F0F3F8;
+  --color-primary: #D4AC63;
+  --color-card: #101B30;
+  --color-card-foreground: #F0F3F8;
+  --color-muted: #162642;
+  --color-muted-foreground: #B1BDD1;
+  --color-border: #273B5E;
+  --color-ring: #D4AC63;
+  --color-chart-1: #D4AC63;
+  --color-chart-2: #5E89C4;
+  --color-chart-3: #8FAEDB;
+  --color-chart-4: #3D6194;
+  --color-chart-5: #23385A;
+}
+
 @layer base {
   body {
-    background-color: #F4EAE0;
-    color: #170C07;
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
     font-family: var(--font-body);
+    transition: background-color 240ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      color 240ms cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 }
 
-/* Kado editorial underline animation for navigation links */
+/* Match Google Maps InfoWindow chrome to dark theme */
+html.dark .gm-style-iw-c,
+html.dark .gm-style-iw-tc::after {
+  background-color: #0B1324 !important;
+  color: #F0F3F8 !important;
+}
+
+html.dark .gm-style-iw-chr button span {
+  filter: invert(1);
+}
+
+/* Editorial underline animation for navigation links */
 .nav-link-editorial {
   position: relative;
 }
@@ -191,7 +276,7 @@
   bottom: -4px;
   width: 100%;
   height: 1px;
-  background-color: #8A391D;
+  background-color: var(--color-light-secondary);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 250ms cubic-bezier(0.25, 0.1, 0.25, 1);

@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { NAV_ORDER, PAGES, type PageId } from '../lib/router';
+import type { ThemeMode } from '../lib/useTheme';
 
 interface HeaderProps {
   onOpenReservation: () => void;
@@ -8,6 +9,8 @@ interface HeaderProps {
   scrollProgress?: number;
   activePage: PageId;
   onNavigate: (page: PageId) => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
 }
 
 export function Header({
@@ -16,8 +19,11 @@ export function Header({
   scrollProgress = 0,
   activePage,
   onNavigate,
+  theme,
+  onToggleTheme,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isDark = theme === 'dark';
 
   const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, page: PageId) => {
     e.preventDefault();
@@ -65,8 +71,8 @@ export function Header({
           })}
         </nav>
 
-        {/* Search + Primary CTA + Mobile Toggle */}
-        <div className="flex items-center gap-4 shrink-0">
+        {/* Search + Theme Switch + Primary CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
           <button
             type="button"
             onClick={onOpenSearch}
@@ -76,6 +82,24 @@ export function Header({
             <Search className="w-4 h-4" aria-hidden="true" />
             <span className="hidden xl:inline font-label text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant">
               Search ⌘K
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={isDark}
+            className="inline-flex items-center justify-center gap-1.5 h-10 px-2.5 border border-light-outline-variant text-light-primary hover:border-light-secondary hover:text-light-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Moon className="w-4 h-4" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline font-label text-[11px] uppercase tracking-[0.14em]">
+              {isDark ? 'Light' : 'Dark'}
             </span>
           </button>
 
@@ -138,11 +162,24 @@ export function Header({
             })}
             <button
               type="button"
+              onClick={onToggleTheme}
+              aria-pressed={isDark}
+              className="mt-gutter-md inline-flex items-center justify-center gap-2 px-gutter-lg py-3 border border-light-outline-variant bg-light-surface text-light-primary rounded-sm font-body text-label-lg uppercase tracking-widest hover:border-light-secondary transition-colors cursor-pointer"
+            >
+              {isDark ? (
+                <Sun className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4" aria-hidden="true" />
+              )}
+              <span>{isDark ? 'Light Theme' : 'Dark Theme'}</span>
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenSearch();
               }}
-              className="mt-gutter-md inline-flex items-center justify-center gap-2 px-gutter-lg py-3 border border-light-outline-variant bg-light-surface text-light-primary rounded-sm font-body text-label-lg uppercase tracking-widest hover:border-light-secondary transition-colors cursor-pointer"
+              className="mt-gutter-xs inline-flex items-center justify-center gap-2 px-gutter-lg py-3 border border-light-outline-variant bg-light-surface text-light-primary rounded-sm font-body text-label-lg uppercase tracking-widest hover:border-light-secondary transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
               <span>Quick Search</span>
@@ -153,7 +190,7 @@ export function Header({
                 setMobileOpen(false);
                 onOpenReservation();
               }}
-              className="mt-gutter-xs inline-flex items-center justify-center px-gutter-lg py-3 bg-light-primary text-light-on-primary rounded-sm font-body text-label-lg uppercase tracking-widest hover:bg-light-secondary transition-colors cursor-pointer"
+              className="mt-gutter-xs inline-flex items-center justify-center px-gutter-lg py-3 bg-light-primary text-light-on-primary rounded-sm font-body text-label-lg uppercase tracking-widest hover:bg-light-secondary hover:text-light-on-secondary transition-colors cursor-pointer"
             >
               Reserve a Table
             </button>

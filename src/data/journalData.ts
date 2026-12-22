@@ -415,7 +415,7 @@ export const EXPERIENCE_MOODS: ExperienceMood[] = [
     alt: 'Candlelit progressive Indian fine dining tasting course plated at Masque, Mumbai',
     spanClass: 'md:col-span-7',
     minHeightClass: 'min-h-[340px]',
-    gradientClass: 'bg-gradient-to-t from-light-primary via-light-primary/80 to-transparent',
+    gradientClass: 'bg-gradient-to-t from-kado-obsidian via-kado-obsidian/80 to-transparent',
     curatedSpots: [
       { name: 'Masque', city: 'Mahalaxmi, Mumbai', vibe: 'Ten-course progressive Indian tasting menu' },
       { name: 'Wasabi by Morimoto', city: 'Colaba, Mumbai', vibe: 'Taj Mahal Palace omakase & Japanese room' },
@@ -431,7 +431,7 @@ export const EXPERIENCE_MOODS: ExperienceMood[] = [
     alt: 'Vibrant bowls of red chili, turmeric, green cardamom, and whole Indian spices in morning light',
     spanClass: 'md:col-span-5',
     minHeightClass: 'min-h-[340px]',
-    gradientClass: 'bg-gradient-to-t from-light-primary via-light-primary/80 to-transparent',
+    gradientClass: 'bg-gradient-to-t from-kado-obsidian via-kado-obsidian/80 to-transparent',
     curatedSpots: [
       { name: 'Crawford Market Spice Lane', city: 'South Mumbai', vibe: 'Fresh kokum, pepper & toasted masalas' },
       { name: 'Kala Ghoda Evening Walk', city: 'Fort, Mumbai', vibe: 'Seafood kitchens & heritage lanes' },
@@ -447,7 +447,7 @@ export const EXPERIENCE_MOODS: ExperienceMood[] = [
     alt: 'Golden hour rooftop dining terrace overlooking Mumbai Marine Drive bay with cocktails and mezze',
     spanClass: 'md:col-span-4',
     minHeightClass: 'min-h-[300px]',
-    gradientClass: 'bg-gradient-to-t from-light-primary via-light-primary/80 to-transparent',
+    gradientClass: 'bg-gradient-to-t from-kado-obsidian via-kado-obsidian/80 to-transparent',
     curatedSpots: [
       { name: 'Marine Drive Golden Hour', city: 'South Mumbai', vibe: 'Twilight coastal views & citrus aperitifs' },
       { name: 'Colaba Harbourside', city: 'Apollo Bandar', vibe: 'Sea-breeze evenings after dinner' },
@@ -463,7 +463,7 @@ export const EXPERIENCE_MOODS: ExperienceMood[] = [
     alt: 'Sunlit wooden cafe table with ceramic pour-over coffee carafe, latte art, and flaky croissant',
     spanClass: 'md:col-span-4',
     minHeightClass: 'min-h-[300px]',
-    gradientClass: 'bg-gradient-to-t from-light-primary via-light-primary/80 to-transparent',
+    gradientClass: 'bg-gradient-to-t from-kado-obsidian via-kado-obsidian/80 to-transparent',
     curatedSpots: [
       { name: 'Kala Ghoda Coffee Corners', city: 'Fort, Mumbai', vibe: 'Art gallery lanes & cold brews' },
       { name: 'Bandra West Roasteries', city: 'Pali Hill, Mumbai', vibe: 'Leafy bungalows & sourdough bakes' },
@@ -479,7 +479,7 @@ export const EXPERIENCE_MOODS: ExperienceMood[] = [
     alt: 'Bright farm-to-table brunch plates with sourdough bread, herbs, and fresh pasta on crisp linen',
     spanClass: 'md:col-span-4',
     minHeightClass: 'min-h-[300px]',
-    gradientClass: 'bg-gradient-to-t from-light-primary via-light-primary/80 to-transparent',
+    gradientClass: 'bg-gradient-to-t from-kado-obsidian via-kado-obsidian/80 to-transparent',
     curatedSpots: [
       { name: 'The Table', city: 'Colaba, Mumbai', vibe: 'Farm-fresh greens & warm bread baskets' },
       { name: 'The Bombay Canteen', city: 'Lower Parel', vibe: 'Lively regional small-plate lunches' },
@@ -496,7 +496,7 @@ export const EXPERIENCE_MOODS: ExperienceMood[] = [
     alt: 'Classic Parsi Berry Pulao dish served in a nostalgic heritage cafe setting at Britannia & Co., Mumbai',
     spanClass: 'md:col-span-12',
     minHeightClass: 'min-h-[320px]',
-    gradientClass: 'bg-gradient-to-r from-light-primary via-light-primary/85 to-transparent',
+    gradientClass: 'bg-gradient-to-r from-kado-obsidian via-kado-obsidian/85 to-transparent',
     curatedSpots: [
       { name: 'Britannia & Co.', city: 'Ballard Estate, Mumbai', vibe: 'Berry Pulao since 1923' },
       { name: 'Trishna', city: 'Kala Ghoda, Mumbai', vibe: 'Butter Pepper Garlic Crab legend' },

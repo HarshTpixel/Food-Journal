@@ -109,7 +109,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
               type="button"
               onClick={onAddClick}
               aria-label={`Add ${name}`}
-              className="inline-flex items-center justify-center gap-1.5 min-w-[84px] h-9 px-4 bg-kado-espresso text-kado-ivory font-body text-label-md font-bold uppercase tracking-widest hover:bg-light-secondary transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
+              className="inline-flex items-center justify-center gap-1.5 min-w-[84px] h-9 px-4 bg-light-primary text-light-on-primary font-body text-label-md font-bold uppercase tracking-widest hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
             >
               <span>ADD</span>
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />

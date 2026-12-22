@@ -24,9 +24,9 @@ export function EditorialImage({
         id={id}
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-light-primary-container via-light-primary to-light-secondary/80 text-light-on-primary p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-kado-umber via-kado-espresso to-kado-obsidian text-kado-ivory p-6 text-center ${className}`}
       >
-        <Utensils className="w-7 h-7 text-light-secondary-container" aria-hidden="true" />
+        <Utensils className="w-7 h-7 text-kado-sand" aria-hidden="true" />
         <span className="font-headline text-headline-sm tracking-wide">
           {fallbackTitle || alt}
         </span>

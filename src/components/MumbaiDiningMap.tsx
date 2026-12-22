@@ -12,6 +12,8 @@ import { MapPin, Star, Plus, Check, ArrowRight, ExternalLink } from 'lucide-reac
 import type { Restaurant } from '../data/journalData';
 import { EditorialImage } from './EditorialImage';
 
+import type { ThemeMode } from '../lib/useTheme';
+
 interface MumbaiDiningMapProps {
   restaurants: Restaurant[];
   selectedId: string | null;
@@ -20,6 +22,7 @@ interface MumbaiDiningMapProps {
   itineraryIds: string[];
   onToggleItinerary: (restaurant: Restaurant) => void;
   quotaExceeded: boolean;
+  theme: ThemeMode;
 }
 
 type PresetKey = 'all' | 'south' | 'central';
@@ -96,6 +99,7 @@ interface VenueMarkerProps {
   onCloseInfo: () => void;
   onInspect: () => void;
   onToggleItinerary: () => void;
+  theme: ThemeMode;
 }
 
 function VenueMarker({
@@ -107,6 +111,7 @@ function VenueMarker({
   onCloseInfo,
   onInspect,
   onToggleItinerary,
+  theme,
 }: VenueMarkerProps) {
   const [markerRef, marker] = useAdvancedMarkerRef();
 
@@ -120,9 +125,17 @@ function VenueMarker({
         zIndex={isSelected ? 40 : 10 + index}
       >
         <Pin
-          background={isSelected ? '#8A391D' : '#170C07'}
-          borderColor="#FBF6EE"
-          glyphColor="#FBF6EE"
+          background={
+            isSelected
+              ? theme === 'dark'
+                ? '#D4AC63'
+                : '#1D4273'
+              : theme === 'dark'
+                ? '#1B2D4B'
+                : '#0E1A30'
+          }
+          borderColor="#FAFBFD"
+          glyphColor={isSelected && theme === 'dark' ? '#0B1324' : '#FAFBFD'}
           scale={isSelected ? 1.2 : 1}
         >
           <span className="font-label text-[11px] font-bold tabular-nums leading-none">
@@ -213,6 +226,7 @@ export function MumbaiDiningMap({
   itineraryIds,
   onToggleItinerary,
   quotaExceeded,
+  theme,
 }: MumbaiDiningMapProps) {
   const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim();
   const [activePreset, setActivePreset] = useState<PresetKey>('all');
@@ -370,7 +384,9 @@ export function MumbaiDiningMap({
               region="IN"
             >
               <GoogleMap
+                key={theme}
                 mapId="DEMO_MAP_ID"
+                colorScheme={theme === 'dark' ? 'DARK' : 'LIGHT'}
                 defaultCenter={{ lat: 18.958, lng: 72.832 }}
                 defaultZoom={12.5}
                 gestureHandling="greedy"
@@ -396,6 +412,7 @@ export function MumbaiDiningMap({
                     onCloseInfo={() => onSelectRestaurantId(null)}
                     onInspect={() => onInspectRestaurant(rest)}
                     onToggleItinerary={() => onToggleItinerary(rest)}
+                    theme={theme}
                   />
                 ))}
               </GoogleMap>

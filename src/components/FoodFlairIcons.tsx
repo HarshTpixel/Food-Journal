@@ -139,7 +139,7 @@ export function FoodFlairGraphic({ kind }: { kind: FoodFlairKind }) {
           {/* Carton body */}
           <path
             d="M17 34 C28 41, 52 41, 63 34 L57 67 C56 69, 54 70, 51 70 H29 C26 70, 24 69, 23 67 Z"
-            fill="#9B4428"
+            fill="#1D4273"
             stroke="#24140D"
             strokeWidth="2.2"
             strokeLinejoin="round"
@@ -150,7 +150,7 @@ export function FoodFlairGraphic({ kind }: { kind: FoodFlairKind }) {
           <path d="M53 42 L50 66" stroke="#FDF9F3" strokeWidth="2.6" strokeLinecap="round" />
           {/* Seal medallion */}
           <circle cx="40" cy="54" r="6" fill="#FDF9F3" stroke="#24140D" strokeWidth="1.8" />
-          <circle cx="40" cy="54" r="2.2" fill="#9B4428" />
+          <circle cx="40" cy="54" r="2.2" fill="#1D4273" />
         </svg>
       );
 

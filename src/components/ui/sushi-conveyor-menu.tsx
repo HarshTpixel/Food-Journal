@@ -1436,13 +1436,13 @@ export function SushiConveyorMenu({
                 {broken ? (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-[7%] flex flex-col items-center justify-center overflow-hidden rounded-[50%] border border-light-secondary/30 bg-gradient-to-br from-light-primary via-light-primary-container to-light-secondary/75 p-2 text-center text-light-on-primary shadow-inner"
+                    className="pointer-events-none absolute inset-[7%] flex flex-col items-center justify-center overflow-hidden rounded-[50%] border border-kado-amber/35 bg-gradient-to-br from-kado-espresso via-kado-umber to-kado-obsidian p-2 text-center text-kado-ivory shadow-inner"
                   >
-                    <span className="pointer-events-none absolute inset-[10%] rounded-[50%] border border-light-inverse-primary/30" />
-                    <span className="relative font-label text-[9px] uppercase tracking-[0.18em] text-light-secondary-container">
+                    <span className="pointer-events-none absolute inset-[10%] rounded-[50%] border border-kado-sand/30" />
+                    <span className="relative font-label text-[9px] uppercase tracking-[0.18em] text-kado-sand">
                       {item.price}
                     </span>
-                    <span className="relative mt-0.5 line-clamp-2 max-w-[82%] font-headline text-[11px] font-semibold leading-tight text-light-on-primary">
+                    <span className="relative mt-0.5 line-clamp-2 max-w-[82%] font-headline text-[11px] font-semibold leading-tight text-kado-ivory">
                       {item.name}
                     </span>
                   </span>
@@ -1797,16 +1797,16 @@ function DishDialog({
               aria-hidden="true"
               className="relative flex size-full flex-col items-center justify-center overflow-hidden rounded-full p-[6%]"
             >
-              <span className="relative flex size-full flex-col items-center justify-center rounded-full border border-light-secondary/30 bg-gradient-to-br from-light-primary via-light-primary-container to-light-secondary/80 p-6 text-center text-light-on-primary shadow-inner">
-                <span className="pointer-events-none absolute inset-[9%] rounded-full border border-light-inverse-primary/30" />
-                <span className="relative font-label text-xs uppercase tracking-[0.22em] text-light-secondary-container">
+              <span className="relative flex size-full flex-col items-center justify-center rounded-full border border-kado-amber/35 bg-gradient-to-br from-kado-espresso via-kado-umber to-kado-obsidian p-6 text-center text-kado-ivory shadow-inner">
+                <span className="pointer-events-none absolute inset-[9%] rounded-full border border-kado-sand/30" />
+                <span className="relative font-label text-xs uppercase tracking-[0.22em] text-kado-sand">
                   {item.price}
                 </span>
-                <span className="relative mt-2 font-headline text-2xl font-semibold leading-tight text-light-on-primary">
+                <span className="relative mt-2 font-headline text-2xl font-semibold leading-tight text-kado-ivory">
                   {item.name}
                 </span>
                 {item.details?.[0] && (
-                  <span className="relative mt-2 font-label text-[11px] uppercase tracking-widest text-light-inverse-on-surface/80">
+                  <span className="relative mt-2 font-label text-[11px] uppercase tracking-widest text-kado-cream/80">
                     {item.details[0]}
                   </span>
                 )}

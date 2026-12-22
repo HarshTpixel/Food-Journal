@@ -90,21 +90,21 @@ export function RestaurantModal({
         {/* Scrollable Content (Image + Details) */}
         <div className="overflow-y-auto flex-1">
           {/* Image Header */}
-          <div className="relative aspect-[16/9] bg-light-primary overflow-hidden">
+          <div className="relative aspect-[16/9] bg-kado-obsidian overflow-hidden">
             <EditorialImage
               src={restaurant.image}
               alt={restaurant.alt}
               fallbackTitle={restaurant.name}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-kado-obsidian via-kado-obsidian/40 to-transparent" />
             <div className="absolute bottom-0 inset-x-0 p-gutter-lg md:p-gutter-xl flex flex-col gap-1">
-              <span className="font-label text-label-sm uppercase tracking-widest text-light-secondary-container">
+              <span className="font-label text-label-sm uppercase tracking-widest text-kado-sand">
                 {restaurant.category} · {restaurant.cuisine}
               </span>
               <h2
                 id="restaurant-modal-title"
-                className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary"
+                className="font-headline text-headline-lg-mobile md:text-headline-lg text-kado-ivory"
               >
                 {restaurant.name}
               </h2>

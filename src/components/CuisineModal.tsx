@@ -57,21 +57,21 @@ export function CuisineModal({
 
         {/* Scrollable Content (Image + Details) */}
         <div className="overflow-y-auto flex-1">
-          <div className="relative aspect-[16/9] bg-light-primary overflow-hidden">
+          <div className="relative aspect-[16/9] bg-kado-obsidian overflow-hidden">
             <EditorialImage
               src={image}
               alt={alt}
               fallbackTitle={title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-kado-obsidian via-kado-obsidian/45 to-transparent" />
             <div className="absolute bottom-0 inset-x-0 p-gutter-lg md:p-gutter-xl flex flex-col gap-1">
-              <span className="font-label text-label-sm uppercase tracking-widest text-light-secondary-container">
+              <span className="font-label text-label-sm uppercase tracking-widest text-kado-sand">
                 {kicker}
               </span>
               <h2
                 id="guide-modal-title"
-                className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary"
+                className="font-headline text-headline-lg-mobile md:text-headline-lg text-kado-ivory"
               >
                 {title}
               </h2>

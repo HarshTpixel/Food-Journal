@@ -127,7 +127,7 @@ export function EditorialHome({
             <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
               <div className="relative w-full max-w-[490px] pb-10 sm:pb-12">
                 <figure className="relative">
-                  <div className="editorial-arch overflow-hidden bg-light-surface-container-high aspect-[4/5] shadow-[0_28px_60px_-28px_rgba(23,12,7,0.38)]">
+                  <div className="editorial-arch overflow-hidden bg-light-surface-container-high aspect-[4/5] shadow-[0_28px_60px_-28px_rgba(11,19,36,0.38)]">
                     <EditorialImage
                       src={HERO_IMAGE}
                       alt="Warm candlelit editorial dining table featuring handmade pasta, roasted figs, saffron broth, sourdough bread, and wine glasses"
@@ -141,7 +141,7 @@ export function EditorialHome({
                 </figure>
 
                 {/* Overlapping Floating Vignette Crop */}
-                <div className="hidden sm:block absolute left-0 lg:-left-10 bottom-2 w-40 md:w-44 aspect-square overflow-hidden ring-[10px] ring-light-surface bg-light-surface-container-high shadow-[0_20px_40px_-20px_rgba(23,12,7,0.45)]">
+                <div className="hidden sm:block absolute left-0 lg:-left-10 bottom-2 w-40 md:w-44 aspect-square overflow-hidden ring-[10px] ring-light-surface bg-light-surface-container-high shadow-[0_20px_40px_-20px_rgba(11,19,36,0.44)]">
                   <EditorialImage
                     src={EDITORIAL_INTRO_ACCENT_IMAGE}
                     alt="Artisan sourdough bread, cultured butter, and wine on warm linen"
